@@ -194,3 +194,20 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .gallery-play-buttons .gallery-play-next{border:2px solid #000}
 @media(max-width:780px){.gallery-play-layout{grid-template-columns:minmax(0,1fr)}.gallery-play-plate{padding:10px}.gallery-play-buttons .gallery-play-next{min-height:64px}.gallery-play-controls .gallery-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.gallery-gesture-hint,.gallery-play-buttons,.gallery-play-progress,.gallery-play-controls .gallery-stages,.gallery-picker-details{display:none!important}}
+
+/* v0.13.1 — reference-state part exploration; boxes are observation areas, not outlines. */
+.gallery-play-controls .gallery-part-jump{min-height:52px;font-size:1.02rem;font-weight:700}
+#lens-overview{border:0;padding:0;cursor:crosshair;touch-action:pan-y;display:block;width:100%;height:auto}
+.lens-tap-ui{padding:10px 12px 12px;display:grid;gap:7px}
+.lens-tap-ui p{margin:0;font-size:.87rem;line-height:1.5}
+#lens-hit-status:empty{display:none}
+#lens-hit-status:not(:empty){font-weight:700;color:var(--ink)}
+.lens-hit-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:7px;padding:8px;border:2px solid #a74c16;border-radius:8px;background:#fff6e8}
+.lens-hit-options[hidden]{display:none!important}
+.lens-hit-choice{min-height:48px;white-space:normal;overflow-wrap:anywhere}
+.lens-tap-ui .lens-pick-list{margin:4px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.lens-pick-list .lens-part{min-height:48px;padding:7px;overflow-wrap:anywhere;min-width:0}
+.lens-text-only{display:block;font-size:.72rem;font-weight:400}
+.high .lens-hit-options{border-color:#000;background:#fff}
+@media(max-width:360px){.lens-tap-ui .lens-pick-list{grid-template-columns:minmax(0,1fr)}}
+@media print{.gallery-part-jump,.lens-tap-ui{display:none!important}}
