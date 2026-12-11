@@ -171,3 +171,26 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .quick-topic-card:focus-visible{outline-color:black}
 @media(max-width:900px){.quick-picture-topics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.quick-picture-topics{gap:6px}.quick-topic-art{height:54px}.quick-topic-card{min-height:88px;padding:4px 2px 7px}.quick-topic-card strong{font-size:.88rem}}
+
+/* v0.13.0 — manipulation first, catalog after the model. */
+.gallery-play-intro{margin:4px 0 14px;font-size:1rem}
+.gallery-play-layout{grid-template-columns:minmax(0,1.4fr) minmax(0,.75fr);align-items:start}
+.gallery-play-plate canvas#gallery-model{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;margin:0}
+.gallery-play-plate canvas#gallery-model:active{cursor:grabbing}
+.gallery-gesture-hint{font-size:.78rem;color:var(--muted);text-align:center}
+.gallery-play-controls{display:grid;gap:10px;min-width:0}
+.gallery-play-progress{display:flex;align-items:center;gap:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.gallery-play-progress progress{flex:1;min-width:0;accent-color:var(--accent);height:12px}
+.gallery-play-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gallery-play-buttons button{min-height:48px;white-space:normal}
+.gallery-play-buttons .gallery-play-next{grid-column:1/-1;min-height:62px;font-size:1.12rem;font-weight:700}
+.gallery-play-controls .gallery-stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,104px),1fr));gap:6px;margin:0}
+.gallery-play-controls .gallery-stages button{min-height:48px;padding:6px;font-size:.85rem;line-height:1.3}
+.gallery-play-controls .answer{margin:0}
+.gallery-picker-details{margin:16px 0;scroll-margin-top:12px}
+.gallery-picker-details summary{min-height:48px;cursor:pointer;font-weight:700;padding:12px}
+.gallery-picker-details .gallery-picker{margin:10px 0}
+.high .gallery-play-progress progress{accent-color:#000}
+.high .gallery-play-buttons .gallery-play-next{border:2px solid #000}
+@media(max-width:780px){.gallery-play-layout{grid-template-columns:minmax(0,1fr)}.gallery-play-plate{padding:10px}.gallery-play-buttons .gallery-play-next{min-height:64px}.gallery-play-controls .gallery-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.gallery-gesture-hint,.gallery-play-buttons,.gallery-play-progress,.gallery-play-controls .gallery-stages,.gallery-picker-details{display:none!important}}
