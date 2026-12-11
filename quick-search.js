@@ -9,6 +9,17 @@ const labAliases={
 const stageAliases={induction:'でんじゆうどう 電磁誘導 じしゃく 磁石 コイル でんき',ac:'こうりゅう 交流 はつでんき 発電機 波形 でんき',transformer:'へんあつき 変圧器 巻数 でんあつ 電圧 でんき',transmission:'そうでん 送電 電線 損失 ジュール熱 でんき',rectifier:'せいりゅう 整流 へいかつ 平滑 ちょくりゅう 直流 ダイオード コンデンサ でんき',regulator:'でんあつ 電圧 安定化 レギュレータ でんき',device:'でんき 電気 機器 エネルギー変換'};
 const structureIds=['ballpoint','zipper','pencil-sharpener','refrigerator','rice-cooker','washing-machine'];
 function normalize(text){return String(text??'').normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/\s+/g,' ').trim();}
+// Picture-first topics use the existing, reviewed-for-display exterior illustrations.
+const topics=[
+ {query:'歯車',label:'はぐるま',art:'spur-gears'},
+ {query:'電気',label:'でんき',art:'motor'},
+ {query:'空気',label:'くうき',art:'hand-pump'},
+ {query:'水',label:'みず',art:'trigger-sprayer'},
+ {query:'レンズ',label:'レンズ',art:'microscope'},
+ {query:'音',label:'おと',art:'speaker'},
+ {query:'てこ',label:'てこ',art:'scissors'},
+ {query:'部品',label:'ぶひん',art:'ballpoint'}
+];
 const index=[];
 for(const c of C.courses){
  index.push({id:'course-'+c.id,kind:'course',title:c.title,art:c.art,action:'theme-open:'+c.id,context:'テーマ別コース',terms:[c.goal,c.question,...c.ids.map(id=>aliases[id]||''),...c.labs.map(l=>labAliases[l[0]]||'')]});
@@ -17,14 +28,23 @@ for(const c of C.courses){
 }
 for(const s of R.stages)index.push({id:'stage-'+s.id,kind:'lab',title:s.title,art:s.art,action:'journey-stage:'+s.id,context:'電気の旅・7ステージ',terms:[s.description,stageAliases[s.id]]});
 for(const id of structureIds){const o=D.objects.find(x=>x.objectId===id);index.push({id:'structure-'+id,kind:'lab',title:o.name+'の精密観察',art:id,action:'quick-structure:'+id,context:'部品・内部構造',terms:[o.reading,aliases[id],'せいみつかんさつ 精密観察 断面 だんめん 分解 部品 ぶひん 中身 なかみ',...o.parts.flatMap(p=>[p.name,p.reading])]});}
+// Part results open the existing observation lens, not an invented disassembly step.
+for(const o of D.objects)for(const p of o.parts)index.push({
+ id:'part-'+o.objectId+'-'+p.partId,kind:'part',title:p.name,reading:p.reading,art:o.objectId,
+ partId:p.partId,action:'quick-part:'+o.objectId+':'+p.partId,context:o.name+'の部品',
+ terms:[o.name,o.reading,aliases[o.objectId],p.function,p.detail]
+});
 function search(query,kind='all'){
  const q=normalize(query),words=q.split(' ').filter(Boolean);if(!words.length)return [];
  return index.filter(r=>kind==='all'||r.kind===kind).map((r,i)=>{
   const title=normalize(r.title),reading=normalize(r.reading),terms=normalize(r.terms.join(' ')),context=normalize(r.context);const hay=[title,reading,terms,context].join(' ');
   if(!words.every(w=>hay.includes(w)))return null;
+  // The all-results view only includes parts matching a part name; the explicit
+  // part filter also permits searches by function or the parent exhibit.
+  if(r.kind==='part'&&kind==='all'&&!words.some(w=>title.includes(w)||reading.includes(w)))return null;
   const score=(title===q||reading===q?1000:title.startsWith(q)||reading.startsWith(q)?300:title.includes(q)||reading.includes(q)?180:0)+words.reduce((s,w)=>s+(title.includes(w)||reading.includes(w)?30:terms.includes(w)?10:1),0)+(normalize(r.aliases).split(' ').includes(q)?240:0)+(r.kind==='exhibit'?3:r.kind==='lab'?2:0);
   return {r,i,score};
  }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.r);
 }
-const api={index,search,normalize};if(typeof module==='object')module.exports=api;else g.QUICKSEARCH=api;
+const api={index,topics,search,normalize};if(typeof module==='object')module.exports=api;else g.QUICKSEARCH=api;
 })(globalThis);
