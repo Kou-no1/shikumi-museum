@@ -211,3 +211,46 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .lens-hit-options{border-color:#000;background:#fff}
 @media(max-width:360px){.lens-tap-ui .lens-pick-list{grid-template-columns:minmax(0,1fr)}}
 @media print{.gallery-part-jump,.lens-tap-ui{display:none!important}}
+
+/* v0.14.0 — an independent, picture-led observation tray. */
+.gallery-play-controls .discovery-entry{min-height:60px;font-size:1.1rem;font-weight:700}
+.discovery-room{scroll-margin-top:12px}
+.discovery-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.discovery-header h1{margin:5px 0}.discovery-header p{margin:4px 0}
+.discovery-meter{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.discovery-meter progress{width:100px;accent-color:var(--accent)}
+.discovery-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}
+.discovery-board,.discovery-tray{margin:0;min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:12px;color:#123e51}
+.discovery-board figcaption,.discovery-tray h2{font-size:1.15rem;font-weight:700;margin:0 0 9px}
+#discovery-map{width:100%;height:auto;display:block;border:0;padding:0;cursor:crosshair;touch-action:pan-y}
+#discovery-map-hint,#discovery-hit-status{font-size:.86rem;margin:8px 0;line-height:1.45}
+#discovery-hit-status:empty{display:none}
+.discovery-hit-options{display:flex;gap:7px;flex-wrap:wrap;padding:8px;background:#fff5e5;border:1px solid #a74c16;border-radius:8px}
+.discovery-hit-options[hidden]{display:none!important}
+.discovery-hit-options button{min-height:48px}
+.discovery-parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.discovery-part{display:flex;align-items:center;text-align:left;gap:8px;min-height:60px;padding:7px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.discovery-part small{display:block;font-size:.72rem;font-weight:400}
+.discovery-number{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;border-radius:50%;width:25px;height:25px;flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+.discovery-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.discovery-actions button{min-height:48px;white-space:normal}
+.discovery-next{font-weight:700}
+.discovery-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,148px),1fr));gap:8px}
+.discovery-card{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:9px;padding:9px;background:#fff}
+.discovery-card-head{display:flex;align-items:center;gap:6px}
+.discovery-card h3{font-size:1rem;margin:0;min-width:0}
+.discovery-card canvas{width:100%;height:auto;display:block;background:#fffefa}
+.discovery-card strong{font-size:.91rem;line-height:1.5}
+.discovery-card details{font-size:.82rem}
+.discovery-card details summary{cursor:pointer;padding:7px 0}
+.discovery-card details p{margin:5px 0}
+.discovery-card button{min-height:44px;margin-top:auto}
+.discovery-empty,.discovery-no-region{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:110px;background:#f1f4f5;border:1px dashed #8ba2ad;border-radius:8px;padding:10px;font-size:.9rem}
+.discovery-empty span{font-size:.84rem}
+.discovery-complete{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:9px}
+#discovery-result{margin:4px 0 10px;font-size:.9rem}
+.high .discovery-board,.high .discovery-tray,.high .discovery-card,.high .discovery-empty,.high .discovery-no-region,.high .discovery-hit-options{background:white;color:black;border-color:black}
+.high .discovery-meter progress{accent-color:black}
+@media(max-width:780px){.discovery-layout{grid-template-columns:minmax(0,1fr)}.discovery-board,.discovery-tray{padding:10px}.discovery-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.discovery-parts,.discovery-cards,.discovery-actions{grid-template-columns:minmax(0,1fr)}}
+@media print{.discovery-parts,.discovery-actions,.discovery-card button,.discovery-complete button,.discovery-hit-options{display:none!important}}
