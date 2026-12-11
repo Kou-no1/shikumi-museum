@@ -39,5 +39,15 @@ Object.assign(crop,{
  refrigerator:{compressor:[60,58,200,77],condenser:[359,58,202,77],restriction:[359,218,202,77],evaporator:[60,218,200,77]}
 });
 function check(id,placed,partId){const plan=plans[id];if(!plan||!Array.isArray(placed)||placed.length>plan.slots.length||placed.some((p,i)=>p!==plan.slots[i][1]))throw Error('invalid placement state');if(placed.length===plan.slots.length)return {status:'complete',placed:[...placed]};const slot=plan.slots[placed.length];if(placed.includes(partId)||!plan.slots.some(s=>s[1]===partId))return {status:'invalid',placed:[...placed]};if(slot[1]!==partId)return {status:'retry',placed:[...placed],hint:slot[2]};const next=[...placed,partId];return {status:next.length===plan.slots.length?'complete':'correct',placed:next};}
-const api={plans,crop,check};if(typeof module==='object')module.exports=api;else g.ASSEMBLY=api;
+// Reuse the canonical role plan; the board is a functional matching game, not an assembly manual.
+function board(id,placed){
+ const o=data.objects.find(x=>x.objectId===id),plan=plans[id];
+ if(!o||!plan||!Array.isArray(placed)||placed.length>plan.slots.length||placed.some((p,i)=>p!==plan.slots[i][1]))return null;
+ const n=placed.length,parts=o.parts.slice().sort((a,b)=>a.partId.localeCompare(b.partId));
+ return {id,goal:plan.goal,count:n,total:plan.slots.length,complete:n===plan.slots.length,
+  current:n<plan.slots.length?{prompt:plan.slots[n][0],hint:plan.slots[n][2]}:null,
+  slots:plan.slots.map((s,i)=>({number:i+1,prompt:s[0],state:i<n?'filled':i===n?'current':'waiting',part:i<n?o.parts.find(p=>p.partId===placed[i]):null})),
+  remaining:parts.filter(p=>!placed.includes(p.partId)).map(p=>({...p,hasRegion:Array.isArray(crop[id]?.[p.partId])}))};
+}
+const api={plans,crop,check,board};if(typeof module==='object')module.exports=api;else g.ASSEMBLY=api;
 })(globalThis);
