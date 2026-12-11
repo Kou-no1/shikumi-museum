@@ -289,3 +289,20 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 @media(max-width:780px){.assembly-visual-grid{grid-template-columns:minmax(0,1fr)}.assembly-image-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.assembly-image-parts{grid-template-columns:minmax(0,1fr)}}
 @media print{.assembly-prompt button,.assembly-tray .row,.assembly-complete button{display:none!important}}
+
+/* v0.16.0 — compare the same input with a component present or absent. */
+.partlab-switch-model{margin:12px 0;border:2px solid var(--line);border-radius:13px;padding:12px;background:var(--paper);min-width:0}
+.partlab-switch-model h3{margin:0 0 10px;font-size:1.15rem}
+.partlab-condition{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.partlab-condition button{min-height:56px;white-space:normal;font-weight:700}
+.partlab-condition button[aria-pressed=true]{border:3px solid currentColor;box-shadow:inset 0 -3px currentColor}
+.partlab-active-model{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.partlab-active-model svg{display:block;width:100%;height:auto;max-height:250px}
+.partlab-active-result{margin-top:10px;font-size:1rem}
+.partlab-active-result p{margin:5px 0 0;font-weight:700}
+.partlab-picker-details{margin:18px 0}
+.partlab-picker-details summary{font-weight:700;cursor:pointer;padding:12px;min-height:48px}
+.partlab-picker-details .partlab-picker{margin:8px 0}
+.high .partlab-switch-model,.high .partlab-active-model{background:white;color:black;border-color:black}
+@media(max-width:600px){.partlab-condition button{min-height:56px;padding:6px;font-size:.95rem}.partlab-switch-model{padding:9px}.partlab-active-model svg{max-height:190px}}
+@media print{.partlab-condition,.partlab-picker-details{display:none!important}}
