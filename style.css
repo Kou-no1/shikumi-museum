@@ -306,3 +306,17 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .partlab-switch-model,.high .partlab-active-model{background:white;color:black;border-color:black}
 @media(max-width:600px){.partlab-condition button{min-height:56px;padding:6px;font-size:.95rem}.partlab-switch-model{padding:9px}.partlab-active-model svg{max-height:190px}}
 @media print{.partlab-condition,.partlab-picker-details{display:none!important}}
+
+/* v0.17.0 — full-plate fit, local zoom and native scrolling. */
+.visual-plate-viewport{max-width:none;width:100%;height:clamp(260px,46vw,560px);background:#fffefa;scrollbar-gutter:stable both-edges}
+.visual-stage{display:grid;place-items:center;min-width:100%;min-height:100%;box-sizing:border-box}
+.visual-stage img{display:block;max-width:none;max-height:none;object-fit:contain;user-select:none}
+.visual-stage img[hidden],.visual-load-error[hidden]{display:none!important}
+.visual-load-error{display:block;padding:16px;max-width:240px;text-align:center;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.visual-plate .visual-toolbar button{min-height:48px;min-width:56px}
+.visual-plate .visual-toolbar button[aria-pressed=true]{border-width:3px}
+.visual-archive-shortcuts{margin:12px 0;flex-wrap:wrap}
+.visual-archive-shortcuts button{min-height:48px;white-space:normal}
+.high .visual-plate-viewport{background:white;color:black}
+@media(max-width:600px){.visual-plate-viewport{height:clamp(240px,72vw,410px)}.visual-toolbar .row{gap:5px}.visual-plate .visual-toolbar button{padding:6px;font-size:.88rem}}
+@media print{.visual-archive-shortcuts{display:none!important}}
