@@ -1,0 +1,49 @@
+(()=>{'use strict';
+const G=MUSEUMGUIDE,D=MUSEUM;
+const $=id=>document.getElementById(id);
+const text=(id,value)=>{$(id).textContent=value;};
+const make=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e;};
+let current=G.selected(new URLSearchParams(location.search).get('object')),activePlan=null;
+const objectButtons=new Map(),planButtons=new Map();
+function choose(id,focus=false){
+ const c=G.card(id);if(!c)return;
+ current=c;
+ for(const [key,b] of objectButtons)b.setAttribute('aria-pressed',String(key===id));
+ text('guide-status',c.name+' の観察ワーク');
+ text('guide-title',c.name+' のしくみ');
+ text('guide-intro',c.intro);
+ text('guide-question',c.question);
+ $('guide-choices').replaceChildren(...c.choices.map(q=>make('li','',q)));
+ text('guide-parts','注目する部品：'+c.parts.map(p=>p.name).join('・'));
+ text('guide-safety',c.safety);
+ const answer='答え：'+c.choices[c.answer]+'。 '+c.explanation;
+ text('guide-answer',answer);text('guide-print-answer',answer);
+ $('guide-work').querySelector('details').open=false;
+ for(const [element,route] of [['guide-gallery','gallery'],['guide-open','open'],['guide-workbook','workbook'],['guide-quiz','part-quiz']])$(element).href=c.routes[route];
+ if(focus){$('guide-title').focus({preventScroll:true});$('guide-work').scrollIntoView({block:'start',behavior:'instant'});}
+}
+function choosePlan(id){
+ const p=G.plan(id);if(!p)return;activePlan=id;
+ for(const [key,b] of planButtons)b.setAttribute('aria-pressed',String(key===activePlan));
+ const box=$('guide-plan-detail');box.hidden=false;box.className='guide-plan-detail';
+ const actions=make('div','guide-choices');
+ for(const objectId of p.ids){const c=G.card(objectId);if(!c)continue;const b=make('button','guide-entry guide-secondary',c.name+' を観察する');b.type='button';b.addEventListener('click',()=>choose(objectId,true));actions.append(b);}
+ box.replaceChildren(make('h3','',p.title+'｜'+p.time),make('p','',p.goal),make('p','','声かけ：'+p.talk),actions);
+}
+for(const p of G.allPlans()){
+ const b=make('button','guide-card');b.type='button';b.setAttribute('aria-pressed','false');
+ b.append(make('strong','',p.title),make('small','',p.level+' · '+p.time),make('span','',p.goal));
+ b.addEventListener('click',()=>choosePlan(p.id));planButtons.set(p.id,b);$('guide-plans').append(b);
+}
+for(const c of G.list()){
+ const b=make('button','guide-card');b.type='button';b.setAttribute('aria-pressed','false');
+ const img=make('img');img.src=c.image;img.alt='';img.width=160;img.height=120;img.loading='lazy';img.addEventListener('error',()=>img.hidden=true);
+ b.append(img,make('strong','',c.name));b.addEventListener('click',()=>choose(c.id,true));objectButtons.set(c.id,b);$('guide-objects').append(b);
+}
+function print(mode){document.body.dataset.print=mode;window.print();}
+$('guide-print-learner').addEventListener('click',()=>print('learner'));
+$('guide-print-teacher').addEventListener('click',()=>print('teacher'));
+window.addEventListener('afterprint',()=>delete document.body.dataset.print);
+choose(current.id);
+if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+})();
