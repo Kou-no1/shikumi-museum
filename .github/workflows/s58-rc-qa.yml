@@ -32,6 +32,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
           npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match -f '%{family}\n' :lang=ja
       - name: Browser regression
         run: |
           set -e
@@ -40,6 +42,7 @@ jobs:
           export S58_LEGACY_ROOT="$RUNNER_TEMP/s58-legacy-v019"
           mkdir -p "$S58_LEGACY_ROOT"
           git archive b9d621a292b544c2625f0545bb5df880aaa7d3ce | tar -x -C "$S58_LEGACY_ROOT"
+          export S58_QA_OUTPUT="$RUNNER_TEMP/s58-qa-samples"
           failed=0
           for file in tests/resume.test.cjs tests/*.smoke.cjs; do
             echo "::group::$file"
@@ -47,3 +50,11 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
+      - name: Preserve representative print samples
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s58-v1-print-review
+          path: ${{ runner.temp }}/s58-qa-samples/
+          if-no-files-found: warn
+          retention-days: 7

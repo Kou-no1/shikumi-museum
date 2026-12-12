@@ -14,7 +14,7 @@ function card(id){
  if(typeof id!=='string'||!byId.has(id))return null;
  const o=byId.get(id);
  const routes=Object.fromEntries(['open','gallery','workbook','part-quiz'].map(k=>[k,'./#/'+k+'/'+encodeURIComponent(id)]));
- return {id,name:o.name,reading:o.reading,shelf:o.shelf,intro:o.intro,question:o.question,choices:o.choices.slice(),answer:o.answer,explanation:o.explanation,safety:o.safety,parts:o.parts.map(p=>({id:p.partId,name:p.name,role:p.function})),image:'assets/exterior/'+id+'.webp',routes};
+ return {id,name:o.name,reading:o.reading,shelf:o.shelf,intro:o.intro,question:o.question,choices:o.choices.slice(),answer:o.answer,explanation:o.explanation,safety:o.safety,parts:o.parts.map(p=>({id:p.partId,name:p.name,role:p.function})),image:'assets/exterior/'+id+'.webp',sources:o.sources.map(s=>({title:s.title,url:s.url,checkedAt:s.checkedAt})),routes};
 }
 function list(){return D.objects.map(o=>card(o.objectId));}
 function plan(id){const p=plans.find(x=>x.id===id);return p?copy(p):null;}

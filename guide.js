@@ -14,6 +14,9 @@ function choose(id,focus=false){
  for(const [key,b] of objectButtons)b.setAttribute('aria-pressed',String(key===id));
  text('guide-status',c.name+' の観察ワーク');
  text('guide-title',c.name+' のしくみ');
+ const fig=$('guide-sheet-image');fig.hidden=false;fig.alt=c.name+'の生成外観イラスト';fig.src=c.image;
+ text('guide-print-id','S58 / '+c.id);
+ $('guide-sources').replaceChildren(...c.sources.map(s=>{const li=make('li'),a=make('a','',s.title);a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';li.append(a,make('small','','（資料確認日：'+s.checkedAt+'）'));return li;}));
  text('guide-intro','先に予想し、模型を動かしてから答えを考えよう。');
  text('guide-question',c.question);
  $('guide-choices').replaceChildren(...c.choices.map(q=>make('li','',q)));
@@ -43,10 +46,11 @@ for(const c of G.list()){
  const img=make('img');img.src=c.image;img.alt='';img.width=160;img.height=120;img.loading='lazy';img.addEventListener('error',()=>img.hidden=true);
  b.append(img,make('strong','',c.name));b.addEventListener('click',()=>choose(c.id,true));objectButtons.set(c.id,b);$('guide-objects').append(b);
 }
-function print(mode){document.body.dataset.print=mode;window.print();}
+async function print(mode){const img=$('guide-sheet-image');try{await img.decode();}catch{}document.body.dataset.print=mode;window.print();}
 $('guide-print-learner').addEventListener('click',()=>print('learner'));
 $('guide-print-teacher').addEventListener('click',()=>print('teacher'));
 window.addEventListener('afterprint',()=>delete document.body.dataset.print);
+$('guide-sheet-image').addEventListener('error',e=>{e.currentTarget.hidden=true;});
 choose(current.id);
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 })();

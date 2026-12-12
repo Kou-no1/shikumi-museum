@@ -21,6 +21,8 @@ const server=http.createServer((req,res)=>{
  await page.waitForURL('**/guide.html');
  await page.locator('#guide-objects button').first().waitFor();
  assert.equal(await page.locator('#guide-objects button').count(),30);
+ await page.locator('#guide-sheet-image').evaluate(img=>img.decode());
+ assert.ok(await page.locator('#guide-sheet-image').isVisible());
  assert.ok(!(await page.locator('#guide-intro').innerText()).includes('インク'));
  assert.equal(await page.locator('.guide-print-answer').isVisible(),false);
  assert.equal(await page.locator('#guide-plans button').count(),6);
@@ -43,6 +45,8 @@ const server=http.createServer((req,res)=>{
  assert.equal(new URL(page.url()).searchParams.get('object'),'bicycle');
  await page.locator('details summary').click();
  assert.ok(await page.locator('#guide-answer').isVisible());
+ assert.ok(await page.locator('#guide-sources a').count()>0);
+ assert.ok((await page.locator('#guide-sources a').first().getAttribute('href')).startsWith('https://'));
  await page.locator('#guide-objects button').first().click();
  assert.equal(await page.locator('details').getAttribute('open'),null);
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
@@ -57,10 +61,17 @@ const server=http.createServer((req,res)=>{
   await page.emulateMedia({media:'screen'});
   const buttons=page.locator('#guide-objects button');
   await buttons.nth(G.list().findIndex(o=>o.id===c.id)).click();
+  await page.locator('#guide-sheet-image').evaluate(img=>img.decode());
+  assert.equal(await page.locator('#guide-sheet-image').getAttribute('src'),c.image);
+  assert.equal(await page.locator('#guide-sources a').count(),c.sources.length);
   await page.emulateMedia({media:'print'});
   for(const mode of ['learner','teacher']){
    await page.evaluate(m=>document.body.dataset.print=m,mode);
+   assert.equal(await page.locator('.guide-print-answer').isVisible(),mode==='teacher');
+   assert.ok(await page.locator('#guide-sheet-image').isVisible());
+   assert.ok(await page.locator('.guide-print-brand').isVisible());
    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true});
+   if(process.env.S58_QA_OUTPUT&&['ballpoint','bicycle','telescope'].includes(c.id)){fs.mkdirSync(process.env.S58_QA_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.S58_QA_OUTPUT,c.id+'-'+mode+'.pdf'),pdf);}
    const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
    assert.equal(pages,1,c.id+' '+mode+' A4 pages');
   }
@@ -72,6 +83,6 @@ const server=http.createServer((req,res)=>{
  assert.ok((await page.locator('#guide-title').innerText()).includes('ファスナー'));
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
  assert.deepEqual(errors,[]);
- console.log('Guide browser: 6 widths, 30 cards, 6 plans, 60 A4 page-count checks, stable worksheet link, browser Back, offline and storage isolation passed.');
+ console.log('Guide browser: 6 widths, 30 cards, 6 plans, 60 illustrated A4 page-count checks, source links, stable worksheet link, browser Back, offline and storage isolation passed.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -7,6 +7,7 @@ for(const c of cards){
  const o=D.objects.find(x=>x.objectId===c.id);
  assert.equal(c.question,o.question);assert.deepEqual(c.choices,o.choices);
  assert.ok(Number.isInteger(c.answer)&&c.answer>=0&&c.answer<c.choices.length,c.id+' valid answer');
+ assert.deepEqual(c.sources,o.sources.map(s=>({title:s.title,url:s.url,checkedAt:s.checkedAt})));assert.ok(c.sources.length&&c.sources.every(s=>s.title&&/^https:\/\//.test(s.url)&&s.checkedAt));
  assert.equal(c.explanation,o.explanation);assert.equal(c.safety,o.safety);assert.ok(c.safety.trim());
  assert.deepEqual(c.parts,o.parts.map(p=>({id:p.partId,name:p.name,role:p.function})));parts+=c.parts.length;
  for(const [kind,url] of Object.entries(c.routes))assert.equal(N.parse(url.slice(2)),kind+':'+c.id);
