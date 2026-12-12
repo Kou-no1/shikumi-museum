@@ -8,6 +8,9 @@ const objectButtons=new Map(),planButtons=new Map();
 function choose(id,focus=false){
  const c=G.card(id);if(!c)return;
  current=c;
+ // Keep the selected worksheet shareable and restore it after browser Back or reload.
+ // This is a stable content ID, not a learning record or personal identifier.
+ if(focus){try{const url=new URL(location.href);url.searchParams.set('object',c.id);history.replaceState(history.state,'',url);}catch{}}
  for(const [key,b] of objectButtons)b.setAttribute('aria-pressed',String(key===id));
  text('guide-status',c.name+' の観察ワーク');
  text('guide-title',c.name+' のしくみ');

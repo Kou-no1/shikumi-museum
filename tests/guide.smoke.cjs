@@ -24,7 +24,7 @@ const server=http.createServer((req,res)=>{
  assert.ok(!(await page.locator('#guide-intro').innerText()).includes('インク'));
  assert.equal(await page.locator('.guide-print-answer').isVisible(),false);
  assert.equal(await page.locator('#guide-plans button').count(),6);
- for(const width of [320,390,768,1440]){
+ for(const width of [320,375,390,768,1024,1440]){
   await page.setViewportSize({width,height:900});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'guide overflow '+width);
  }
@@ -33,6 +33,14 @@ const server=http.createServer((req,res)=>{
  await page.locator('#guide-plan-detail button').first().click();
  assert.ok((await page.locator('#guide-title').innerText()).includes('自転車'));
  assert.equal(await page.locator('#guide-gallery').getAttribute('href'),'./#/gallery/bicycle');
+ assert.equal(new URL(page.url()).searchParams.get('object'),'bicycle');
+ await page.reload({waitUntil:'domcontentloaded'});
+ assert.ok((await page.locator('#guide-title').innerText()).includes('自転車'));
+ await page.locator('#guide-gallery').click();
+ await page.waitForFunction(()=>document.body.dataset.view==='gallery');
+ await page.goBack({waitUntil:'domcontentloaded'});
+ assert.ok((await page.locator('#guide-title').innerText()).includes('自転車'));
+ assert.equal(new URL(page.url()).searchParams.get('object'),'bicycle');
  await page.locator('details summary').click();
  assert.ok(await page.locator('#guide-answer').isVisible());
  await page.locator('#guide-objects button').first().click();
@@ -64,6 +72,6 @@ const server=http.createServer((req,res)=>{
  assert.ok((await page.locator('#guide-title').innerText()).includes('ファスナー'));
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
  assert.deepEqual(errors,[]);
- console.log('Guide browser: 4 widths, 30 cards, 6 plans, 60 A4 page-count checks, offline and storage isolation passed.');
+ console.log('Guide browser: 6 widths, 30 cards, 6 plans, 60 A4 page-count checks, stable worksheet link, browser Back, offline and storage isolation passed.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -36,5 +36,10 @@ jobs:
         run: |
           set -e
           export S58_BROWSER_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
-          node tests/resume.test.cjs
-          for file in tests/*.smoke.cjs; do node "$file"; done
+          failed=0
+          for file in tests/resume.test.cjs tests/*.smoke.cjs; do
+            echo "::group::$file"
+            if node "$file"; then echo "PASS $file"; else echo "::error file=$file::Browser regression failed"; failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
