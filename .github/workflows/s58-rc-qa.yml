@@ -50,7 +50,7 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
-      - name: Preserve representative print samples
+      - name: Preserve all 60 illustrated print worksheets
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

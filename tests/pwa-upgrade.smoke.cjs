@@ -61,7 +61,7 @@ const server=http.createServer((req,res)=>{
   },{oldCache,newCache,otherCache});
   assert.ok(activated,'new cache activates only after old client closes');
   await next.goto(origin+'/');await next.waitForFunction(()=>!!navigator.serviceWorker.controller);
-  assert.ok((await next.locator('footer').textContent()).includes(newCache.slice('manabitane-s58-'.length)));
+  assert.ok((await next.locator('footer').textContent()).includes(newCache.slice('manabitane-s58-'.length).replace(/-build\.\d+$/,'')));
   assert.equal(await next.evaluate(key=>localStorage.getItem(key),C.key),raw,'update does not rewrite on load');
   await next.goto(origin+'/#/gallery/ballpoint');
   await next.locator('[data-action="lens-part:ball"]').first().click();

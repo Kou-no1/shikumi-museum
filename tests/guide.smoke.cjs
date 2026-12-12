@@ -70,8 +70,11 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.guide-print-answer').isVisible(),mode==='teacher');
    assert.ok(await page.locator('#guide-sheet-image').isVisible());
    assert.ok(await page.locator('.guide-print-brand').isVisible());
+   const boxes=await page.locator('.guide-writing').evaluateAll(items=>items.map(e=>({height:e.getBoundingClientRect().height,line:getComputedStyle(e,'::after').borderTopWidth})));
+   assert.equal(boxes.length,4);
+   assert.ok(boxes.every(b=>b.height>=(mode==='teacher'?56:76)&&parseFloat(b.line)>=1),c.id+' '+mode+' handwriting space');
    const pdf=await page.pdf({format:'A4',preferCSSPageSize:true});
-   if(process.env.S58_QA_OUTPUT&&['ballpoint','bicycle','telescope'].includes(c.id)){fs.mkdirSync(process.env.S58_QA_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.S58_QA_OUTPUT,c.id+'-'+mode+'.pdf'),pdf);}
+   if(process.env.S58_QA_OUTPUT){fs.mkdirSync(process.env.S58_QA_OUTPUT,{recursive:true});fs.writeFileSync(path.join(process.env.S58_QA_OUTPUT,c.id+'-'+mode+'.pdf'),pdf);}
    const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
    assert.equal(pages,1,c.id+' '+mode+' A4 pages');
   }
@@ -83,6 +86,6 @@ const server=http.createServer((req,res)=>{
  assert.ok((await page.locator('#guide-title').innerText()).includes('ファスナー'));
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
  assert.deepEqual(errors,[]);
- console.log('Guide browser: 6 widths, 30 cards, 6 plans, 60 illustrated A4 page-count checks, source links, stable worksheet link, browser Back, offline and storage isolation passed.');
+ console.log('Guide browser: 6 widths, 30 cards, 6 plans, 60 illustrated A4 page-count and handwriting-space checks, source links, stable worksheet link, browser Back, offline and storage isolation passed.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});
