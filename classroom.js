@@ -11,8 +11,8 @@ function config(){
  group('class-counts',[[5,'5問'],[10,'10問']],count,v=>count=v);
  $('class-pool').hidden=mode==='compare';$('class-count-note').textContent=mode==='compare'?'6つの比較テーマを順に出題します。':Math.min(count,C.search('',shelf).length)+'問出題します。';
 }
-function update(action){const n=T.step(state,action);if(n){access.stop();state=n;render();$('class-title')?.focus({preventScroll:true});}}
-function end(){access.stop();if(document.fullscreenElement===$('class-board'))document.exitFullscreen?.().catch(()=>{});state=null;$('class-board').hidden=true;$('class-config').hidden=false;$('class-start').focus();}
+function update(action){const n=T.step(state,action);if(n){access.stop();state=n;render();(action==='reveal'&&state.revealed?$('class-answer'):$('class-title'))?.focus({preventScroll:true});}}
+function end(){access.stop();if(document.fullscreenElement===$('class-board'))document.exitFullscreen?.().catch(()=>{});state=null;$('class-main').append($('class-access-panel'));$('class-board').hidden=true;$('class-config').hidden=false;$('class-start').focus();}
 function render(){
  const body=$('class-body'),controls=$('class-controls');body.replaceChildren();controls.replaceChildren();
  $('class-progress').textContent=state.index===state.ids.length?'全'+state.ids.length+'問 終了':(state.index+1)+' / '+state.ids.length+' 問';
@@ -22,7 +22,7 @@ function render(){
  const grid=make('div','class-objects');grid.dataset.count=String(q.cards.length);
  for(const c of q.cards){const face=make('article','class-object'),img=make('img');img.width=240;img.height=180;img.src=c.image;img.alt=c.objectName+'の外観イラスト';img.addEventListener('error',()=>img.hidden=true);face.append(img,make('h3','',c.objectName));if(c.partName)face.append(make('p','',c.partName));if(c.partView){const a=make('a','guide-entry guide-secondary','部品を模型で確認');a.href=c.partView;face.append(a);}grid.append(face);}
  box.append(grid,make('p','cards-small','絵は道具の外観です。部品そのものの形や寸法を示す図ではありません。'));
- if(q.answer!==null){const ans=make('div','class-answer');ans.id='class-answer';ans.append(make('h3','','答え・解説'),make('strong','',q.answer));if(q.detail)ans.append(make('p','',q.detail));box.append(ans);}
+ if(q.answer!==null){const ans=make('div','class-answer');ans.id='class-answer';ans.tabIndex=-1;ans.append(make('h3','','答え・解説'),make('strong','',q.answer));if(q.detail)ans.append(make('p','',q.detail));box.append(ans);}
  body.append(box);
  const prev=b('← 前の問題',()=>update('prev'),'class-prev','guide-entry guide-secondary');prev.disabled=state.index===0;
  const flip=b(state.revealed?'答えをとじる':'答えを表示',()=>update('reveal'),'class-reveal');
@@ -32,7 +32,7 @@ function render(){
  if(q.answer!==null)controls.append(b('答えを読む',()=>access.speak(q.answer+'。'+(q.detail||'')),'class-read-answer','guide-entry guide-secondary'));
  controls.append(b('出題設定に戻る',end,'class-end','guide-entry guide-secondary'));
 }
-$('class-start').addEventListener('click',()=>{state=T.create(mode,shelf,count,Math.floor(Math.random()*0x100000000));if(!state)return;$('class-config').hidden=true;$('class-board').hidden=false;render();$('class-title').focus();});
+$('class-start').addEventListener('click',()=>{state=T.create(mode,shelf,count,Math.floor(Math.random()*0x100000000));if(!state)return;$('class-config').hidden=true;$('class-board').hidden=false;$('class-board').append($('class-access-panel'));render();$('class-title').focus();});
 const full=$('class-fullscreen');
 function syncFull(){full.textContent=document.fullscreenElement===$('class-board')?'全画面を終了':'全画面表示';}
 full.disabled=!$('class-board').requestFullscreen||!document.fullscreenEnabled;

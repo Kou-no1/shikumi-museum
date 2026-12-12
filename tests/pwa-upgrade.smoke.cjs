@@ -72,7 +72,7 @@ const server=http.createServer((req,res)=>{
   assert.ok((await next.goto(origin+'/guide.html?object=zipper')).fromServiceWorker());
   assert.ok((await next.locator('#guide-title').textContent()).includes('ファスナー'));
   assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);
-  if(newCache.includes('v1.1.')){assert.ok((await next.goto(origin+'/cards.html?card=01-03')).fromServiceWorker());await next.locator('#cards-flip').click();assert.ok((await next.locator('#cards-answer-title').textContent()).includes('インクを紙に移す'));assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);}
+  if(newCache.includes('v1.1.')){assert.ok((await next.goto(origin+'/cards.html?card=01-03')).fromServiceWorker());await next.locator('#cards-flip').click();assert.ok((await next.locator('#cards-answer-title').textContent()).includes('インクを紙に移す'));assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);if(newCache.includes('rc.6')){assert.ok((await next.goto(origin+'/classroom.html')).fromServiceWorker());await next.locator('#class-start').click();await next.locator('#class-reveal').click();assert.ok(await next.locator('#class-answer').isVisible());assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);}}
   const after=await next.evaluate(()=>caches.keys());assert.ok(!after.includes(oldCache)&&after.includes(newCache)&&after.includes(otherCache));
   assert.deepEqual(errors,[]);
   console.log('PWA upgrade: old installed cache, old-client hold, new activation, unrelated cache, legacy record + new discovery, offline guide passed.');
