@@ -157,7 +157,7 @@ const readSave = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)
 
   await step('Gallery zoom retains the selected motion stage and canvas', async () => {
     await page.locator('#home').click();
-    await page.locator('.hero-actions [data-action="play-open"]').click();
+    await page.locator('.museum-recommend [data-action^="play-open:"]').click();
     const firstStage = await page.locator('#gallery-play-count').textContent();
     await clickAction('gallery-play-next');
     const nextStage = await page.locator('#gallery-play-count').textContent();
@@ -204,7 +204,7 @@ const readSave = () => page.evaluate(key => JSON.parse(localStorage.getItem(key)
       const names = (await caches.keys()).filter(name => name.startsWith('manabitane-s58-'));
       return (await Promise.all(names.map(async name => (await (await caches.open(name)).keys()).map(request => new URL(request.url).pathname)))).flat();
     });
-    for (const file of ['/design-system.css', '/banner.js', '/assets/banner/museum-poster.webp']) assert.ok(cached.includes(file), `${file} missing from offline cache`);
+    for (const file of ['/design-system.css', '/banner.js', '/learning-paths.css', '/discovery-paths.js', '/discovery-paths-ui.js', '/exhibit-session.js', '/navigation.js', '/assets/banner/museum-poster-credit-v281.webp']) assert.ok(cached.includes(file), `${file} missing from offline cache`);
     assert.equal(cached.filter(url => /\.(mp4|webm)(?:\?|$)/.test(url)).length, 0);
     assert.equal(requests.filter(url => /\.(mp4|webm)(?:\?|$)/.test(url)).length, 0);
     const save = await readSave();

@@ -147,8 +147,7 @@
   }
   .museum-home .museum-film::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, #081420 0%, #081420f2 20%, #081420c4 38%, #08142033 62%, #08142000 82%),
-      linear-gradient(0deg, #081420b8, transparent 22%);
+    background: linear-gradient(90deg, #081420 0%, #081420f2 20%, #081420c4 38%, #08142033 62%, #08142000 82%);
   }
   .museum-home .hero-kicker { font-size: .62rem; letter-spacing: .16em; color: #e4bb87; margin-bottom: 20px; gap: 10px; }
   .museum-home .hero-kicker-line { width: 26px; background: var(--museum-brass); }
@@ -310,7 +309,7 @@
     .site-header .site-nav button { font-size: .78rem; padding-inline: 11px; }
     .museum-home .museum-hero .hero-copy { width: 62%; padding: 38px 0 40px 32px; }
     .museum-home .museum-hero h1 { font-size: 2.35rem; }
-    .museum-home .museum-film::after { background: linear-gradient(90deg, #081420 0%, #081420e6 28%, #081420a6 49%, #08142000 85%), linear-gradient(0deg, #081420b8, transparent 25%); }
+    .museum-home .museum-film::after { background: linear-gradient(90deg, #081420 0%, #081420e6 28%, #081420a6 49%, #08142000 85%); }
     .museum-home .film-caption { bottom: 48px; right: 20px; }
     .museum-home .film-caption > div { display: none; }
     .museum-home .film-note { right: 20px; max-width: 25ch; }
@@ -340,7 +339,7 @@
     .museum-home .museum-film { position: relative; grid-row: 1; grid-column: 1; z-index: 0; inset: auto; min-width: 0; width: 100%; }
     .museum-home .film-frame { position: relative; inset: auto; height: auto; width: 100%; aspect-ratio: 16 / 9; border-radius: 0; }
     .museum-home .film-frame img, .museum-home .film-frame video { object-fit: contain; object-position: center; }
-    .museum-home .museum-film::after { background: linear-gradient(0deg, #08142099, transparent 35%); }
+    .museum-home .museum-film::after { background: none; }
     .museum-home .film-caption { right: 13px; bottom: 12px; }
     .museum-home .film-control { min-height: 48px; background: #081420df; padding: 8px 12px; font-size: .72rem; }
     .museum-home .film-note { top: 10px; left: 13px; right: auto; bottom: auto; max-width: calc(100% - 26px); font-size: .58rem; color: #d6dce3; text-align: left; }
