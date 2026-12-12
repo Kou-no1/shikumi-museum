@@ -15,11 +15,14 @@ const server=http.createServer((req,res)=>{
  const context=await browser.newContext({reducedMotion:'reduce'}),page=await context.newPage(),errors=[];
  page.on('pageerror',e=>errors.push(String(e)));
  await page.goto(origin+'/');
- await page.evaluate(async key=>{await navigator.serviceWorker.ready;localStorage.setItem(key,JSON.stringify({guideTest:'preserve'}));},C.key);
+ const original=JSON.stringify(C.fresh());
+ await page.evaluate(async ({key,original})=>{await navigator.serviceWorker.ready;localStorage.setItem(key,original);},{key:C.key,original});
  await page.locator('a[href="guide.html"]').first().click();
  await page.waitForURL('**/guide.html');
  await page.locator('#guide-objects button').first().waitFor();
  assert.equal(await page.locator('#guide-objects button').count(),30);
+ assert.ok(!(await page.locator('#guide-intro').innerText()).includes('インク'));
+ assert.equal(await page.locator('.guide-print-answer').isVisible(),false);
  assert.equal(await page.locator('#guide-plans button').count(),6);
  for(const width of [320,390,768,1440]){
   await page.setViewportSize({width,height:900});
@@ -34,19 +37,33 @@ const server=http.createServer((req,res)=>{
  assert.ok(await page.locator('#guide-answer').isVisible());
  await page.locator('#guide-objects button').first().click();
  assert.equal(await page.locator('details').getAttribute('open'),null);
- assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).guideTest,C.key),'preserve');
+ assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
  await page.emulateMedia({media:'print'});
  await page.evaluate(()=>document.body.dataset.print='learner');
  assert.equal(await page.locator('.guide-print-answer').isVisible(),false);
  await page.evaluate(()=>document.body.dataset.print='teacher');
  assert.equal(await page.locator('.guide-print-answer').isVisible(),true);
+ // Check every worksheet's print page count using Chromium's PDF output.
+ const G=require('../guide-data.js');
+ for(const c of G.list()){
+  await page.emulateMedia({media:'screen'});
+  const buttons=page.locator('#guide-objects button');
+  await buttons.nth(G.list().findIndex(o=>o.id===c.id)).click();
+  await page.emulateMedia({media:'print'});
+  for(const mode of ['learner','teacher']){
+   await page.evaluate(m=>document.body.dataset.print=m,mode);
+   const pdf=await page.pdf({format:'A4',preferCSSPageSize:true});
+   const pages=(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length;
+   assert.equal(pages,1,c.id+' '+mode+' A4 pages');
+  }
+ }
  await page.emulateMedia({media:'screen'});
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await context.setOffline(true);
  const response=await page.goto(origin+'/guide.html?object=zipper');assert.ok(response.fromServiceWorker());
  assert.ok((await page.locator('#guide-title').innerText()).includes('ファスナー'));
- assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).guideTest,C.key),'preserve');
+ assert.equal(await page.evaluate(key=>localStorage.getItem(key),C.key),original);
  assert.deepEqual(errors,[]);
- console.log('Guide browser: 4 widths, 30 cards, 6 plans, two print modes, offline and storage isolation passed.');
+ console.log('Guide browser: 4 widths, 30 cards, 6 plans, 60 A4 page-count checks, offline and storage isolation passed.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}
 })().catch(e=>{console.error(e);process.exitCode=1;});

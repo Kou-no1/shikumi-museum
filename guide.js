@@ -11,7 +11,7 @@ function choose(id,focus=false){
  for(const [key,b] of objectButtons)b.setAttribute('aria-pressed',String(key===id));
  text('guide-status',c.name+' の観察ワーク');
  text('guide-title',c.name+' のしくみ');
- text('guide-intro',c.intro);
+ text('guide-intro','先に予想し、模型を動かしてから答えを考えよう。');
  text('guide-question',c.question);
  $('guide-choices').replaceChildren(...c.choices.map(q=>make('li','',q)));
  text('guide-parts','注目する部品：'+c.parts.map(p=>p.name).join('・'));
