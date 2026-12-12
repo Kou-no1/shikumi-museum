@@ -74,7 +74,7 @@ function home(focus=true){
   ${[['01','自由に展示を見る','30の道具から気になるものへ','free'],['02','テーマから選ぶ','電気・力・光など、5つの世界へ','theme-all'],['03','知りたいことを探す','道具・部品・ことばから見つける','quick-focus']].map(([n,title,desc,a])=>btn(`<span class="wayfinding-number">${n}</span><span class="wayfinding-copy"><strong>${title}</strong><span>${desc}</span></span><span class="wayfinding-arrow" aria-hidden="true">↗</span>`,a,'wayfinding-card')).join('')}
  </nav>
  ${pathResumeCard()}
- <div class="guide-home-entry no-print"><a class="guide-entry" href="guide.html">家庭・授業で使う観察ガイド →</a><small>30展示の予想・観察・説明ワークと6つの活用コース</small></div>
+ <div class="guide-home-entry no-print"><a class="guide-entry" href="guide.html">家庭・授業で使う観察ガイド →</a><small>30展示の予想・観察・説明ワークと6つの活用コース</small><a class="guide-entry guide-secondary" href="cards.html">102枚の部品カードで練習 →</a></div>
  <section class="museum-recommend" aria-label="今日のおすすめ展示">
   <div class="museum-recommend-art">${photo(recommended,'hero-art',false)}</div>
   <div class="museum-recommend-copy"><span class="eyebrow">今日のおすすめ / PICK UP</span><h2>${name(recommended)}</h2><p>${esc(recommended.intro)}</p><small class="muted">${gradeName?esc(gradeName)+'の学びに関連する展示':'どの展示からでも始められます'}</small></div>
