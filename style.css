@@ -320,3 +320,32 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .visual-plate-viewport{background:white;color:black}
 @media(max-width:600px){.visual-plate-viewport{height:clamp(240px,72vw,410px)}.visual-toolbar .row{gap:5px}.visual-plate .visual-toolbar button{padding:6px;font-size:.88rem}}
 @media print{.visual-archive-shortcuts{display:none!important}}
+
+/* v0.20.0 part discovery collection */
+.part-collection-meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1fr) auto;gap:10px;align-items:center;padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.part-collection-meter strong,.part-collection-meter small{display:block}
+.part-collection-meter progress,.part-collection-overall progress,.part-collection-name progress{width:100%;accent-color:#267d77}
+.part-collection-meter button{min-height:48px;white-space:normal}
+.part-collection-overall{display:grid;grid-template-columns:minmax(100px,auto) minmax(80px,1fr);gap:8px 16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.part-collection-overall strong{font-size:clamp(1.4rem,4vw,2.1rem);display:block;font-variant-numeric:tabular-nums}
+.part-collection-overall span{font-size:.85rem}.part-collection-overall p{grid-column:1/-1;margin:0}
+.part-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.part-collection-exhibit{border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0;overflow:hidden}
+.part-collection-exhibit summary{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:10px;cursor:pointer;min-height:92px;align-items:center;list-style:none}
+.part-collection-exhibit summary::-webkit-details-marker{display:none}
+.part-collection-exhibit summary:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.part-collection-name{display:grid;gap:4px;font-weight:700;overflow-wrap:anywhere}
+.part-collection-name small{font-size:.8rem;font-weight:500}
+.part-collection-art{width:72px;height:72px;display:grid;place-items:center;overflow:hidden;background:#faf5e8;border-radius:8px}
+.part-collection-art img{width:100%;height:100%;object-fit:contain}.part-collection-art img[hidden],.part-collection-art .art-note{display:none}
+.part-collection-art .photo-fallback{font-size:.7rem}
+.part-collection-exhibit[open] summary{border-bottom:1px solid var(--line)}
+.part-collection-parts{list-style:none;display:grid;gap:8px;margin:0;padding:12px}
+.part-collection-parts li{display:flex;align-items:start;gap:8px;overflow-wrap:anywhere}
+.part-collection-parts small{display:block;font-size:.75rem}
+.part-collection-links{display:grid;gap:8px;padding:0 12px 12px}
+.part-collection-links button{min-height:48px;white-space:normal}
+.high .part-collection-meter,.high .part-collection-overall,.high .part-collection-exhibit,.high .part-collection-art{background:white;color:black;border-color:black}
+.high .part-collection-meter progress,.high .part-collection-overall progress,.high .part-collection-name progress{accent-color:#000}
+@media(max-width:800px){.part-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.part-collection-grid{grid-template-columns:minmax(0,1fr)}.part-collection-meter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.part-collection-meter button{grid-column:1/-1}.part-collection-meter small{font-size:.8rem}}

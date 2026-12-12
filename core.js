@@ -1,12 +1,13 @@
 (function(g){'use strict';
 const D=typeof module==='object'?require('./data.js'):g.MUSEUM;
 const ids=new Set(D.objects.map(x=>x.objectId)); const key='manabitane.s58.progress.v1';
-const saveFields=new Set(['schemaVersion','grade','last','unit','done','assembled','settings','exhibitResume','discoveryProgress']);
+const saveFields=new Set(['schemaVersion','grade','last','unit','done','assembled','settings','exhibitResume','discoveryProgress','partCollection']);
 const settingFields=['contrast','reading','detail','reduced'];
 const emptyDiscovery=()=>({schemaVersion:1,records:[]});
+const partAPI=()=>typeof module==='object'?require('./part-collection.js'):g.PARTCOLLECTION;
 const resumeAPI=()=>typeof module==='object'?require('./exhibit-session.js'):g.EXHIBITSESSION;
 const discoveryAPI=()=>typeof module==='object'?require('./discovery-paths.js'):g.DISCOVERYPATHS;
-const fresh=()=>({schemaVersion:1,grade:null,last:null,unit:null,done:[],assembled:[],settings:{contrast:false,reading:true,detail:false,reduced:false},exhibitResume:null,discoveryProgress:emptyDiscovery()});
+const fresh=()=>({schemaVersion:1,grade:null,last:null,unit:null,done:[],assembled:[],settings:{contrast:false,reading:true,detail:false,reduced:false},exhibitResume:null,discoveryProgress:emptyDiscovery(),partCollection:partAPI().fresh()});
 function discoveryProgress(value){
  if(value===undefined)return emptyDiscovery();
  const api=discoveryAPI();if(!api?.decodeCollection)throw Error('探検記録を読み込む機能がありません');
@@ -21,7 +22,7 @@ function valid(s){
  if(!s.settings||typeof s.settings!=='object'||Array.isArray(s.settings)||Object.keys(s.settings).some(k=>!settingFields.includes(k))||!settingFields.every(k=>typeof s.settings[k]==='boolean'))return false;
  // A future record must reach the app's read-only protection, not be downgraded.
  if(s.exhibitResume&&typeof s.exhibitResume==='object'&&s.exhibitResume.schemaVersion!==undefined&&s.exhibitResume.schemaVersion!==1)return false;
- try{discoveryProgress(s.discoveryProgress);}catch{return false;}
+ try{discoveryProgress(s.discoveryProgress);partAPI().decode(s.partCollection);}catch{return false;}
  return true;
 }
 function decode(text){
@@ -32,7 +33,7 @@ function decode(text){
   // A broken v1 navigation point does not invalidate completed learning records.
   exhibitResume=api.normalize(s.exhibitResume);
  }
- return {schemaVersion:1,grade:s.grade,last:s.last,unit:s.unit,done:[...s.done],assembled:[...(s.assembled||[])],settings:{contrast:s.settings.contrast,reading:s.settings.reading,detail:s.settings.detail,reduced:s.settings.reduced},exhibitResume,discoveryProgress:discoveryProgress(s.discoveryProgress)};
+ return {schemaVersion:1,grade:s.grade,last:s.last,unit:s.unit,done:[...s.done],assembled:[...(s.assembled||[])],settings:{contrast:s.settings.contrast,reading:s.settings.reading,detail:s.settings.detail,reduced:s.settings.reduced},exhibitResume,discoveryProgress:discoveryProgress(s.discoveryProgress),partCollection:partAPI().decode(s.partCollection)};
 }
 function gear(front,rear,turns){if(![front,rear].every(n=>Number.isInteger(n)&&n>=12&&n<=60)||!Number.isFinite(turns)||!Number.isInteger(turns*4)||turns<0||turns>12)throw RangeError('範囲外');return {ratio:front/rear,rearTurns:turns*front/rear,links:turns*front};}
 // Distinct discrete stages: intake, compression, delivery. No measured pressure.
