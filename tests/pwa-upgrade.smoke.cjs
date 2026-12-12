@@ -9,7 +9,7 @@ if(!legacy||!fs.existsSync(path.join(legacy,'sw.js')))throw Error('S58_LEGACY_RO
 const oldRoot=path.resolve(legacy),oldC=require(path.join(oldRoot,'core.js'));
 const cacheAt=dir=>vm.runInNewContext(fs.readFileSync(path.join(dir,'sw.js'),'utf8')+'\n;CACHE',{self:{addEventListener(){}}});
 const oldCache=cacheAt(oldRoot),newCache=cacheAt(root),otherCache='unrelated-app-test';
-assert.equal(oldCache,'manabitane-s58-v0.19.0-public.1');assert.notEqual(oldCache,newCache);assert.equal(oldC.key,C.key);
+assert.ok(['manabitane-s58-v0.19.0-public.1','manabitane-s58-v1.0.0-build.2'].includes(oldCache));const oldVersion=oldCache.includes('v0.19.0')?'v0.19.0':'v1.0.0';assert.notEqual(oldCache,newCache);assert.equal(oldC.key,C.key);
 let live=oldRoot;
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json','.webm':'video/webm','.mp4':'video/mp4','.svg':'image/svg+xml'};
 const server=http.createServer((req,res)=>{
@@ -25,18 +25,18 @@ const server=http.createServer((req,res)=>{
   const origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({headless:true,executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath()});
   const context=await browser.newContext({reducedMotion:'reduce'});
-  const seed=oldC.fresh();seed.grade='4';seed.last='ballpoint';seed.done=['stapler'];seed.assembled=['ballpoint'];seed.settings.contrast=true;
+  const seed=oldC.fresh();seed.grade='4';seed.last='ballpoint';seed.done=['stapler'];seed.assembled=['ballpoint'];seed.settings.contrast=true;if(seed.partCollection)seed.partCollection.found=['zipper:slider'];
   await context.addInitScript(({key,seed})=>{if(location.protocol==='http:'&&localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(seed));},{key:C.key,seed});
   const errors=[];const old=await context.newPage();
   old.on('pageerror',e=>errors.push(String(e)));
   await old.goto(origin+'/');await old.waitForFunction(()=>!!navigator.serviceWorker.controller);
   await old.evaluate(async name=>{await caches.open(name);},otherCache);
-  assert.ok((await old.locator('footer').textContent()).includes('v0.19.0'));
+  assert.ok((await old.locator('footer').textContent()).includes(oldVersion));
   const raw=await old.evaluate(key=>localStorage.getItem(key),C.key);
   assert.deepEqual(JSON.parse(raw),seed);
   await context.setOffline(true);
   assert.ok((await old.reload()).fromServiceWorker());
-  assert.ok((await old.locator('footer').textContent()).includes('v0.19.0'));
+  assert.ok((await old.locator('footer').textContent()).includes(oldVersion));
   await context.setOffline(false);
 
   const workerEvent=context.waitForEvent('serviceworker',{timeout:30000});
@@ -44,7 +44,7 @@ const server=http.createServer((req,res)=>{
   await old.evaluate(async()=>{const r=await navigator.serviceWorker.ready;await r.update();});
   const worker=await workerEvent;
   await old.waitForFunction(async()=>{const r=await navigator.serviceWorker.getRegistration();return r?.waiting?.state==='installed';},{},{timeout:30000});
-  assert.ok((await old.locator('footer').textContent()).includes('v0.19.0'),'open tab stays old');
+  assert.ok((await old.locator('footer').textContent()).includes(oldVersion),'open tab stays old');
   const before=await old.evaluate(()=>caches.keys());assert.ok(before.includes(oldCache)&&before.includes(newCache)&&before.includes(otherCache));
   assert.equal(await old.evaluate(key=>localStorage.getItem(key),C.key),raw);
   // Keep the context alive with an uncontrolled blank document; closing the old tab permits activation.
@@ -67,11 +67,12 @@ const server=http.createServer((req,res)=>{
   await next.locator('[data-action="lens-part:ball"]').first().click();
   const saved=C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key));
   for(const k of ['grade','done','assembled','settings'])assert.deepEqual(saved[k],seed[k],k+' preserved');
-  assert.deepEqual(saved.partCollection.found,['ballpoint:ball']);
+  assert.deepEqual(saved.partCollection.found,['ballpoint:ball',...(seed.partCollection?.found||[])]);
   await context.setOffline(true);
   assert.ok((await next.goto(origin+'/guide.html?object=zipper')).fromServiceWorker());
   assert.ok((await next.locator('#guide-title').textContent()).includes('ファスナー'));
   assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);
+  if(newCache.includes('v1.1.')){assert.ok((await next.goto(origin+'/cards.html?card=01-03')).fromServiceWorker());await next.locator('#cards-flip').click();assert.ok((await next.locator('#cards-answer-title').textContent()).includes('インクを紙に移す'));assert.deepEqual(C.decode(await next.evaluate(key=>localStorage.getItem(key),C.key)),saved);}
   const after=await next.evaluate(()=>caches.keys());assert.ok(!after.includes(oldCache)&&after.includes(newCache)&&after.includes(otherCache));
   assert.deepEqual(errors,[]);
   console.log('PWA upgrade: old installed cache, old-client hold, new activation, unrelated cache, legacy record + new discovery, offline guide passed.');

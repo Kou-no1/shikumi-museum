@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - release/s58-v1.0.0-rc
+      - feature/s58-v1.1-paper-card-studio
   workflow_dispatch:
 permissions:
   contents: read
@@ -43,12 +44,17 @@ jobs:
           mkdir -p "$S58_LEGACY_ROOT"
           git archive b9d621a292b544c2625f0545bb5df880aaa7d3ce | tar -x -C "$S58_LEGACY_ROOT"
           export S58_QA_OUTPUT="$RUNNER_TEMP/s58-qa-samples"
+          git fetch --no-tags --depth=1 origin a4ce930ff66c5645afa0806b7c9cf6c0b7060a48
+          export S58_V1_ROOT="$RUNNER_TEMP/s58-public-v1"
+          mkdir -p "$S58_V1_ROOT"
+          git archive a4ce930ff66c5645afa0806b7c9cf6c0b7060a48 | tar -x -C "$S58_V1_ROOT"
           failed=0
           for file in tests/resume.test.cjs tests/*.smoke.cjs; do
             echo "::group::$file"
             if node "$file"; then echo "PASS $file"; else echo "::error file=$file::Browser regression failed"; failed=1; fi
             echo "::endgroup::"
           done
+          if S58_LEGACY_ROOT="$S58_V1_ROOT" node tests/pwa-upgrade.smoke.cjs; then echo "PASS V1.0 → next upgrade"; else failed=1; fi
           exit "$failed"
       - name: Preserve all 60 illustrated print worksheets
         if: always()
