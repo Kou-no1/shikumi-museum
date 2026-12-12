@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),exists=p=>fs.existsSync(path.join(root,p));
 const sw=read('sw.js'),manifest=JSON.parse(read('manifest.webmanifest'));
 const cfg=vm.runInNewContext(sw+'\n;({CACHE,FILES})',{self:{addEventListener(){}}});
-assert.equal(cfg.CACHE,'manabitane-s58-v1.0.0-rc.3');
+assert.equal(cfg.CACHE,'manabitane-s58-v1.0.0-rc.4');
 assert.equal(new Set(cfg.FILES).size,cfg.FILES.length);
 for(const f of cfg.FILES){assert.ok(f.startsWith('./'));assert.ok(exists(f),'Missing required cache file '+f);assert.ok(!/\.(mp4|webm)$/.test(f),'Optional film in required cache '+f);}
 for(const page of ['index.html','guide.html']){
