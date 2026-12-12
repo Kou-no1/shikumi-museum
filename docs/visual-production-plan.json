@@ -1,0 +1,3722 @@
+{
+  "schemaVersion": 1,
+  "scope": "S58 visual production",
+  "policy": "生成原画は未審査のまま公開しない。寸法・機種固有の構造を断定しない。基本展示と発展型の機構を混同しない。番号・文字は審査後に組版で追加。",
+  "artDirection": "GPT Imagesによる精密な科学図鑑イラスト。白から暖色の無地背景、リアルな質感、落ち着いた光、主役が大きい構図、文字・ロゴなし。既存外観・出典を参考にし、原図は転載しない。原本は可能な限り高解像度、公開派生WebPは長辺1200px以上。",
+  "reviewChecklist": [
+    "対象機構・方式が基本展示と一致",
+    "必要部品の位置・接続・動作に矛盾がない",
+    "不必要な部品や機能を捏造していない",
+    "観察範囲と実寸・分解順を混同しない",
+    "出典参照と権利・アプリ利用の確認",
+    "公開用WebPの寸法とSHA-256を実ファイルから検証",
+    "スマホでの読みやすさ・フォールバック確認"
+  ],
+  "items": [
+    {
+      "id": "ballpoint:cutaway",
+      "objectId": "ballpoint",
+      "title": "ボールペン",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "generated-draft-not-reviewed",
+      "expectedAppPath": "assets/cutaway/ballpoint.webp",
+      "parts": [
+        {
+          "partId": "reservoir",
+          "name": "インク収容部",
+          "role": "インクをためる"
+        },
+        {
+          "partId": "tip",
+          "name": "チップ",
+          "role": "ボールを支える"
+        },
+        {
+          "partId": "ball",
+          "name": "ボール",
+          "role": "インクを紙に移す"
+        }
+      ],
+      "modelScope": "ノック式の一例では、カムによる係止とばねで筆記体を出し入れする。筆記のしくみと出没機構は別。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：ボールペンのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/ballpoint-pen/structure/"
+        },
+        {
+          "title": "J-GLOBAL：ノック式筆記具（構造の一例）",
+          "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=200903055781477685"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false,
+      "draft": {
+        "originalName": "a_highly_detailed_realistic_technical_illustratio.png",
+        "format": "PNG",
+        "widthPx": 1536,
+        "heightPx": 1024,
+        "bytes": 2376199,
+        "sha256": "06d408b6c85d89fb49951228601749fb19d3106c3019c8be184764805d4455b2",
+        "storage": "会話内の生成原画。GitHubには未登録。",
+        "reviewFocus": [
+          "ボールの保持部・インク供給経路の整合",
+          "拡大円と全体の形状の整合",
+          "透明外筒とインク収容部の区別",
+          "方式の一般化と非実測図である旨の明記"
+        ]
+      }
+    },
+    {
+      "id": "ballpoint:exploded",
+      "objectId": "ballpoint",
+      "title": "ボールペン",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/ballpoint.webp",
+      "parts": [
+        {
+          "partId": "reservoir",
+          "name": "インク収容部",
+          "role": "インクをためる"
+        },
+        {
+          "partId": "tip",
+          "name": "チップ",
+          "role": "ボールを支える"
+        },
+        {
+          "partId": "ball",
+          "name": "ボール",
+          "role": "インクを紙に移す"
+        }
+      ],
+      "modelScope": "ノック式の一例では、カムによる係止とばねで筆記体を出し入れする。筆記のしくみと出没機構は別。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：ボールペンのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/ballpoint-pen/structure/"
+        },
+        {
+          "title": "J-GLOBAL：ノック式筆記具（構造の一例）",
+          "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=200903055781477685"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "ballpoint:macro",
+      "objectId": "ballpoint",
+      "title": "ボールペン",
+      "use": "macro",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/macro/ballpoint.webp",
+      "parts": [
+        {
+          "partId": "reservoir",
+          "name": "インク収容部",
+          "role": "インクをためる"
+        },
+        {
+          "partId": "tip",
+          "name": "チップ",
+          "role": "ボールを支える"
+        },
+        {
+          "partId": "ball",
+          "name": "ボール",
+          "role": "インクを紙に移す"
+        }
+      ],
+      "modelScope": "ノック式の一例では、カムによる係止とばねで筆記体を出し入れする。筆記のしくみと出没機構は別。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：ボールペンのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/ballpoint-pen/structure/"
+        },
+        {
+          "title": "J-GLOBAL：ノック式筆記具（構造の一例）",
+          "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=200903055781477685"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "mechanical-pencil:cutaway",
+      "objectId": "mechanical-pencil",
+      "title": "シャープペンシル",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/mechanical-pencil.webp",
+      "parts": [
+        {
+          "partId": "knock",
+          "name": "ノックボタン",
+          "role": "指の力を伝える"
+        },
+        {
+          "partId": "chuck",
+          "name": "芯チャック",
+          "role": "芯をつかむ"
+        },
+        {
+          "partId": "ring",
+          "name": "チャックリング",
+          "role": "チャックの開閉を制御する"
+        },
+        {
+          "partId": "retainer",
+          "name": "芯戻り止め",
+          "role": "芯の落下を防ぐ"
+        }
+      ],
+      "modelScope": "一般的なノック式の一例。チャックリングでチャックの開閉を制御し、芯戻り止めが芯の落下を防ぐ。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：シャープペンシルのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/mechanical-pencil/structure/"
+        },
+        {
+          "title": "PILOT：一般的なシャープペンシルの仕組み",
+          "url": "https://www.pilot.co.jp/support/sharppen/1120630707626.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "mechanical-pencil:exploded",
+      "objectId": "mechanical-pencil",
+      "title": "シャープペンシル",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/mechanical-pencil.webp",
+      "parts": [
+        {
+          "partId": "knock",
+          "name": "ノックボタン",
+          "role": "指の力を伝える"
+        },
+        {
+          "partId": "chuck",
+          "name": "芯チャック",
+          "role": "芯をつかむ"
+        },
+        {
+          "partId": "ring",
+          "name": "チャックリング",
+          "role": "チャックの開閉を制御する"
+        },
+        {
+          "partId": "retainer",
+          "name": "芯戻り止め",
+          "role": "芯の落下を防ぐ"
+        }
+      ],
+      "modelScope": "一般的なノック式の一例。チャックリングでチャックの開閉を制御し、芯戻り止めが芯の落下を防ぐ。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：シャープペンシルのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/mechanical-pencil/structure/"
+        },
+        {
+          "title": "PILOT：一般的なシャープペンシルの仕組み",
+          "url": "https://www.pilot.co.jp/support/sharppen/1120630707626.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "mechanical-pencil:macro",
+      "objectId": "mechanical-pencil",
+      "title": "シャープペンシル",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/mechanical-pencil.webp",
+      "parts": [
+        {
+          "partId": "knock",
+          "name": "ノックボタン",
+          "role": "指の力を伝える"
+        },
+        {
+          "partId": "chuck",
+          "name": "芯チャック",
+          "role": "芯をつかむ"
+        },
+        {
+          "partId": "ring",
+          "name": "チャックリング",
+          "role": "チャックの開閉を制御する"
+        },
+        {
+          "partId": "retainer",
+          "name": "芯戻り止め",
+          "role": "芯の落下を防ぐ"
+        }
+      ],
+      "modelScope": "一般的なノック式の一例。チャックリングでチャックの開閉を制御し、芯戻り止めが芯の落下を防ぐ。",
+      "sourceRefs": [
+        {
+          "title": "日本筆記具工業会：シャープペンシルのしくみ",
+          "url": "https://www.jwima.org/knowledge/types/mechanical-pencil/structure/"
+        },
+        {
+          "title": "PILOT：一般的なシャープペンシルの仕組み",
+          "url": "https://www.pilot.co.jp/support/sharppen/1120630707626.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "stapler:cutaway",
+      "objectId": "stapler",
+      "title": "ホチキス",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/stapler.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "driver",
+          "name": "ドライバ",
+          "role": "針を押し下げる"
+        },
+        {
+          "partId": "staple",
+          "name": "針",
+          "role": "紙をとめる"
+        },
+        {
+          "partId": "clincher",
+          "name": "クリンチャ",
+          "role": "針を曲げる"
+        }
+      ],
+      "modelScope": "一般的な卓上型の一例。ばねが針を送り、ドライバが針を押し下げる。クリンチャが針を曲げる。",
+      "sourceRefs": [
+        {
+          "title": "マックス：ホッチキスの仕組み",
+          "url": "https://www.max-ltd.co.jp/about/company/irc_page/202504170905034245.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "stapler:exploded",
+      "objectId": "stapler",
+      "title": "ホチキス",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/stapler.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "driver",
+          "name": "ドライバ",
+          "role": "針を押し下げる"
+        },
+        {
+          "partId": "staple",
+          "name": "針",
+          "role": "紙をとめる"
+        },
+        {
+          "partId": "clincher",
+          "name": "クリンチャ",
+          "role": "針を曲げる"
+        }
+      ],
+      "modelScope": "一般的な卓上型の一例。ばねが針を送り、ドライバが針を押し下げる。クリンチャが針を曲げる。",
+      "sourceRefs": [
+        {
+          "title": "マックス：ホッチキスの仕組み",
+          "url": "https://www.max-ltd.co.jp/about/company/irc_page/202504170905034245.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "stapler:macro",
+      "objectId": "stapler",
+      "title": "ホチキス",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/stapler.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "driver",
+          "name": "ドライバ",
+          "role": "針を押し下げる"
+        },
+        {
+          "partId": "staple",
+          "name": "針",
+          "role": "紙をとめる"
+        },
+        {
+          "partId": "clincher",
+          "name": "クリンチャ",
+          "role": "針を曲げる"
+        }
+      ],
+      "modelScope": "一般的な卓上型の一例。ばねが針を送り、ドライバが針を押し下げる。クリンチャが針を曲げる。",
+      "sourceRefs": [
+        {
+          "title": "マックス：ホッチキスの仕組み",
+          "url": "https://www.max-ltd.co.jp/about/company/irc_page/202504170905034245.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "zipper:cutaway",
+      "objectId": "zipper",
+      "title": "ファスナー",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/zipper.webp",
+      "parts": [
+        {
+          "partId": "slider",
+          "name": "スライダー",
+          "role": "左右の歯を導く"
+        },
+        {
+          "partId": "elements",
+          "name": "エレメント",
+          "role": "かみ合って閉じる"
+        },
+        {
+          "partId": "tape",
+          "name": "テープ",
+          "role": "歯を取り付ける"
+        }
+      ],
+      "modelScope": "エレメント、スライダー、テープが主要部品。金属歯・コイル等で形や材質は異なる。",
+      "sourceRefs": [
+        {
+          "title": "YKK：ファスナーの仕組み",
+          "url": "https://www.ykk.com/ykk/tech/01.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "zipper:exploded",
+      "objectId": "zipper",
+      "title": "ファスナー",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/zipper.webp",
+      "parts": [
+        {
+          "partId": "slider",
+          "name": "スライダー",
+          "role": "左右の歯を導く"
+        },
+        {
+          "partId": "elements",
+          "name": "エレメント",
+          "role": "かみ合って閉じる"
+        },
+        {
+          "partId": "tape",
+          "name": "テープ",
+          "role": "歯を取り付ける"
+        }
+      ],
+      "modelScope": "エレメント、スライダー、テープが主要部品。金属歯・コイル等で形や材質は異なる。",
+      "sourceRefs": [
+        {
+          "title": "YKK：ファスナーの仕組み",
+          "url": "https://www.ykk.com/ykk/tech/01.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "zipper:macro",
+      "objectId": "zipper",
+      "title": "ファスナー",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/zipper.webp",
+      "parts": [
+        {
+          "partId": "slider",
+          "name": "スライダー",
+          "role": "左右の歯を導く"
+        },
+        {
+          "partId": "elements",
+          "name": "エレメント",
+          "role": "かみ合って閉じる"
+        },
+        {
+          "partId": "tape",
+          "name": "テープ",
+          "role": "歯を取り付ける"
+        }
+      ],
+      "modelScope": "エレメント、スライダー、テープが主要部品。金属歯・コイル等で形や材質は異なる。",
+      "sourceRefs": [
+        {
+          "title": "YKK：ファスナーの仕組み",
+          "url": "https://www.ykk.com/ykk/tech/01.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "bicycle:cutaway",
+      "objectId": "bicycle",
+      "title": "自転車の伝動",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/bicycle.webp",
+      "parts": [
+        {
+          "partId": "front",
+          "name": "前の歯車",
+          "role": "ペダルの回転を受ける"
+        },
+        {
+          "partId": "chain",
+          "name": "チェーン",
+          "role": "回転を伝える"
+        },
+        {
+          "partId": "rear",
+          "name": "後ろの歯車",
+          "role": "チェーンから回転を受ける"
+        }
+      ],
+      "modelScope": "チェーンが滑らない理想モデル。後輪と後ろギアが駆動方向で一体のときの回転関係。実走速度・抵抗・効率・惰性走行は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "CYCLE i：自転車のギア比",
+          "url": "https://cycle-i.jp/column/bicycle-gear-ratio/"
+        },
+        {
+          "title": "E-計算！：歯数と回転の計算",
+          "url": "https://e-keisan.com/sports/gear.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "bicycle:exploded",
+      "objectId": "bicycle",
+      "title": "自転車の伝動",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/bicycle.webp",
+      "parts": [
+        {
+          "partId": "front",
+          "name": "前の歯車",
+          "role": "ペダルの回転を受ける"
+        },
+        {
+          "partId": "chain",
+          "name": "チェーン",
+          "role": "回転を伝える"
+        },
+        {
+          "partId": "rear",
+          "name": "後ろの歯車",
+          "role": "チェーンから回転を受ける"
+        }
+      ],
+      "modelScope": "チェーンが滑らない理想モデル。後輪と後ろギアが駆動方向で一体のときの回転関係。実走速度・抵抗・効率・惰性走行は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "CYCLE i：自転車のギア比",
+          "url": "https://cycle-i.jp/column/bicycle-gear-ratio/"
+        },
+        {
+          "title": "E-計算！：歯数と回転の計算",
+          "url": "https://e-keisan.com/sports/gear.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "bicycle:macro",
+      "objectId": "bicycle",
+      "title": "自転車の伝動",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/bicycle.webp",
+      "parts": [
+        {
+          "partId": "front",
+          "name": "前の歯車",
+          "role": "ペダルの回転を受ける"
+        },
+        {
+          "partId": "chain",
+          "name": "チェーン",
+          "role": "回転を伝える"
+        },
+        {
+          "partId": "rear",
+          "name": "後ろの歯車",
+          "role": "チェーンから回転を受ける"
+        }
+      ],
+      "modelScope": "チェーンが滑らない理想モデル。後輪と後ろギアが駆動方向で一体のときの回転関係。実走速度・抵抗・効率・惰性走行は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "CYCLE i：自転車のギア比",
+          "url": "https://cycle-i.jp/column/bicycle-gear-ratio/"
+        },
+        {
+          "title": "E-計算！：歯数と回転の計算",
+          "url": "https://e-keisan.com/sports/gear.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hand-pump:cutaway",
+      "objectId": "hand-pump",
+      "title": "手動ポンプ",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/hand-pump.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "空気の部屋の大きさを変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入口の弁",
+          "role": "空気を取り込む"
+        },
+        {
+          "partId": "cylinder",
+          "name": "シリンダー",
+          "role": "空気をためる部屋"
+        },
+        {
+          "partId": "outlet",
+          "name": "出口の逆止弁",
+          "role": "空気を送り逆流を防ぐ"
+        }
+      ],
+      "modelScope": "単動式の概念モデル。吸入口からの取り込み、閉じた空気の圧縮、送り先の圧力を超えた後の排出を分ける。漏れ・温度変化・実測圧力は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "University of Virginia：圧力と手動ポンプ",
+          "url": "https://galileo.phys.virginia.edu/classes/581/Hydrostatics.html"
+        },
+        {
+          "title": "自転車探検！：空気入れ",
+          "url": "https://jitetan.com/kukiire.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hand-pump:exploded",
+      "objectId": "hand-pump",
+      "title": "手動ポンプ",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/hand-pump.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "空気の部屋の大きさを変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入口の弁",
+          "role": "空気を取り込む"
+        },
+        {
+          "partId": "cylinder",
+          "name": "シリンダー",
+          "role": "空気をためる部屋"
+        },
+        {
+          "partId": "outlet",
+          "name": "出口の逆止弁",
+          "role": "空気を送り逆流を防ぐ"
+        }
+      ],
+      "modelScope": "単動式の概念モデル。吸入口からの取り込み、閉じた空気の圧縮、送り先の圧力を超えた後の排出を分ける。漏れ・温度変化・実測圧力は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "University of Virginia：圧力と手動ポンプ",
+          "url": "https://galileo.phys.virginia.edu/classes/581/Hydrostatics.html"
+        },
+        {
+          "title": "自転車探検！：空気入れ",
+          "url": "https://jitetan.com/kukiire.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hand-pump:macro",
+      "objectId": "hand-pump",
+      "title": "手動ポンプ",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/hand-pump.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "空気の部屋の大きさを変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入口の弁",
+          "role": "空気を取り込む"
+        },
+        {
+          "partId": "cylinder",
+          "name": "シリンダー",
+          "role": "空気をためる部屋"
+        },
+        {
+          "partId": "outlet",
+          "name": "出口の逆止弁",
+          "role": "空気を送り逆流を防ぐ"
+        }
+      ],
+      "modelScope": "単動式の概念モデル。吸入口からの取り込み、閉じた空気の圧縮、送り先の圧力を超えた後の排出を分ける。漏れ・温度変化・実測圧力は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "University of Virginia：圧力と手動ポンプ",
+          "url": "https://galileo.phys.virginia.edu/classes/581/Hydrostatics.html"
+        },
+        {
+          "title": "自転車探検！：空気入れ",
+          "url": "https://jitetan.com/kukiire.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "umbrella:cutaway",
+      "objectId": "umbrella",
+      "title": "傘",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/umbrella.webp",
+      "parts": [
+        {
+          "partId": "runner",
+          "name": "下ろくろ",
+          "role": "中棒に沿って動く"
+        },
+        {
+          "partId": "stretcher",
+          "name": "受骨",
+          "role": "親骨を支える"
+        },
+        {
+          "partId": "rib",
+          "name": "親骨",
+          "role": "生地を支える"
+        },
+        {
+          "partId": "shaft",
+          "name": "中棒",
+          "role": "中心の軸になる"
+        }
+      ],
+      "modelScope": "手開きの長傘の概念例。親骨と受骨は関節で結ばれ、上ろくろは固定、下ろくろは移動する。折りたたみ傘や自動開閉機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "東京都洋傘協同組合：傘の部品解説",
+          "url": "https://tokyo-umbrella.or.jp/umbrella/parts.php"
+        },
+        {
+          "title": "日本洋傘振興協議会：教えて傘のギモン 骨編",
+          "url": "https://www.jupa.gr.jp/column/uq-bone/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "umbrella:exploded",
+      "objectId": "umbrella",
+      "title": "傘",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/umbrella.webp",
+      "parts": [
+        {
+          "partId": "runner",
+          "name": "下ろくろ",
+          "role": "中棒に沿って動く"
+        },
+        {
+          "partId": "stretcher",
+          "name": "受骨",
+          "role": "親骨を支える"
+        },
+        {
+          "partId": "rib",
+          "name": "親骨",
+          "role": "生地を支える"
+        },
+        {
+          "partId": "shaft",
+          "name": "中棒",
+          "role": "中心の軸になる"
+        }
+      ],
+      "modelScope": "手開きの長傘の概念例。親骨と受骨は関節で結ばれ、上ろくろは固定、下ろくろは移動する。折りたたみ傘や自動開閉機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "東京都洋傘協同組合：傘の部品解説",
+          "url": "https://tokyo-umbrella.or.jp/umbrella/parts.php"
+        },
+        {
+          "title": "日本洋傘振興協議会：教えて傘のギモン 骨編",
+          "url": "https://www.jupa.gr.jp/column/uq-bone/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "umbrella:macro",
+      "objectId": "umbrella",
+      "title": "傘",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/umbrella.webp",
+      "parts": [
+        {
+          "partId": "runner",
+          "name": "下ろくろ",
+          "role": "中棒に沿って動く"
+        },
+        {
+          "partId": "stretcher",
+          "name": "受骨",
+          "role": "親骨を支える"
+        },
+        {
+          "partId": "rib",
+          "name": "親骨",
+          "role": "生地を支える"
+        },
+        {
+          "partId": "shaft",
+          "name": "中棒",
+          "role": "中心の軸になる"
+        }
+      ],
+      "modelScope": "手開きの長傘の概念例。親骨と受骨は関節で結ばれ、上ろくろは固定、下ろくろは移動する。折りたたみ傘や自動開閉機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "東京都洋傘協同組合：傘の部品解説",
+          "url": "https://tokyo-umbrella.or.jp/umbrella/parts.php"
+        },
+        {
+          "title": "日本洋傘振興協議会：教えて傘のギモン 骨編",
+          "url": "https://www.jupa.gr.jp/column/uq-bone/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "scissors:cutaway",
+      "objectId": "scissors",
+      "title": "ハサミ",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/scissors.webp",
+      "parts": [
+        {
+          "partId": "grip",
+          "name": "持ち手",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "pivot",
+          "name": "支点のねじ",
+          "role": "2枚の刃の回転を支える"
+        },
+        {
+          "partId": "blade",
+          "name": "刃",
+          "role": "物に力を加えて切る"
+        }
+      ],
+      "modelScope": "一般的な洋ばさみは第一種てこを組み合わせた道具。支点から力の作用線までの垂直距離でモーメントを考える。刃の角度・摩擦・材料の切れやすさはこの模式図では計算しない。",
+      "sourceRefs": [
+        {
+          "title": "日本科学未来館：理にかなったものは美しい",
+          "url": "https://blog.miraikan.jst.go.jp/articles/20260312post-603.html"
+        },
+        {
+          "title": "名古屋市科学館：てこ",
+          "url": "https://www.ncsm.city.nagoya.jp/cgi-bin/visit/exhibition_guide/exhibit.cgi?id=S309&key=%E3%81%95&keyword=%E4%BD%9C%E7%94%A8%E7%82%B9"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "scissors:exploded",
+      "objectId": "scissors",
+      "title": "ハサミ",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/scissors.webp",
+      "parts": [
+        {
+          "partId": "grip",
+          "name": "持ち手",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "pivot",
+          "name": "支点のねじ",
+          "role": "2枚の刃の回転を支える"
+        },
+        {
+          "partId": "blade",
+          "name": "刃",
+          "role": "物に力を加えて切る"
+        }
+      ],
+      "modelScope": "一般的な洋ばさみは第一種てこを組み合わせた道具。支点から力の作用線までの垂直距離でモーメントを考える。刃の角度・摩擦・材料の切れやすさはこの模式図では計算しない。",
+      "sourceRefs": [
+        {
+          "title": "日本科学未来館：理にかなったものは美しい",
+          "url": "https://blog.miraikan.jst.go.jp/articles/20260312post-603.html"
+        },
+        {
+          "title": "名古屋市科学館：てこ",
+          "url": "https://www.ncsm.city.nagoya.jp/cgi-bin/visit/exhibition_guide/exhibit.cgi?id=S309&key=%E3%81%95&keyword=%E4%BD%9C%E7%94%A8%E7%82%B9"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "scissors:macro",
+      "objectId": "scissors",
+      "title": "ハサミ",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/scissors.webp",
+      "parts": [
+        {
+          "partId": "grip",
+          "name": "持ち手",
+          "role": "手の力を受ける"
+        },
+        {
+          "partId": "pivot",
+          "name": "支点のねじ",
+          "role": "2枚の刃の回転を支える"
+        },
+        {
+          "partId": "blade",
+          "name": "刃",
+          "role": "物に力を加えて切る"
+        }
+      ],
+      "modelScope": "一般的な洋ばさみは第一種てこを組み合わせた道具。支点から力の作用線までの垂直距離でモーメントを考える。刃の角度・摩擦・材料の切れやすさはこの模式図では計算しない。",
+      "sourceRefs": [
+        {
+          "title": "日本科学未来館：理にかなったものは美しい",
+          "url": "https://blog.miraikan.jst.go.jp/articles/20260312post-603.html"
+        },
+        {
+          "title": "名古屋市科学館：てこ",
+          "url": "https://www.ncsm.city.nagoya.jp/cgi-bin/visit/exhibition_guide/exhibit.cgi?id=S309&key=%E3%81%95&keyword=%E4%BD%9C%E7%94%A8%E7%82%B9"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "music-box:cutaway",
+      "objectId": "music-box",
+      "title": "オルゴール",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/music-box.webp",
+      "parts": [
+        {
+          "partId": "spring",
+          "name": "ゼンマイ",
+          "role": "回転に必要なエネルギーを蓄える"
+        },
+        {
+          "partId": "drum",
+          "name": "シリンダー",
+          "role": "ピンで櫛歯を弾く"
+        },
+        {
+          "partId": "comb",
+          "name": "櫛歯（振動板）",
+          "role": "振動して音を出す"
+        },
+        {
+          "partId": "governor",
+          "name": "調整機構",
+          "role": "回転速度を調整する"
+        }
+      ],
+      "modelScope": "シリンダー型のゼンマイ式を一般化した例。ピンの配置が弾く歯と時刻を決める。ガバナーは回転速度の調整を担う。振動の周波数・実際の楽曲は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "ニデックインスツルメンツ：オルゴールムーブメント",
+          "url": "https://www.nidec-instruments.com/og/jp/movement.shtml"
+        },
+        {
+          "title": "民音音楽博物館：自動演奏楽器",
+          "url": "https://museum.min-on.or.jp/exhibition/instruments/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "music-box:exploded",
+      "objectId": "music-box",
+      "title": "オルゴール",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/music-box.webp",
+      "parts": [
+        {
+          "partId": "spring",
+          "name": "ゼンマイ",
+          "role": "回転に必要なエネルギーを蓄える"
+        },
+        {
+          "partId": "drum",
+          "name": "シリンダー",
+          "role": "ピンで櫛歯を弾く"
+        },
+        {
+          "partId": "comb",
+          "name": "櫛歯（振動板）",
+          "role": "振動して音を出す"
+        },
+        {
+          "partId": "governor",
+          "name": "調整機構",
+          "role": "回転速度を調整する"
+        }
+      ],
+      "modelScope": "シリンダー型のゼンマイ式を一般化した例。ピンの配置が弾く歯と時刻を決める。ガバナーは回転速度の調整を担う。振動の周波数・実際の楽曲は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "ニデックインスツルメンツ：オルゴールムーブメント",
+          "url": "https://www.nidec-instruments.com/og/jp/movement.shtml"
+        },
+        {
+          "title": "民音音楽博物館：自動演奏楽器",
+          "url": "https://museum.min-on.or.jp/exhibition/instruments/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "music-box:macro",
+      "objectId": "music-box",
+      "title": "オルゴール",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/music-box.webp",
+      "parts": [
+        {
+          "partId": "spring",
+          "name": "ゼンマイ",
+          "role": "回転に必要なエネルギーを蓄える"
+        },
+        {
+          "partId": "drum",
+          "name": "シリンダー",
+          "role": "ピンで櫛歯を弾く"
+        },
+        {
+          "partId": "comb",
+          "name": "櫛歯（振動板）",
+          "role": "振動して音を出す"
+        },
+        {
+          "partId": "governor",
+          "name": "調整機構",
+          "role": "回転速度を調整する"
+        }
+      ],
+      "modelScope": "シリンダー型のゼンマイ式を一般化した例。ピンの配置が弾く歯と時刻を決める。ガバナーは回転速度の調整を担う。振動の周波数・実際の楽曲は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "ニデックインスツルメンツ：オルゴールムーブメント",
+          "url": "https://www.nidec-instruments.com/og/jp/movement.shtml"
+        },
+        {
+          "title": "民音音楽博物館：自動演奏楽器",
+          "url": "https://museum.min-on.or.jp/exhibition/instruments/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "fan:cutaway",
+      "objectId": "fan",
+      "title": "扇風機",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/fan.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "電気のエネルギーを回転に変える"
+        },
+        {
+          "partId": "blades",
+          "name": "羽根",
+          "role": "空気に力を加える"
+        },
+        {
+          "partId": "guard",
+          "name": "ガード",
+          "role": "回転部分への接触を減らす"
+        }
+      ],
+      "modelScope": "一般的な羽根付き送風機の概念図。羽根の角度・回転速度・形状などで風量が変わる。実測風速、電気回路や首振り機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本大百科全書：扇風機（コトバンク）",
+          "url": "https://kotobank.jp/word/%E6%89%87%E9%A2%A8%E6%A9%9F-88902"
+        },
+        {
+          "title": "ウェザーニュース：羽根のない扇風機の送風の仕組み（メーカー取材、モーター・羽根の原理）",
+          "url": "https://weathernews.jp/s/topics/201808/120235/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "fan:exploded",
+      "objectId": "fan",
+      "title": "扇風機",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/fan.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "電気のエネルギーを回転に変える"
+        },
+        {
+          "partId": "blades",
+          "name": "羽根",
+          "role": "空気に力を加える"
+        },
+        {
+          "partId": "guard",
+          "name": "ガード",
+          "role": "回転部分への接触を減らす"
+        }
+      ],
+      "modelScope": "一般的な羽根付き送風機の概念図。羽根の角度・回転速度・形状などで風量が変わる。実測風速、電気回路や首振り機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本大百科全書：扇風機（コトバンク）",
+          "url": "https://kotobank.jp/word/%E6%89%87%E9%A2%A8%E6%A9%9F-88902"
+        },
+        {
+          "title": "ウェザーニュース：羽根のない扇風機の送風の仕組み（メーカー取材、モーター・羽根の原理）",
+          "url": "https://weathernews.jp/s/topics/201808/120235/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "fan:macro",
+      "objectId": "fan",
+      "title": "扇風機",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/fan.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "電気のエネルギーを回転に変える"
+        },
+        {
+          "partId": "blades",
+          "name": "羽根",
+          "role": "空気に力を加える"
+        },
+        {
+          "partId": "guard",
+          "name": "ガード",
+          "role": "回転部分への接触を減らす"
+        }
+      ],
+      "modelScope": "一般的な羽根付き送風機の概念図。羽根の角度・回転速度・形状などで風量が変わる。実測風速、電気回路や首振り機構は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本大百科全書：扇風機（コトバンク）",
+          "url": "https://kotobank.jp/word/%E6%89%87%E9%A2%A8%E6%A9%9F-88902"
+        },
+        {
+          "title": "ウェザーニュース：羽根のない扇風機の送風の仕組み（メーカー取材、モーター・羽根の原理）",
+          "url": "https://weathernews.jp/s/topics/201808/120235/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "camera:cutaway",
+      "objectId": "camera",
+      "title": "カメラの光学系",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/camera.webp",
+      "parts": [
+        {
+          "partId": "lens",
+          "name": "レンズ",
+          "role": "光を集めて像をつくる"
+        },
+        {
+          "partId": "sensor",
+          "name": "イメージセンサー",
+          "role": "光を電気信号に変える"
+        },
+        {
+          "partId": "processor",
+          "name": "画像処理部",
+          "role": "信号を画像データにする"
+        }
+      ],
+      "modelScope": "レンズ付きデジタルカメラの一般化モデル。1枚の凸レンズの近軸光線で1点からの光の集まり方を模式表示。実機は複数レンズや絞り、画像処理などを用いる。",
+      "sourceRefs": [
+        {
+          "title": "キヤノン サイエンスラボ：カメラのしくみ",
+          "url": "https://global.canon/ja/technology/kids/mystery/m_03_03.html"
+        },
+        {
+          "title": "キヤノン：ミラーレスカメラ",
+          "url": "https://global.canon/ja/technology/canon-tech/tech/mcamera/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "camera:exploded",
+      "objectId": "camera",
+      "title": "カメラの光学系",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/camera.webp",
+      "parts": [
+        {
+          "partId": "lens",
+          "name": "レンズ",
+          "role": "光を集めて像をつくる"
+        },
+        {
+          "partId": "sensor",
+          "name": "イメージセンサー",
+          "role": "光を電気信号に変える"
+        },
+        {
+          "partId": "processor",
+          "name": "画像処理部",
+          "role": "信号を画像データにする"
+        }
+      ],
+      "modelScope": "レンズ付きデジタルカメラの一般化モデル。1枚の凸レンズの近軸光線で1点からの光の集まり方を模式表示。実機は複数レンズや絞り、画像処理などを用いる。",
+      "sourceRefs": [
+        {
+          "title": "キヤノン サイエンスラボ：カメラのしくみ",
+          "url": "https://global.canon/ja/technology/kids/mystery/m_03_03.html"
+        },
+        {
+          "title": "キヤノン：ミラーレスカメラ",
+          "url": "https://global.canon/ja/technology/canon-tech/tech/mcamera/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "camera:macro",
+      "objectId": "camera",
+      "title": "カメラの光学系",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/camera.webp",
+      "parts": [
+        {
+          "partId": "lens",
+          "name": "レンズ",
+          "role": "光を集めて像をつくる"
+        },
+        {
+          "partId": "sensor",
+          "name": "イメージセンサー",
+          "role": "光を電気信号に変える"
+        },
+        {
+          "partId": "processor",
+          "name": "画像処理部",
+          "role": "信号を画像データにする"
+        }
+      ],
+      "modelScope": "レンズ付きデジタルカメラの一般化モデル。1枚の凸レンズの近軸光線で1点からの光の集まり方を模式表示。実機は複数レンズや絞り、画像処理などを用いる。",
+      "sourceRefs": [
+        {
+          "title": "キヤノン サイエンスラボ：カメラのしくみ",
+          "url": "https://global.canon/ja/technology/kids/mystery/m_03_03.html"
+        },
+        {
+          "title": "キヤノン：ミラーレスカメラ",
+          "url": "https://global.canon/ja/technology/canon-tech/tech/mcamera/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "refrigerator:cutaway",
+      "objectId": "refrigerator",
+      "title": "冷蔵庫の冷媒循環",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/refrigerator.webp",
+      "parts": [
+        {
+          "partId": "compressor",
+          "name": "圧縮機",
+          "role": "気体の冷媒を圧縮する"
+        },
+        {
+          "partId": "condenser",
+          "name": "凝縮器",
+          "role": "庫外へ熱を放出する"
+        },
+        {
+          "partId": "restriction",
+          "name": "減圧部",
+          "role": "冷媒の圧力を下げる"
+        },
+        {
+          "partId": "evaporator",
+          "name": "蒸発器",
+          "role": "庫内側から熱を受け取る"
+        }
+      ],
+      "modelScope": "一般的な蒸気圧縮式の概念モデル。圧縮、凝縮、減圧、蒸発の4工程。減圧後は液体と気体が混ざる場合がある。温度・圧力・冷媒量・実際の配管配置は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：冷蔵庫が冷えるしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/answer.html?category=117&id=96&page=1"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "refrigerator:exploded",
+      "objectId": "refrigerator",
+      "title": "冷蔵庫の冷媒循環",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/refrigerator.webp",
+      "parts": [
+        {
+          "partId": "compressor",
+          "name": "圧縮機",
+          "role": "気体の冷媒を圧縮する"
+        },
+        {
+          "partId": "condenser",
+          "name": "凝縮器",
+          "role": "庫外へ熱を放出する"
+        },
+        {
+          "partId": "restriction",
+          "name": "減圧部",
+          "role": "冷媒の圧力を下げる"
+        },
+        {
+          "partId": "evaporator",
+          "name": "蒸発器",
+          "role": "庫内側から熱を受け取る"
+        }
+      ],
+      "modelScope": "一般的な蒸気圧縮式の概念モデル。圧縮、凝縮、減圧、蒸発の4工程。減圧後は液体と気体が混ざる場合がある。温度・圧力・冷媒量・実際の配管配置は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：冷蔵庫が冷えるしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/answer.html?category=117&id=96&page=1"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "refrigerator:macro",
+      "objectId": "refrigerator",
+      "title": "冷蔵庫の冷媒循環",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/refrigerator.webp",
+      "parts": [
+        {
+          "partId": "compressor",
+          "name": "圧縮機",
+          "role": "気体の冷媒を圧縮する"
+        },
+        {
+          "partId": "condenser",
+          "name": "凝縮器",
+          "role": "庫外へ熱を放出する"
+        },
+        {
+          "partId": "restriction",
+          "name": "減圧部",
+          "role": "冷媒の圧力を下げる"
+        },
+        {
+          "partId": "evaporator",
+          "name": "蒸発器",
+          "role": "庫内側から熱を受け取る"
+        }
+      ],
+      "modelScope": "一般的な蒸気圧縮式の概念モデル。圧縮、凝縮、減圧、蒸発の4工程。減圧後は液体と気体が混ざる場合がある。温度・圧力・冷媒量・実際の配管配置は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：冷蔵庫が冷えるしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/answer.html?category=117&id=96&page=1"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "spur-gears:cutaway",
+      "objectId": "spur-gears",
+      "title": "かみ合う歯車",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/spur-gears.webp",
+      "parts": [
+        {
+          "partId": "driver-gear",
+          "name": "入力歯車",
+          "role": "回転を受ける"
+        },
+        {
+          "partId": "driven-gear",
+          "name": "出力歯車",
+          "role": "逆向きに回転する"
+        },
+        {
+          "partId": "shaft",
+          "name": "軸",
+          "role": "回転を次へ伝える"
+        }
+      ],
+      "modelScope": "同じ歯の大きさの外歯車を直接かみ合わせる理想モデル。入力12歯、出力24歯なら出力回転数は入力の半分で向きは逆。歯形、遊び、摩擦、実機の強度は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "University of Massachusetts Amherst: Gears for Motors",
+          "url": "https://make.cs.umass.edu/uc/gears.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "spur-gears:exploded",
+      "objectId": "spur-gears",
+      "title": "かみ合う歯車",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/spur-gears.webp",
+      "parts": [
+        {
+          "partId": "driver-gear",
+          "name": "入力歯車",
+          "role": "回転を受ける"
+        },
+        {
+          "partId": "driven-gear",
+          "name": "出力歯車",
+          "role": "逆向きに回転する"
+        },
+        {
+          "partId": "shaft",
+          "name": "軸",
+          "role": "回転を次へ伝える"
+        }
+      ],
+      "modelScope": "同じ歯の大きさの外歯車を直接かみ合わせる理想モデル。入力12歯、出力24歯なら出力回転数は入力の半分で向きは逆。歯形、遊び、摩擦、実機の強度は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "University of Massachusetts Amherst: Gears for Motors",
+          "url": "https://make.cs.umass.edu/uc/gears.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "spur-gears:macro",
+      "objectId": "spur-gears",
+      "title": "かみ合う歯車",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/spur-gears.webp",
+      "parts": [
+        {
+          "partId": "driver-gear",
+          "name": "入力歯車",
+          "role": "回転を受ける"
+        },
+        {
+          "partId": "driven-gear",
+          "name": "出力歯車",
+          "role": "逆向きに回転する"
+        },
+        {
+          "partId": "shaft",
+          "name": "軸",
+          "role": "回転を次へ伝える"
+        }
+      ],
+      "modelScope": "同じ歯の大きさの外歯車を直接かみ合わせる理想モデル。入力12歯、出力24歯なら出力回転数は入力の半分で向きは逆。歯形、遊び、摩擦、実機の強度は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "University of Massachusetts Amherst: Gears for Motors",
+          "url": "https://make.cs.umass.edu/uc/gears.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pulley-system:cutaway",
+      "objectId": "pulley-system",
+      "title": "滑車で持ち上げる",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/pulley-system.webp",
+      "parts": [
+        {
+          "partId": "fixed",
+          "name": "定滑車",
+          "role": "力の向きを変える"
+        },
+        {
+          "partId": "moving",
+          "name": "動滑車",
+          "role": "荷物とともに動く"
+        },
+        {
+          "partId": "rope",
+          "name": "ロープ",
+          "role": "張力を伝える"
+        }
+      ],
+      "modelScope": "摩擦・滑車とロープの質量を無視する理想モデル。定滑車は力の向きを変える。動滑車を2本で支える場合、荷物を10 cm上げるにはロープを20 cm引く。実機の安全荷重を示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax Physics: Simple Machines",
+          "url": "https://openstax.org/books/physics/pages/9-3-simple-machines"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pulley-system:exploded",
+      "objectId": "pulley-system",
+      "title": "滑車で持ち上げる",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/pulley-system.webp",
+      "parts": [
+        {
+          "partId": "fixed",
+          "name": "定滑車",
+          "role": "力の向きを変える"
+        },
+        {
+          "partId": "moving",
+          "name": "動滑車",
+          "role": "荷物とともに動く"
+        },
+        {
+          "partId": "rope",
+          "name": "ロープ",
+          "role": "張力を伝える"
+        }
+      ],
+      "modelScope": "摩擦・滑車とロープの質量を無視する理想モデル。定滑車は力の向きを変える。動滑車を2本で支える場合、荷物を10 cm上げるにはロープを20 cm引く。実機の安全荷重を示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax Physics: Simple Machines",
+          "url": "https://openstax.org/books/physics/pages/9-3-simple-machines"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pulley-system:macro",
+      "objectId": "pulley-system",
+      "title": "滑車で持ち上げる",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/pulley-system.webp",
+      "parts": [
+        {
+          "partId": "fixed",
+          "name": "定滑車",
+          "role": "力の向きを変える"
+        },
+        {
+          "partId": "moving",
+          "name": "動滑車",
+          "role": "荷物とともに動く"
+        },
+        {
+          "partId": "rope",
+          "name": "ロープ",
+          "role": "張力を伝える"
+        }
+      ],
+      "modelScope": "摩擦・滑車とロープの質量を無視する理想モデル。定滑車は力の向きを変える。動滑車を2本で支える場合、荷物を10 cm上げるにはロープを20 cm引く。実機の安全荷重を示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax Physics: Simple Machines",
+          "url": "https://openstax.org/books/physics/pages/9-3-simple-machines"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hydraulic:cutaway",
+      "objectId": "hydraulic",
+      "title": "油圧のしくみ",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/hydraulic.webp",
+      "parts": [
+        {
+          "partId": "input-piston",
+          "name": "入力ピストン",
+          "role": "力を液体に伝える"
+        },
+        {
+          "partId": "fluid",
+          "name": "液体",
+          "role": "圧力を伝える"
+        },
+        {
+          "partId": "output-piston",
+          "name": "出力ピストン",
+          "role": "圧力を力に変える"
+        }
+      ],
+      "modelScope": "高さによる圧力差、摩擦、漏れ、液体の圧縮を無視した理想モデル。入力面積1、出力面積4なら、出力の力は4倍、移動距離は1/4。実際の油圧装置の圧力や寸法、安全性は示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax College Physics: Pascal’s Principle",
+          "url": "https://openstax.org/books/college-physics/pages/11-5-pascals-principle"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hydraulic:exploded",
+      "objectId": "hydraulic",
+      "title": "油圧のしくみ",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/hydraulic.webp",
+      "parts": [
+        {
+          "partId": "input-piston",
+          "name": "入力ピストン",
+          "role": "力を液体に伝える"
+        },
+        {
+          "partId": "fluid",
+          "name": "液体",
+          "role": "圧力を伝える"
+        },
+        {
+          "partId": "output-piston",
+          "name": "出力ピストン",
+          "role": "圧力を力に変える"
+        }
+      ],
+      "modelScope": "高さによる圧力差、摩擦、漏れ、液体の圧縮を無視した理想モデル。入力面積1、出力面積4なら、出力の力は4倍、移動距離は1/4。実際の油圧装置の圧力や寸法、安全性は示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax College Physics: Pascal’s Principle",
+          "url": "https://openstax.org/books/college-physics/pages/11-5-pascals-principle"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hydraulic:macro",
+      "objectId": "hydraulic",
+      "title": "油圧のしくみ",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/hydraulic.webp",
+      "parts": [
+        {
+          "partId": "input-piston",
+          "name": "入力ピストン",
+          "role": "力を液体に伝える"
+        },
+        {
+          "partId": "fluid",
+          "name": "液体",
+          "role": "圧力を伝える"
+        },
+        {
+          "partId": "output-piston",
+          "name": "出力ピストン",
+          "role": "圧力を力に変える"
+        }
+      ],
+      "modelScope": "高さによる圧力差、摩擦、漏れ、液体の圧縮を無視した理想モデル。入力面積1、出力面積4なら、出力の力は4倍、移動距離は1/4。実際の油圧装置の圧力や寸法、安全性は示さない。",
+      "sourceRefs": [
+        {
+          "title": "OpenStax College Physics: Pascal’s Principle",
+          "url": "https://openstax.org/books/college-physics/pages/11-5-pascals-principle"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "motor:cutaway",
+      "objectId": "motor",
+      "title": "モーター",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/motor.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界から力を受ける"
+        },
+        {
+          "partId": "shaft",
+          "name": "回転軸",
+          "role": "回転を外へ伝える"
+        }
+      ],
+      "modelScope": "永久磁石を使う単純な直流モーターの機能モデル。整流子やブラシなどの詳細・実際の速度やトルクは省略。全てのモーターが同じ仕組みではない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "motor:exploded",
+      "objectId": "motor",
+      "title": "モーター",
+      "use": "exploded",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/exploded/motor.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界から力を受ける"
+        },
+        {
+          "partId": "shaft",
+          "name": "回転軸",
+          "role": "回転を外へ伝える"
+        }
+      ],
+      "modelScope": "永久磁石を使う単純な直流モーターの機能モデル。整流子やブラシなどの詳細・実際の速度やトルクは省略。全てのモーターが同じ仕組みではない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "motor:macro",
+      "objectId": "motor",
+      "title": "モーター",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/motor.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界から力を受ける"
+        },
+        {
+          "partId": "shaft",
+          "name": "回転軸",
+          "role": "回転を外へ伝える"
+        }
+      ],
+      "modelScope": "永久磁石を使う単純な直流モーターの機能モデル。整流子やブラシなどの詳細・実際の速度やトルクは省略。全てのモーターが同じ仕組みではない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "generator:cutaway",
+      "objectId": "generator",
+      "title": "手回し発電機",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/generator.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "回転運動を入力する"
+        },
+        {
+          "partId": "magnet-coil",
+          "name": "磁石とコイル",
+          "role": "磁束を変化させ電圧を生む"
+        },
+        {
+          "partId": "terminals",
+          "name": "端子",
+          "role": "電圧を外へ取り出す"
+        }
+      ],
+      "modelScope": "でんきのほしと同じ、60回/分で1Vと仮定した無負荷電圧の比例モデル。実機の電圧・負荷・整流・効率を再現しない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "generator:exploded",
+      "objectId": "generator",
+      "title": "手回し発電機",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/generator.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "回転運動を入力する"
+        },
+        {
+          "partId": "magnet-coil",
+          "name": "磁石とコイル",
+          "role": "磁束を変化させ電圧を生む"
+        },
+        {
+          "partId": "terminals",
+          "name": "端子",
+          "role": "電圧を外へ取り出す"
+        }
+      ],
+      "modelScope": "でんきのほしと同じ、60回/分で1Vと仮定した無負荷電圧の比例モデル。実機の電圧・負荷・整流・効率を再現しない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "generator:macro",
+      "objectId": "generator",
+      "title": "手回し発電機",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/generator.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "回転運動を入力する"
+        },
+        {
+          "partId": "magnet-coil",
+          "name": "磁石とコイル",
+          "role": "磁束を変化させ電圧を生む"
+        },
+        {
+          "partId": "terminals",
+          "name": "端子",
+          "role": "電圧を外へ取り出す"
+        }
+      ],
+      "modelScope": "でんきのほしと同じ、60回/分で1Vと仮定した無負荷電圧の比例モデル。実機の電圧・負荷・整流・効率を再現しない。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electromagnet:cutaway",
+      "objectId": "electromagnet",
+      "title": "電磁石",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/electromagnet.webp",
+      "parts": [
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界をつくる"
+        },
+        {
+          "partId": "core",
+          "name": "鉄心",
+          "role": "磁界を強める"
+        },
+        {
+          "partId": "poles",
+          "name": "磁極",
+          "role": "磁界の向きを示す"
+        }
+      ],
+      "modelScope": "同じ電流0.5Aのとき巻き数×電流を磁力の相対的な目安とする、でんきのほしの簡略モデル。鉄心・距離・磁気飽和などは省略。電流を切っても残留磁化がある場合がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electromagnet:exploded",
+      "objectId": "electromagnet",
+      "title": "電磁石",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/electromagnet.webp",
+      "parts": [
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界をつくる"
+        },
+        {
+          "partId": "core",
+          "name": "鉄心",
+          "role": "磁界を強める"
+        },
+        {
+          "partId": "poles",
+          "name": "磁極",
+          "role": "磁界の向きを示す"
+        }
+      ],
+      "modelScope": "同じ電流0.5Aのとき巻き数×電流を磁力の相対的な目安とする、でんきのほしの簡略モデル。鉄心・距離・磁気飽和などは省略。電流を切っても残留磁化がある場合がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electromagnet:macro",
+      "objectId": "electromagnet",
+      "title": "電磁石",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/electromagnet.webp",
+      "parts": [
+        {
+          "partId": "coil",
+          "name": "コイル",
+          "role": "電流で磁界をつくる"
+        },
+        {
+          "partId": "core",
+          "name": "鉄心",
+          "role": "磁界を強める"
+        },
+        {
+          "partId": "poles",
+          "name": "磁極",
+          "role": "磁界の向きを示す"
+        }
+      ],
+      "modelScope": "同じ電流0.5Aのとき巻き数×電流を磁力の相対的な目安とする、でんきのほしの簡略モデル。鉄心・距離・磁気飽和などは省略。電流を切っても残留磁化がある場合がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        },
+        {
+          "title": "でんきのほし：仮想実験のモデル",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/experiments.js"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "switch:cutaway",
+      "objectId": "switch",
+      "title": "スイッチ",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/switch.webp",
+      "parts": [
+        {
+          "partId": "contact",
+          "name": "接点",
+          "role": "電気の経路をつなぐ"
+        },
+        {
+          "partId": "lever",
+          "name": "操作部",
+          "role": "接点を動かす"
+        },
+        {
+          "partId": "insulator",
+          "name": "絶縁部",
+          "role": "触れる部分を保護する"
+        }
+      ],
+      "modelScope": "機械的な接点を持つ単極スイッチの一般化した概念モデル。電子式スイッチや接点の過渡現象は扱わない。閉じた接点だけでなく回路全体がつながる必要がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "switch:exploded",
+      "objectId": "switch",
+      "title": "スイッチ",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/switch.webp",
+      "parts": [
+        {
+          "partId": "contact",
+          "name": "接点",
+          "role": "電気の経路をつなぐ"
+        },
+        {
+          "partId": "lever",
+          "name": "操作部",
+          "role": "接点を動かす"
+        },
+        {
+          "partId": "insulator",
+          "name": "絶縁部",
+          "role": "触れる部分を保護する"
+        }
+      ],
+      "modelScope": "機械的な接点を持つ単極スイッチの一般化した概念モデル。電子式スイッチや接点の過渡現象は扱わない。閉じた接点だけでなく回路全体がつながる必要がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "switch:macro",
+      "objectId": "switch",
+      "title": "スイッチ",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/switch.webp",
+      "parts": [
+        {
+          "partId": "contact",
+          "name": "接点",
+          "role": "電気の経路をつなぐ"
+        },
+        {
+          "partId": "lever",
+          "name": "操作部",
+          "role": "接点を動かす"
+        },
+        {
+          "partId": "insulator",
+          "name": "絶縁部",
+          "role": "触れる部分を保護する"
+        }
+      ],
+      "modelScope": "機械的な接点を持つ単極スイッチの一般化した概念モデル。電子式スイッチや接点の過渡現象は扱わない。閉じた接点だけでなく回路全体がつながる必要がある。",
+      "sourceRefs": [
+        {
+          "title": "でんきのほし：電気のしくみ図鑑（共通教材・v0.6.1）",
+          "url": "https://github.com/Kou-no1/denki-no-hoshi/blob/main/electricity-book.js"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "vacuum:cutaway",
+      "objectId": "vacuum",
+      "title": "掃除機",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/vacuum.webp",
+      "parts": [
+        {
+          "partId": "inlet",
+          "name": "吸込口",
+          "role": "ごみを空気の流れに導く"
+        },
+        {
+          "partId": "filter",
+          "name": "紙パック・フィルター",
+          "role": "ごみを空気から分ける"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気に力を加え流れをつくる"
+        },
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        }
+      ],
+      "modelScope": "紙パック式の概念例。ファンの前に集じん部を置く例を扱う。空気はろ過されて排出される。風量・圧力・実機性能は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：クリーナーの構造と吸い込むしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/faq_detail.html?category=123&id=424&page=1"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "vacuum:exploded",
+      "objectId": "vacuum",
+      "title": "掃除機",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/vacuum.webp",
+      "parts": [
+        {
+          "partId": "inlet",
+          "name": "吸込口",
+          "role": "ごみを空気の流れに導く"
+        },
+        {
+          "partId": "filter",
+          "name": "紙パック・フィルター",
+          "role": "ごみを空気から分ける"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気に力を加え流れをつくる"
+        },
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        }
+      ],
+      "modelScope": "紙パック式の概念例。ファンの前に集じん部を置く例を扱う。空気はろ過されて排出される。風量・圧力・実機性能は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：クリーナーの構造と吸い込むしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/faq_detail.html?category=123&id=424&page=1"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "vacuum:macro",
+      "objectId": "vacuum",
+      "title": "掃除機",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/vacuum.webp",
+      "parts": [
+        {
+          "partId": "inlet",
+          "name": "吸込口",
+          "role": "ごみを空気の流れに導く"
+        },
+        {
+          "partId": "filter",
+          "name": "紙パック・フィルター",
+          "role": "ごみを空気から分ける"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気に力を加え流れをつくる"
+        },
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        }
+      ],
+      "modelScope": "紙パック式の概念例。ファンの前に集じん部を置く例を扱う。空気はろ過されて排出される。風量・圧力・実機性能は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "東芝ライフスタイル：クリーナーの構造と吸い込むしくみ",
+          "url": "https://faq-toshiba-lifestyle.dga.jp/faq_detail.html?category=123&id=424&page=1"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hair-dryer:cutaway",
+      "objectId": "hair-dryer",
+      "title": "ドライヤー",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/hair-dryer.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気を送り出す"
+        },
+        {
+          "partId": "heater",
+          "name": "ヒーター",
+          "role": "空気を温める"
+        }
+      ],
+      "modelScope": "一般的な送風・抵抗加熱式の概念例。冷風はヒーターを切った送風状態、温風は加熱と送風を同時に行う状態として扱う。実際の配線・温度・制御・安全装置は省略。",
+      "sourceRefs": [
+        {
+          "title": "国民生活センター：ヘアドライヤーの構造・安全（資料2ページ）",
+          "url": "https://www.kokusen.go.jp/pdf/n-20161208_1.pdf#page=2"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hair-dryer:exploded",
+      "objectId": "hair-dryer",
+      "title": "ドライヤー",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/hair-dryer.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気を送り出す"
+        },
+        {
+          "partId": "heater",
+          "name": "ヒーター",
+          "role": "空気を温める"
+        }
+      ],
+      "modelScope": "一般的な送風・抵抗加熱式の概念例。冷風はヒーターを切った送風状態、温風は加熱と送風を同時に行う状態として扱う。実際の配線・温度・制御・安全装置は省略。",
+      "sourceRefs": [
+        {
+          "title": "国民生活センター：ヘアドライヤーの構造・安全（資料2ページ）",
+          "url": "https://www.kokusen.go.jp/pdf/n-20161208_1.pdf#page=2"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "hair-dryer:macro",
+      "objectId": "hair-dryer",
+      "title": "ドライヤー",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/hair-dryer.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ファンを回す"
+        },
+        {
+          "partId": "fan",
+          "name": "ファン",
+          "role": "空気を送り出す"
+        },
+        {
+          "partId": "heater",
+          "name": "ヒーター",
+          "role": "空気を温める"
+        }
+      ],
+      "modelScope": "一般的な送風・抵抗加熱式の概念例。冷風はヒーターを切った送風状態、温風は加熱と送風を同時に行う状態として扱う。実際の配線・温度・制御・安全装置は省略。",
+      "sourceRefs": [
+        {
+          "title": "国民生活センター：ヘアドライヤーの構造・安全（資料2ページ）",
+          "url": "https://www.kokusen.go.jp/pdf/n-20161208_1.pdf#page=2"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "speaker:cutaway",
+      "objectId": "speaker",
+      "title": "スピーカー",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/speaker.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "永久磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "ボイスコイル",
+          "role": "電気信号に応じて力を受ける"
+        },
+        {
+          "partId": "cone",
+          "name": "振動板",
+          "role": "空気を振動させる"
+        }
+      ],
+      "modelScope": "ダイナミック型コーンスピーカーの概念例。永久磁石の磁界とボイスコイルの電流の作用による力を扱う。動きは誇張し、音量や周波数、実際の磁束分布は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "北海道科学大学：スピーカーの構造と仕組み",
+          "url": "https://www.hus.ac.jp/hokukadai-jiten/detail/63c3d54dfe99aa4969ca9a7d3622750b32f47790-21034/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "speaker:exploded",
+      "objectId": "speaker",
+      "title": "スピーカー",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/speaker.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "永久磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "ボイスコイル",
+          "role": "電気信号に応じて力を受ける"
+        },
+        {
+          "partId": "cone",
+          "name": "振動板",
+          "role": "空気を振動させる"
+        }
+      ],
+      "modelScope": "ダイナミック型コーンスピーカーの概念例。永久磁石の磁界とボイスコイルの電流の作用による力を扱う。動きは誇張し、音量や周波数、実際の磁束分布は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "北海道科学大学：スピーカーの構造と仕組み",
+          "url": "https://www.hus.ac.jp/hokukadai-jiten/detail/63c3d54dfe99aa4969ca9a7d3622750b32f47790-21034/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "speaker:macro",
+      "objectId": "speaker",
+      "title": "スピーカー",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/speaker.webp",
+      "parts": [
+        {
+          "partId": "magnet",
+          "name": "永久磁石",
+          "role": "磁界をつくる"
+        },
+        {
+          "partId": "coil",
+          "name": "ボイスコイル",
+          "role": "電気信号に応じて力を受ける"
+        },
+        {
+          "partId": "cone",
+          "name": "振動板",
+          "role": "空気を振動させる"
+        }
+      ],
+      "modelScope": "ダイナミック型コーンスピーカーの概念例。永久磁石の磁界とボイスコイルの電流の作用による力を扱う。動きは誇張し、音量や周波数、実際の磁束分布は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "北海道科学大学：スピーカーの構造と仕組み",
+          "url": "https://www.hus.ac.jp/hokukadai-jiten/detail/63c3d54dfe99aa4969ca9a7d3622750b32f47790-21034/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "washing-machine:cutaway",
+      "objectId": "washing-machine",
+      "title": "ドラム式洗濯機",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/washing-machine.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ドラムを回す"
+        },
+        {
+          "partId": "drum",
+          "name": "穴のあるドラム",
+          "role": "衣類を動かし水を通す"
+        },
+        {
+          "partId": "supply",
+          "name": "給水部",
+          "role": "必要な水を取り入れる"
+        },
+        {
+          "partId": "drain",
+          "name": "排水部",
+          "role": "使った水を外へ送る"
+        }
+      ],
+      "modelScope": "ドラム式の洗い・すすぎ・脱水を概念化。脱水は高速回転で水が穴を通って外槽へ移る。回転速度や実測値、乾燥方式は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：ドラム式と縦型の洗浄方式",
+          "url": "https://panasonic.jp/wash/select/washing.html"
+        },
+        {
+          "title": "ハイセンス：洗い・すすぎ・脱水の工程",
+          "url": "https://service.hisense.co.jp/faq/13270"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "washing-machine:exploded",
+      "objectId": "washing-machine",
+      "title": "ドラム式洗濯機",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/washing-machine.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ドラムを回す"
+        },
+        {
+          "partId": "drum",
+          "name": "穴のあるドラム",
+          "role": "衣類を動かし水を通す"
+        },
+        {
+          "partId": "supply",
+          "name": "給水部",
+          "role": "必要な水を取り入れる"
+        },
+        {
+          "partId": "drain",
+          "name": "排水部",
+          "role": "使った水を外へ送る"
+        }
+      ],
+      "modelScope": "ドラム式の洗い・すすぎ・脱水を概念化。脱水は高速回転で水が穴を通って外槽へ移る。回転速度や実測値、乾燥方式は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：ドラム式と縦型の洗浄方式",
+          "url": "https://panasonic.jp/wash/select/washing.html"
+        },
+        {
+          "title": "ハイセンス：洗い・すすぎ・脱水の工程",
+          "url": "https://service.hisense.co.jp/faq/13270"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "washing-machine:macro",
+      "objectId": "washing-machine",
+      "title": "ドラム式洗濯機",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/washing-machine.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "ドラムを回す"
+        },
+        {
+          "partId": "drum",
+          "name": "穴のあるドラム",
+          "role": "衣類を動かし水を通す"
+        },
+        {
+          "partId": "supply",
+          "name": "給水部",
+          "role": "必要な水を取り入れる"
+        },
+        {
+          "partId": "drain",
+          "name": "排水部",
+          "role": "使った水を外へ送る"
+        }
+      ],
+      "modelScope": "ドラム式の洗い・すすぎ・脱水を概念化。脱水は高速回転で水が穴を通って外槽へ移る。回転速度や実測値、乾燥方式は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：ドラム式と縦型の洗浄方式",
+          "url": "https://panasonic.jp/wash/select/washing.html"
+        },
+        {
+          "title": "ハイセンス：洗い・すすぎ・脱水の工程",
+          "url": "https://service.hisense.co.jp/faq/13270"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "rice-cooker:cutaway",
+      "objectId": "rice-cooker",
+      "title": "炊飯器",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/rice-cooker.webp",
+      "parts": [
+        {
+          "partId": "heater",
+          "name": "底ヒーター",
+          "role": "内釜に熱を伝える"
+        },
+        {
+          "partId": "pot",
+          "name": "内釜",
+          "role": "米と水を収め熱を伝える"
+        },
+        {
+          "partId": "lid",
+          "name": "ふた",
+          "role": "上部を覆う"
+        }
+      ],
+      "modelScope": "非圧力・直接加熱のマイコン式炊飯器の概念例。加熱、吸水を伴う炊飯、炊き上がりの区別を示す。IH・圧力式、実機温度、加熱制御や調理手順は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本電機工業会：炊飯器の仕組み（直接炊き）",
+          "url": "https://www.jema-net.or.jp/living/suihanki/about.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "rice-cooker:exploded",
+      "objectId": "rice-cooker",
+      "title": "炊飯器",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/rice-cooker.webp",
+      "parts": [
+        {
+          "partId": "heater",
+          "name": "底ヒーター",
+          "role": "内釜に熱を伝える"
+        },
+        {
+          "partId": "pot",
+          "name": "内釜",
+          "role": "米と水を収め熱を伝える"
+        },
+        {
+          "partId": "lid",
+          "name": "ふた",
+          "role": "上部を覆う"
+        }
+      ],
+      "modelScope": "非圧力・直接加熱のマイコン式炊飯器の概念例。加熱、吸水を伴う炊飯、炊き上がりの区別を示す。IH・圧力式、実機温度、加熱制御や調理手順は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本電機工業会：炊飯器の仕組み（直接炊き）",
+          "url": "https://www.jema-net.or.jp/living/suihanki/about.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "rice-cooker:macro",
+      "objectId": "rice-cooker",
+      "title": "炊飯器",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/rice-cooker.webp",
+      "parts": [
+        {
+          "partId": "heater",
+          "name": "底ヒーター",
+          "role": "内釜に熱を伝える"
+        },
+        {
+          "partId": "pot",
+          "name": "内釜",
+          "role": "米と水を収め熱を伝える"
+        },
+        {
+          "partId": "lid",
+          "name": "ふた",
+          "role": "上部を覆う"
+        }
+      ],
+      "modelScope": "非圧力・直接加熱のマイコン式炊飯器の概念例。加熱、吸水を伴う炊飯、炊き上がりの区別を示す。IH・圧力式、実機温度、加熱制御や調理手順は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "日本電機工業会：炊飯器の仕組み（直接炊き）",
+          "url": "https://www.jema-net.or.jp/living/suihanki/about.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electric-toothbrush:cutaway",
+      "objectId": "electric-toothbrush",
+      "title": "電動歯ブラシ",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/electric-toothbrush.webp",
+      "parts": [
+        {
+          "partId": "power",
+          "name": "電源部",
+          "role": "駆動部に電気を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "リニア駆動部",
+          "role": "往復運動をつくる"
+        },
+        {
+          "partId": "head",
+          "name": "ブラシヘッド",
+          "role": "駆動部の動きを伝える"
+        }
+      ],
+      "modelScope": "リニア駆動を使う振動式の一般化した概念図。回転式など別の種類もある。実機の振動数・振幅・歯磨き効果は示さない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：電動歯ブラシの駆動方式の開発例",
+          "url": "https://panasonic.jp/teeth/developer/toothbrush/performance.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electric-toothbrush:exploded",
+      "objectId": "electric-toothbrush",
+      "title": "電動歯ブラシ",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/electric-toothbrush.webp",
+      "parts": [
+        {
+          "partId": "power",
+          "name": "電源部",
+          "role": "駆動部に電気を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "リニア駆動部",
+          "role": "往復運動をつくる"
+        },
+        {
+          "partId": "head",
+          "name": "ブラシヘッド",
+          "role": "駆動部の動きを伝える"
+        }
+      ],
+      "modelScope": "リニア駆動を使う振動式の一般化した概念図。回転式など別の種類もある。実機の振動数・振幅・歯磨き効果は示さない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：電動歯ブラシの駆動方式の開発例",
+          "url": "https://panasonic.jp/teeth/developer/toothbrush/performance.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "electric-toothbrush:macro",
+      "objectId": "electric-toothbrush",
+      "title": "電動歯ブラシ",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/electric-toothbrush.webp",
+      "parts": [
+        {
+          "partId": "power",
+          "name": "電源部",
+          "role": "駆動部に電気を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "リニア駆動部",
+          "role": "往復運動をつくる"
+        },
+        {
+          "partId": "head",
+          "name": "ブラシヘッド",
+          "role": "駆動部の動きを伝える"
+        }
+      ],
+      "modelScope": "リニア駆動を使う振動式の一般化した概念図。回転式など別の種類もある。実機の振動数・振幅・歯磨き効果は示さない。",
+      "sourceRefs": [
+        {
+          "title": "パナソニック：電動歯ブラシの駆動方式の開発例",
+          "url": "https://panasonic.jp/teeth/developer/toothbrush/performance.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pencil-sharpener:cutaway",
+      "objectId": "pencil-sharpener",
+      "title": "手回し鉛筆削り",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/pencil-sharpener.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の回転を伝える"
+        },
+        {
+          "partId": "ring-gear",
+          "name": "内歯車",
+          "role": "小歯車の公転と自転を結びつける"
+        },
+        {
+          "partId": "cutter",
+          "name": "らせん刃",
+          "role": "鉛筆の表面を削る"
+        },
+        {
+          "partId": "tray",
+          "name": "削りかす受け",
+          "role": "削りかすを集める"
+        }
+      ],
+      "modelScope": "手回し式の遊星歯車機構の一例。内歯車に沿って小歯車と刃が自転しながら鉛筆の周りを公転する。刃の寸法・切削量は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "久保田文具：手回し鉛筆削りの構造",
+          "url": "https://www.kubobun.com/mame/sharpener.htm"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pencil-sharpener:exploded",
+      "objectId": "pencil-sharpener",
+      "title": "手回し鉛筆削り",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/pencil-sharpener.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の回転を伝える"
+        },
+        {
+          "partId": "ring-gear",
+          "name": "内歯車",
+          "role": "小歯車の公転と自転を結びつける"
+        },
+        {
+          "partId": "cutter",
+          "name": "らせん刃",
+          "role": "鉛筆の表面を削る"
+        },
+        {
+          "partId": "tray",
+          "name": "削りかす受け",
+          "role": "削りかすを集める"
+        }
+      ],
+      "modelScope": "手回し式の遊星歯車機構の一例。内歯車に沿って小歯車と刃が自転しながら鉛筆の周りを公転する。刃の寸法・切削量は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "久保田文具：手回し鉛筆削りの構造",
+          "url": "https://www.kubobun.com/mame/sharpener.htm"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "pencil-sharpener:macro",
+      "objectId": "pencil-sharpener",
+      "title": "手回し鉛筆削り",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/pencil-sharpener.webp",
+      "parts": [
+        {
+          "partId": "handle",
+          "name": "ハンドル",
+          "role": "手の回転を伝える"
+        },
+        {
+          "partId": "ring-gear",
+          "name": "内歯車",
+          "role": "小歯車の公転と自転を結びつける"
+        },
+        {
+          "partId": "cutter",
+          "name": "らせん刃",
+          "role": "鉛筆の表面を削る"
+        },
+        {
+          "partId": "tray",
+          "name": "削りかす受け",
+          "role": "削りかすを集める"
+        }
+      ],
+      "modelScope": "手回し式の遊星歯車機構の一例。内歯車に沿って小歯車と刃が自転しながら鉛筆の周りを公転する。刃の寸法・切削量は再現しない。",
+      "sourceRefs": [
+        {
+          "title": "久保田文具：手回し鉛筆削りの構造",
+          "url": "https://www.kubobun.com/mame/sharpener.htm"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "trigger-sprayer:cutaway",
+      "objectId": "trigger-sprayer",
+      "title": "霧吹き",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/trigger-sprayer.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "ポンプ室の容積を変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入弁",
+          "role": "容器から液体を入れる"
+        },
+        {
+          "partId": "outlet",
+          "name": "吐出弁",
+          "role": "出口方向に流す"
+        },
+        {
+          "partId": "nozzle",
+          "name": "ノズル",
+          "role": "液体を霧状に出す"
+        }
+      ],
+      "modelScope": "吸入弁と吐出弁を持つトリガー式の一般化モデル。押すと液体を送り、離すと再充填する。霧の粒径、流量、薬品の性質は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "T-lord Packaging：トリガースプレーの機能構成",
+          "url": "https://www.t-lordbeauty.com/news/industry-news/how-does-a-trigger-sprayer-work.html"
+        },
+        {
+          "title": "Aman Pack：トリガースプレーの動作",
+          "url": "https://www.aman-pack.com/en/guides/trigger-sprayer-parts-and-how-it-works/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "trigger-sprayer:exploded",
+      "objectId": "trigger-sprayer",
+      "title": "霧吹き",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/trigger-sprayer.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "ポンプ室の容積を変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入弁",
+          "role": "容器から液体を入れる"
+        },
+        {
+          "partId": "outlet",
+          "name": "吐出弁",
+          "role": "出口方向に流す"
+        },
+        {
+          "partId": "nozzle",
+          "name": "ノズル",
+          "role": "液体を霧状に出す"
+        }
+      ],
+      "modelScope": "吸入弁と吐出弁を持つトリガー式の一般化モデル。押すと液体を送り、離すと再充填する。霧の粒径、流量、薬品の性質は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "T-lord Packaging：トリガースプレーの機能構成",
+          "url": "https://www.t-lordbeauty.com/news/industry-news/how-does-a-trigger-sprayer-work.html"
+        },
+        {
+          "title": "Aman Pack：トリガースプレーの動作",
+          "url": "https://www.aman-pack.com/en/guides/trigger-sprayer-parts-and-how-it-works/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "trigger-sprayer:macro",
+      "objectId": "trigger-sprayer",
+      "title": "霧吹き",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/trigger-sprayer.webp",
+      "parts": [
+        {
+          "partId": "piston",
+          "name": "ピストン",
+          "role": "ポンプ室の容積を変える"
+        },
+        {
+          "partId": "inlet",
+          "name": "吸入弁",
+          "role": "容器から液体を入れる"
+        },
+        {
+          "partId": "outlet",
+          "name": "吐出弁",
+          "role": "出口方向に流す"
+        },
+        {
+          "partId": "nozzle",
+          "name": "ノズル",
+          "role": "液体を霧状に出す"
+        }
+      ],
+      "modelScope": "吸入弁と吐出弁を持つトリガー式の一般化モデル。押すと液体を送り、離すと再充填する。霧の粒径、流量、薬品の性質は計算しない。",
+      "sourceRefs": [
+        {
+          "title": "T-lord Packaging：トリガースプレーの機能構成",
+          "url": "https://www.t-lordbeauty.com/news/industry-news/how-does-a-trigger-sprayer-work.html"
+        },
+        {
+          "title": "Aman Pack：トリガースプレーの動作",
+          "url": "https://www.aman-pack.com/en/guides/trigger-sprayer-parts-and-how-it-works/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "microscope:cutaway",
+      "objectId": "microscope",
+      "title": "光学顕微鏡",
+      "use": "cutaway",
+      "priority": "P1",
+      "status": "prior-candidate-unverified",
+      "expectedAppPath": "assets/cutaway/microscope.webp",
+      "parts": [
+        {
+          "partId": "illumination",
+          "name": "照明部",
+          "role": "標本に光を送る"
+        },
+        {
+          "partId": "stage",
+          "name": "載物台",
+          "role": "標本を保持する"
+        },
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "標本の拡大実像を作る"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "中間像を拡大して見る"
+        }
+      ],
+      "modelScope": "透過照明・有限筒長型の単純な光学モデル。総合倍率は対物倍率×接眼倍率。実際の対物レンズは複数枚で収差を補正する。解像力と倍率は別。",
+      "sourceRefs": [
+        {
+          "title": "日本顕微鏡工業会：顕微鏡による拡大像",
+          "url": "https://microscope.jp/knowledge/01-2.html"
+        },
+        {
+          "title": "日本顕微鏡工業会：顕微鏡の光学系",
+          "url": "https://microscope.jp/knowledge/02.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "microscope:exploded",
+      "objectId": "microscope",
+      "title": "光学顕微鏡",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/microscope.webp",
+      "parts": [
+        {
+          "partId": "illumination",
+          "name": "照明部",
+          "role": "標本に光を送る"
+        },
+        {
+          "partId": "stage",
+          "name": "載物台",
+          "role": "標本を保持する"
+        },
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "標本の拡大実像を作る"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "中間像を拡大して見る"
+        }
+      ],
+      "modelScope": "透過照明・有限筒長型の単純な光学モデル。総合倍率は対物倍率×接眼倍率。実際の対物レンズは複数枚で収差を補正する。解像力と倍率は別。",
+      "sourceRefs": [
+        {
+          "title": "日本顕微鏡工業会：顕微鏡による拡大像",
+          "url": "https://microscope.jp/knowledge/01-2.html"
+        },
+        {
+          "title": "日本顕微鏡工業会：顕微鏡の光学系",
+          "url": "https://microscope.jp/knowledge/02.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "microscope:macro",
+      "objectId": "microscope",
+      "title": "光学顕微鏡",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/microscope.webp",
+      "parts": [
+        {
+          "partId": "illumination",
+          "name": "照明部",
+          "role": "標本に光を送る"
+        },
+        {
+          "partId": "stage",
+          "name": "載物台",
+          "role": "標本を保持する"
+        },
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "標本の拡大実像を作る"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "中間像を拡大して見る"
+        }
+      ],
+      "modelScope": "透過照明・有限筒長型の単純な光学モデル。総合倍率は対物倍率×接眼倍率。実際の対物レンズは複数枚で収差を補正する。解像力と倍率は別。",
+      "sourceRefs": [
+        {
+          "title": "日本顕微鏡工業会：顕微鏡による拡大像",
+          "url": "https://microscope.jp/knowledge/01-2.html"
+        },
+        {
+          "title": "日本顕微鏡工業会：顕微鏡の光学系",
+          "url": "https://microscope.jp/knowledge/02.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "telescope:cutaway",
+      "objectId": "telescope",
+      "title": "屈折望遠鏡",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/telescope.webp",
+      "parts": [
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "遠くからの光を集める"
+        },
+        {
+          "partId": "tube",
+          "name": "鏡筒",
+          "role": "光学部品の位置を保つ"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "像を大きな視角で見る"
+        }
+      ],
+      "modelScope": "凸レンズ2組のケプラー式を薄レンズ近似したモデル。遠方の像を倒立させ、通常の無限遠調整で出射光は平行になる。角倍率の絶対値は対物焦点距離÷接眼焦点距離。",
+      "sourceRefs": [
+        {
+          "title": "日本天文学会 天文学辞典：ケプラー式望遠鏡",
+          "url": "https://astro-dic.jp/keplerian-telescope/"
+        },
+        {
+          "title": "しょさんべつ天文台：望遠鏡の種類と構造",
+          "url": "https://www.vill.shosanbetsu.lg.jp/kankoumiryoku/tenmondai/tentaibouenkyo/bouenkyou.html"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "telescope:exploded",
+      "objectId": "telescope",
+      "title": "屈折望遠鏡",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/telescope.webp",
+      "parts": [
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "遠くからの光を集める"
+        },
+        {
+          "partId": "tube",
+          "name": "鏡筒",
+          "role": "光学部品の位置を保つ"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "像を大きな視角で見る"
+        }
+      ],
+      "modelScope": "凸レンズ2組のケプラー式を薄レンズ近似したモデル。遠方の像を倒立させ、通常の無限遠調整で出射光は平行になる。角倍率の絶対値は対物焦点距離÷接眼焦点距離。",
+      "sourceRefs": [
+        {
+          "title": "日本天文学会 天文学辞典：ケプラー式望遠鏡",
+          "url": "https://astro-dic.jp/keplerian-telescope/"
+        },
+        {
+          "title": "しょさんべつ天文台：望遠鏡の種類と構造",
+          "url": "https://www.vill.shosanbetsu.lg.jp/kankoumiryoku/tenmondai/tentaibouenkyo/bouenkyou.html"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "telescope:macro",
+      "objectId": "telescope",
+      "title": "屈折望遠鏡",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/telescope.webp",
+      "parts": [
+        {
+          "partId": "objective",
+          "name": "対物レンズ",
+          "role": "遠くからの光を集める"
+        },
+        {
+          "partId": "tube",
+          "name": "鏡筒",
+          "role": "光学部品の位置を保つ"
+        },
+        {
+          "partId": "eyepiece",
+          "name": "接眼レンズ",
+          "role": "像を大きな視角で見る"
+        }
+      ],
+      "modelScope": "凸レンズ2組のケプラー式を薄レンズ近似したモデル。遠方の像を倒立させ、通常の無限遠調整で出射光は平行になる。角倍率の絶対値は対物焦点距離÷接眼焦点距離。",
+      "sourceRefs": [
+        {
+          "title": "日本天文学会 天文学辞典：ケプラー式望遠鏡",
+          "url": "https://astro-dic.jp/keplerian-telescope/"
+        },
+        {
+          "title": "しょさんべつ天文台：望遠鏡の種類と構造",
+          "url": "https://www.vill.shosanbetsu.lg.jp/kankoumiryoku/tenmondai/tentaibouenkyo/bouenkyou.html"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "belt-conveyor:cutaway",
+      "objectId": "belt-conveyor",
+      "title": "ベルトコンベヤー",
+      "use": "cutaway",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/cutaway/belt-conveyor.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "回転運動を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "駆動プーリ",
+          "role": "ベルトに動力を伝える"
+        },
+        {
+          "partId": "belt",
+          "name": "ベルト",
+          "role": "荷物を運ぶ"
+        },
+        {
+          "partId": "tail",
+          "name": "折返しプーリ",
+          "role": "ベルトを折り返す"
+        }
+      ],
+      "modelScope": "水平ベルト搬送の一般化モデル。滑らない理想状態でベルト上面の移動と荷物の移動を対応させる。摩擦・張力・荷重・実機速度や制御は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "株式会社ベルコン：ベルトコンベアの構造・仕組み",
+          "url": "https://belcon.co.jp/conveyors/belt-conveyor/"
+        }
+      ],
+      "brief": "代表的な構造を断面・切り欠きで見せ、機構の関係を観察できる一枚。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "belt-conveyor:exploded",
+      "objectId": "belt-conveyor",
+      "title": "ベルトコンベヤー",
+      "use": "exploded",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/exploded/belt-conveyor.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "回転運動を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "駆動プーリ",
+          "role": "ベルトに動力を伝える"
+        },
+        {
+          "partId": "belt",
+          "name": "ベルト",
+          "role": "荷物を運ぶ"
+        },
+        {
+          "partId": "tail",
+          "name": "折返しプーリ",
+          "role": "ベルトを折り返す"
+        }
+      ],
+      "modelScope": "水平ベルト搬送の一般化モデル。滑らない理想状態でベルト上面の移動と荷物の移動を対応させる。摩擦・張力・荷重・実機速度や制御は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "株式会社ベルコン：ベルトコンベアの構造・仕組み",
+          "url": "https://belcon.co.jp/conveyors/belt-conveyor/"
+        }
+      ],
+      "brief": "各部品の機能を比較できる分離配置の一枚。実物の分解順・工具・取付手順は示さない。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    },
+    {
+      "id": "belt-conveyor:macro",
+      "objectId": "belt-conveyor",
+      "title": "ベルトコンベヤー",
+      "use": "macro",
+      "priority": "P2",
+      "status": "planned",
+      "expectedAppPath": "assets/macro/belt-conveyor.webp",
+      "parts": [
+        {
+          "partId": "motor",
+          "name": "モーター",
+          "role": "回転運動を供給する"
+        },
+        {
+          "partId": "drive",
+          "name": "駆動プーリ",
+          "role": "ベルトに動力を伝える"
+        },
+        {
+          "partId": "belt",
+          "name": "ベルト",
+          "role": "荷物を運ぶ"
+        },
+        {
+          "partId": "tail",
+          "name": "折返しプーリ",
+          "role": "ベルトを折り返す"
+        }
+      ],
+      "modelScope": "水平ベルト搬送の一般化モデル。滑らない理想状態でベルト上面の移動と荷物の移動を対応させる。摩擦・張力・荷重・実機速度や制御は扱わない。",
+      "sourceRefs": [
+        {
+          "title": "株式会社ベルコン：ベルトコンベアの構造・仕組み",
+          "url": "https://belcon.co.jp/conveyors/belt-conveyor/"
+        }
+      ],
+      "brief": "基本展示の主要部品とその働く領域を接写した精細画。拡大対象と周辺の関係を明確にする。",
+      "reviewStatus": "pending",
+      "rightsStatus": "pending",
+      "appReady": false
+    }
+  ]
+}

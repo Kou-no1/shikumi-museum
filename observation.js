@@ -18,5 +18,26 @@ function layout(record,width,height,detail=false){
  const bounds=r=>[ox+r[0]*scale,oy+r[1]*scale,r[2]*scale,r[3]*scale];
  return {scale,ox,oy,frame:record.region?bounds(record.region):null};
 }
-const api={inspect,layout};if(typeof module==='object')module.exports=api;else g.OBSERVATION=api;
+// Reference-state regions only. Never infer a location for a part omitted by the model.
+function regions(objectId){
+ const o=D.objects.find(o=>o.objectId===objectId);
+ if(!o)return [];
+ return o.parts.flatMap((p,i)=>{
+  const r=inspect(objectId,p.partId);
+  return r.region?[{...r,number:i+1,name:p.name}]:[];
+ });
+}
+function viewportRegions(objectId,width,height){
+ if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0)return [];
+ return regions(objectId).map(r=>({...r,frame:layout(r,width,height).frame}));
+}
+function hitRegions(objectId,x,y,width,height){
+ if(!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||x>width||y>height)return [];
+ // Keep every intersecting region. A learner, not an arbitrary z-order, resolves overlaps.
+ return viewportRegions(objectId,width,height).filter(r=>{
+  const [left,top,w,h]=r.frame;
+  return x>=left&&x<=left+w&&y>=top&&y<=top+h;
+ }).map(r=>r.partId);
+}
+const api={inspect,layout,regions,viewportRegions,hitRegions};if(typeof module==='object')module.exports=api;else g.OBSERVATION=api;
 })(globalThis);

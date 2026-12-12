@@ -314,8 +314,21 @@ const motorGroups=Object.freeze({shaft:'rotating',magnet:'fixed',coil:'rotating'
 function motorGroup(id){return Object.hasOwn(motorGroups,id)?motorGroups[id]:null;}
 function opticalMagnification(objective,eyepiece){if(![4,10,40].includes(objective)||![10,15].includes(eyepiece))throw new RangeError('unsupported nominal magnification');return objective*eyepiece;}
 function extended(id){return id==='microscope'?expandedMicroscope:id==='motor'?expandedMotor:id==='speaker'?expandedSpeaker:id==='vacuum'?expandedVacuum:null;}
-function approved(a){if(!a||!['cutaway','exploded','macro'].includes(a.use))return false;return a.reviewStatus==='approved-for-learning'&&a.rightsStatus==='cleared-for-app'&&a.sourceChecked===true&&Number.isInteger(a.widthPx)&&a.widthPx>0&&Number.isInteger(a.heightPx)&&a.heightPx>0&&/^[a-f0-9]{64}$/.test(a.sha256||'')&&/^[a-z0-9-]+$/.test(a.objectId||'')&&a.filePath===`assets/${a.use}/${a.objectId}.webp`;}
-function get(id){if(!D.objects.some(o=>o.objectId===id))return null;return kinds.map(([use,label])=>{const a=use==='exterior'?exterior[id]:reviewed[id]?.[use];const ready=use==='exterior'?Boolean(a):approved(a);return {use,label,ready,asset:ready?{...a}:null,status:ready?(use==='exterior'?'生成外観・参考':'確認済み資料'):(candidateIds.has(id+':'+use)?'原画候補・審査待ち':'制作・審査待ち')};});}
+function approved(a,expectedId=a?.objectId,expectedUse=a?.use){
+ if(!a||!['cutaway','exploded','macro'].includes(a.use)||a.objectId!==expectedId||a.use!==expectedUse||!D.objects.some(o=>o.objectId===a.objectId))return false;
+ return a.reviewStatus==='approved-for-learning'&&a.rightsStatus==='cleared-for-app'&&a.sourceChecked===true&&Number.isInteger(a.widthPx)&&a.widthPx>0&&Number.isInteger(a.heightPx)&&a.heightPx>0&&Math.max(a.widthPx,a.heightPx)>=1200&&/^[a-f0-9]{64}$/.test(a.sha256||'')&&a.filePath===`assets/${a.use}/${a.objectId}.webp`&&typeof a.reviewedBy==='string'&&a.reviewedBy.trim().length>0&&/^\d{4}-\d{2}-\d{2}$/.test(a.reviewedAt||'')&&typeof a.reviewNotes==='string'&&a.reviewNotes.trim().length>0&&Array.isArray(a.sourceUrls)&&a.sourceUrls.length>0&&a.sourceUrls.every(u=>typeof u==='string'&&/^https:\/\//.test(u));
+}
+function get(id){if(!D.objects.some(o=>o.objectId===id))return null;return kinds.map(([use,label])=>{const a=use==='exterior'?exterior[id]:reviewed[id]?.[use];const ready=use==='exterior'?Boolean(a):approved(a,id,use);return {use,label,ready,asset:ready?{...a}:null,status:ready?(use==='exterior'?'生成外観・参考':'確認済み資料'):(candidateIds.has(id+':'+use)?'原画候補・審査待ち':'制作・審査待ち')};});}
 function count(use='exterior'){return D.objects.reduce((n,o)=>n+get(o.objectId).filter(x=>x.use===use&&x.ready).length,0);}
-const api={get,count,approved,kinds,extended,opticalMagnification,motorGroup};if(typeof module==='object')module.exports=api;else g.VISUALS=api;
+const zoomLevels=Object.freeze([1,1.5,2,3]);
+function zoomLayout(width,height,viewportWidth,viewportHeight,zoom){
+ if(![width,height,viewportWidth,viewportHeight].every(x=>Number.isFinite(x)&&x>0)||!zoomLevels.includes(zoom))return null;
+ const scale=Math.min(viewportWidth/width,viewportHeight/height)*zoom,w=Math.max(1,Math.floor(width*scale)),h=Math.max(1,Math.floor(height*scale));
+ return {width:w,height:h,stageWidth:Math.max(viewportWidth,w),stageHeight:Math.max(viewportHeight,h)};
+}
+function centerScroll(oldScroll,oldViewport,oldStage,newViewport,newStage){
+ if(![oldScroll,oldViewport,oldStage,newViewport,newStage].every(Number.isFinite)||oldViewport<=0||oldStage<=0||newViewport<=0||newStage<=0)return 0;
+ return Math.max(0,Math.min(Math.max(0,newStage-newViewport),(oldScroll+oldViewport/2)/oldStage*newStage-newViewport/2));
+}
+const api={get,count,approved,kinds,extended,opticalMagnification,motorGroup,zoomLevels,zoomLayout,centerScroll};if(typeof module==='object')module.exports=api;else g.VISUALS=api;
 })(globalThis);

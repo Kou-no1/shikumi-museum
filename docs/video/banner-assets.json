@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "assetId": "S58-HERO-001",
+  "masterVersion": "2.8.1",
+  "updatedAt": "2026-12-12",
+  "sourceArchive": "shikumi_museum_banner_deliverables(1).zip",
+  "purpose": "decorative-hero",
+  "scientificLearningApproved": false,
+  "commercialRedistributionRights": "unverified",
+  "originalMasterInRepository": false,
+  "credit": {
+    "text": "🌱まなびたね/manabitane.jp",
+    "opacity": 0.6,
+    "safeMarginPercent": 3,
+    "videoFontSizePx": 32,
+    "videoBoundsPx": [
+      813,
+      660,
+      1241,
+      698
+    ],
+    "posterFontSizePx": 48,
+    "posterBoundsPx": [
+      1219,
+      992,
+      1860,
+      1048
+    ],
+    "japaneseTypeface": "Noto Sans CJK JP Regular",
+    "emojiTypeface": "Noto Color Emoji",
+    "method": "Post-composed exact Unicode text, constant overlay for the entire video"
+  },
+  "qa": {
+    "sourceHashesPreserved": true,
+    "bothDeliveryVideosFrameCount": 450,
+    "creditCompositeCloserThanUncreditedSourceOnEveryFrame": true,
+    "creditRegionMinMseAdvantage": {
+      "mp4": 1849.55,
+      "webm": 1843.78
+    },
+    "posterCreditVisuallyChecked": true,
+    "scientificAllFrameReview": "not-performed",
+    "croppedBrowserPresentation": "verify-in-main-integration",
+    "physicalDevices": "not-performed",
+    "productionPublication": "not-performed"
+  },
+  "newBytes": 6013766,
+  "files": [
+    {
+      "path": "assets/banner/museum-web.mp4",
+      "role": "user-provided-source",
+      "creditIncluded": false,
+      "bytes": 3349753,
+      "sha256": "1e9ec0b1af53025e626beb6b0778dba44d9306c80f2811c2cf5312c81e41b339",
+      "widthPx": 1280,
+      "heightPx": 720,
+      "durationSeconds": 15,
+      "fps": 30,
+      "frames": 450,
+      "audioStreams": 0
+    },
+    {
+      "path": "assets/banner/museum-web.webm",
+      "role": "previous-uncredited-derivative",
+      "creditIncluded": false,
+      "bytes": 2407564,
+      "sha256": "5421245d496703f57431c84105711c37c5657c5937103066819204da4c3a8b53",
+      "widthPx": 1280,
+      "heightPx": 720,
+      "durationSeconds": 15,
+      "fps": 30,
+      "frames": 450,
+      "audioStreams": 0
+    },
+    {
+      "path": "assets/banner/museum-poster.webp",
+      "role": "user-provided-poster",
+      "creditIncluded": false,
+      "bytes": 64870,
+      "sha256": "1e1a7c5b4ab06a74ff914e15f8b06e8799b092bfbf1f51e08bd78caac838fc60",
+      "widthPx": 1920,
+      "heightPx": 1080
+    },
+    {
+      "path": "assets/banner/museum-web-credit-v281.mp4",
+      "role": "delivery-video",
+      "creditIncluded": true,
+      "bytes": 3513421,
+      "sha256": "74ac6739be04841077fefd81665ddbf47001b95ffe9f8bfa632e8fd5f41ec68b",
+      "widthPx": 1280,
+      "heightPx": 720,
+      "durationSeconds": 15,
+      "fps": 30,
+      "frames": 450,
+      "audioStreams": 0
+    },
+    {
+      "path": "assets/banner/museum-web-credit-v281.webm",
+      "role": "delivery-video",
+      "creditIncluded": true,
+      "bytes": 2415239,
+      "sha256": "5bbbf7765605d23e99de4bdf97be242511113f4e9550f364838990d27c2d67fa",
+      "widthPx": 1280,
+      "heightPx": 720,
+      "durationSeconds": 15,
+      "fps": 30,
+      "frames": 450,
+      "audioStreams": 0
+    },
+    {
+      "path": "assets/banner/museum-poster-credit-v281.webp",
+      "role": "delivery-poster",
+      "creditIncluded": true,
+      "bytes": 85106,
+      "sha256": "c9f417eb0076657e8753c1ec54ca49b4829ec38be562d6c04d6d10d2785e7a9b",
+      "widthPx": 1920,
+      "heightPx": 1080
+    }
+  ]
+}
