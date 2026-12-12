@@ -40,7 +40,7 @@ function renderStage(){
  }
  face.append(actions);content.append(face);
  if(!session){const all=C.list(),i=all.findIndex(x=>x.code===c.code),nav=make('div','cards-actions');for(const [delta,label] of [[-1,'← 前のカード'],[1,'次のカード →']]){const b=button(label,()=>{selected=all[i+delta];shown=false;remember();renderList();renderStage();stageFocus();},'guide-entry guide-secondary');b.disabled=!all[i+delta];nav.append(b);}content.append(nav);}
- if(shown||!session){const links=make('div','cards-actions');links.append(link('模型で同じ部品を探す',c.gallery),link('この道具の部品クイズ',c.quiz),link('観察ワーク',c.guide));content.append(links);}
+ if(shown||!session){const links=make('div','cards-actions');links.append(link('この部品を模型で見る',c.partView),link('この道具の部品クイズ',c.quiz),link('観察ワーク',c.guide));content.append(links);}
  if(session){const end=button('練習をやめる',()=>{session=null;shown=false;renderList();renderStage();stageFocus();},'guide-entry guide-secondary');content.append(end);}
  status(shown?'答えを表示しました':'答えはまだ表示していません。');
 }
@@ -50,7 +50,23 @@ function start(n){begin(C.deck(results.map(c=>c.code),n,Math.floor(Math.random()
 $('cards-search').addEventListener('input',renderList);
 $('cards-clear').addEventListener('click',()=>{$('cards-search').value='';shelf='all';filters();renderList();$('cards-search').focus();});
 $('cards-start5').addEventListener('click',()=>start(5));$('cards-start10').addEventListener('click',()=>start(10));
-filters();renderList();renderStage();
+let pairId='motors',pairShown=false;
+function renderPair(){
+ const p=C.pair(pairId);if(!p)return;
+ $('cards-pair-buttons').replaceChildren(...C.pairs().map(t=>{const b=button(t.title,()=>{pairId=t.id;pairShown=false;renderPair();$('cards-pair-buttons').querySelector('[aria-pressed="true"]').focus();},'');b.setAttribute('aria-pressed',String(t.id===pairId));return b;}));
+ const box=$('cards-pair-content'),grid=make('div','cards-pair-grid');
+ for(const c of p.cards){
+  const face=make('article','cards-face'),img=make('img');img.src=c.image;img.alt=c.objectName+'の外観イラスト';img.width=160;img.height=120;img.addEventListener('error',()=>img.hidden=true);
+  face.append(img,make('p','cards-small',c.code+' · '+c.objectName),make('h3','',c.partName));
+  if(pairShown)face.append(make('p','cards-pair-role',c.role));
+  face.append(link('この部品を模型で見る',c.partView));grid.append(face);
+ }
+ const q=make('p','cards-pair-question',p.question),actions=make('div','cards-actions');
+ const flip=button(pairShown?'答えをとじる':'共通点と違いを確かめる',()=>{pairShown=!pairShown;renderPair();(pairShown?$('cards-pair-answer'):$('cards-pair-reveal')).focus({preventScroll:true});});
+ flip.id='cards-pair-reveal';actions.append(flip);box.replaceChildren(grid,q,actions);
+ if(pairShown){const answer=make('div','cards-summary'),t=make('h3','','共通点・違い');answer.id='cards-pair-answer';answer.tabIndex=-1;answer.append(t,make('p','',p.answer),make('p','cards-small','似た働きでも、部品が交換できるという意味ではありません。'));box.append(answer);}
+}
+filters();renderList();renderStage();renderPair();
 if(requested&&!C.get(requested))status('カード番号が見つかりません。最初のカードを表示しています。');
 if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
 })();
