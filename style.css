@@ -349,3 +349,13 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .part-collection-meter progress,.high .part-collection-overall progress,.high .part-collection-name progress{accent-color:#000}
 @media(max-width:800px){.part-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.part-collection-grid{grid-template-columns:minmax(0,1fr)}.part-collection-meter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.part-collection-meter button{grid-column:1/-1}.part-collection-meter small{font-size:.8rem}}
+
+/* v0.20.1 — component review, shared museum design. */
+.partquiz-nav{flex-wrap:wrap}.partquiz-progress{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}.partquiz-progress progress{flex:1;max-width:260px;accent-color:var(--accent)}
+.partquiz-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0}.partquiz-figure,.partquiz-choices{min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.partquiz-figure canvas{display:block;width:100%;height:auto;background:#fffefa}.partquiz-figure h2,.partquiz-choices h2{margin:6px 0 12px}.partquiz-figure figcaption{font-weight:700}
+.partquiz-options{display:grid;gap:8px;margin:12px 0}.partquiz-options .partquiz-option{min-height:56px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:12px}
+.partquiz .partquiz-next{min-height:56px;width:100%;margin-top:8px}.partquiz button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.partquiz .row button,.partquiz-nav button{min-height:48px}
+.partquiz-review{display:grid;gap:8px;margin:12px 0}.partquiz-review>div{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);overflow-wrap:anywhere}.partquiz-review small{font-size:.86rem}
+.high .partquiz-figure,.high .partquiz-choices,.high .partquiz-review>div{background:white;color:black;border-color:black}
+@media(max-width:780px){.partquiz-layout{grid-template-columns:minmax(0,1fr);gap:10px}.partquiz-figure canvas{max-height:200px;object-fit:contain}.partquiz-figure,.partquiz-choices{padding:10px}}

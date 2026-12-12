@@ -20,7 +20,7 @@ const labs={
  'daily-mission':'daily-mission-open',journey:'journey-open','journey-device':'journey-device'
 };
 const actions=new Set(['home','settings','collection','path-hub','assembly-hub',...Object.values(labs)]);
-for(const o of D.objects)for(const prefix of ['open','gallery','assembly','discover'])actions.add(prefix+':'+o.objectId);
+for(const o of D.objects)for(const prefix of ['open','gallery','assembly','discover','part-quiz'])actions.add(prefix+':'+o.objectId);
 for(const u of D.units)actions.add('unit:'+u.id);
 for(const c of C.courses)actions.add('theme-open:'+c.id);
 for(const r of R.missions)actions.add('research:'+r.id);
