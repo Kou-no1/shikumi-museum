@@ -330,5 +330,33 @@ function centerScroll(oldScroll,oldViewport,oldStage,newViewport,newStage){
  if(![oldScroll,oldViewport,oldStage,newViewport,newStage].every(Number.isFinite)||oldViewport<=0||oldStage<=0||newViewport<=0||newStage<=0)return 0;
  return Math.max(0,Math.min(Math.max(0,newStage-newViewport),(oldScroll+oldViewport/2)/oldStage*newStage-newViewport/2));
 }
-const api={get,count,approved,kinds,extended,opticalMagnification,motorGroup,zoomLevels,zoomLayout,centerScroll};if(typeof module==='object')module.exports=api;else g.VISUALS=api;
+// The four observation entrances are useful even before internal artwork is approved.
+// Fallbacks are existing learning models, never presented as real cross-sections.
+function observationOptions(id){
+ const rows=get(id);if(!rows)return [];
+ const fallback={cutaway:{label:'中のしくみ（模式図）',action:'visual-model-jump'},exploded:{label:'部品を開く（観察模型）',action:'discover-open'},macro:{label:'部品を拡大（模式図）',action:'lens-jump'}};
+ return rows.map(r=>({...r,available:r.ready||Boolean(fallback[r.use]),mode:r.ready?'artwork':fallback[r.use]?'model':'unavailable',action:r.ready?'visual-use:'+r.use:fallback[r.use]?.action||null,displayLabel:r.ready?r.label:fallback[r.use]?.label||r.label}));
+}
+// The production ledger and runtime manifest must agree before publication.
+function auditPlan(plan){
+ const errors=[],seen=new Set(),expected=new Map(D.objects.flatMap(o=>['cutaway','exploded','macro'].map(u=>[o.objectId+':'+u,{o,u}])));
+ if(!plan||plan.schemaVersion!==1||!Array.isArray(plan.items))return {checked:0,ready:0,errors:['invalid production plan']};
+ let checked=0,ready=0;
+ for(const slot of plan.items){
+  if(!slot||typeof slot!=='object'||!expected.has(slot.id)){errors.push('unknown production slot');continue;}
+  if(seen.has(slot.id)){errors.push(slot.id+': duplicate slot');continue;}
+  seen.add(slot.id);checked++;
+  const {o,u}=expected.get(slot.id),row=get(o.objectId).find(r=>r.use===u),bad=m=>errors.push(slot.id+': '+m);
+  if(slot.objectId!==o.objectId||slot.use!==u||slot.expectedAppPath!=='assets/'+u+'/'+o.objectId+'.webp')bad('identity or path mismatch');
+  if(!Array.isArray(slot.parts)||slot.parts.length!==o.parts.length||new Set(slot.parts.map(p=>p?.partId)).size!==o.parts.length||!o.parts.every(p=>slot.parts.some(x=>x&&x.partId===p.partId&&x.name===p.name&&x.role===p.function)))bad('canonical part mismatch');
+  if(typeof slot.appReady!=='boolean'||slot.appReady!==row.ready)bad('manifest/ledger readiness mismatch');
+  if(row.ready){
+   ready++;const a=row.asset,p=slot.published;
+   if(slot.reviewStatus!==a.reviewStatus||slot.rightsStatus!==a.rightsStatus||!p||p.sha256!==a.sha256||p.filePath!==a.filePath||p.widthPx!==a.widthPx||p.heightPx!==a.heightPx)bad('published metadata mismatch');
+  }else if(slot.published!=null)bad('unapproved slot has published metadata');
+ }
+ for(const key of expected.keys())if(!seen.has(key))errors.push(key+': missing slot');
+ return {checked,ready,errors};
+}
+const api={get,count,approved,kinds,extended,opticalMagnification,motorGroup,zoomLevels,zoomLayout,centerScroll,observationOptions,auditPlan};if(typeof module==='object')module.exports=api;else g.VISUALS=api;
 })(globalThis);

@@ -67,6 +67,13 @@
           "透明外筒とインク収容部の区別",
           "方式の一般化と非実測図である旨の明記"
         ]
+      },
+      "preliminaryReview": {
+        "reviewedAt": "2026-12-12",
+        "status": "revision-needed-not-approved",
+        "sourceUrl": "https://www.jwima.org/knowledge/types/ballpoint-pen/structure/",
+        "verifiedOriginalSha256": "06d408b6c85d89fb49951228601749fb19d3106c3019c8be184764805d4455b2",
+        "notes": "筆記原理と照合したが受座の形状・インキ供給溝・保持部の連続性を確定できない。筆記姿勢を示す資料にはしない。科学・権利レビューは未承認。"
       }
     },
     {

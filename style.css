@@ -320,3 +320,70 @@ header .brand strong{font-size:clamp(1rem,1.6vw,1.32rem);letter-spacing:.035em}h
 .high .visual-plate-viewport{background:white;color:black}
 @media(max-width:600px){.visual-plate-viewport{height:clamp(240px,72vw,410px)}.visual-toolbar .row{gap:5px}.visual-plate .visual-toolbar button{padding:6px;font-size:.88rem}}
 @media print{.visual-archive-shortcuts{display:none!important}}
+
+/* v0.20.0 part discovery collection */
+.part-collection-meter{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,1fr) auto;gap:10px;align-items:center;padding:12px;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.part-collection-meter strong,.part-collection-meter small{display:block}
+.part-collection-meter progress,.part-collection-overall progress,.part-collection-name progress{width:100%;accent-color:#267d77}
+.part-collection-meter button{min-height:48px;white-space:normal}
+.part-collection-overall{display:grid;grid-template-columns:minmax(100px,auto) minmax(80px,1fr);gap:8px 16px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.part-collection-overall strong{font-size:clamp(1.4rem,4vw,2.1rem);display:block;font-variant-numeric:tabular-nums}
+.part-collection-overall span{font-size:.85rem}.part-collection-overall p{grid-column:1/-1;margin:0}
+.part-collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.part-collection-exhibit{border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0;overflow:hidden}
+.part-collection-exhibit summary{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;padding:10px;cursor:pointer;min-height:92px;align-items:center;list-style:none}
+.part-collection-exhibit summary::-webkit-details-marker{display:none}
+.part-collection-exhibit summary:focus-visible{outline:3px solid var(--accent);outline-offset:-4px}
+.part-collection-name{display:grid;gap:4px;font-weight:700;overflow-wrap:anywhere}
+.part-collection-name small{font-size:.8rem;font-weight:500}
+.part-collection-art{width:72px;height:72px;display:grid;place-items:center;overflow:hidden;background:#faf5e8;border-radius:8px}
+.part-collection-art img{width:100%;height:100%;object-fit:contain}.part-collection-art img[hidden],.part-collection-art .art-note{display:none}
+.part-collection-art .photo-fallback{font-size:.7rem}
+.part-collection-exhibit[open] summary{border-bottom:1px solid var(--line)}
+.part-collection-parts{list-style:none;display:grid;gap:8px;margin:0;padding:12px}
+.part-collection-parts li{display:flex;align-items:start;gap:8px;overflow-wrap:anywhere}
+.part-collection-parts small{display:block;font-size:.75rem}
+.part-collection-links{display:grid;gap:8px;padding:0 12px 12px}
+.part-collection-links button{min-height:48px;white-space:normal}
+.high .part-collection-meter,.high .part-collection-overall,.high .part-collection-exhibit,.high .part-collection-art{background:white;color:black;border-color:black}
+.high .part-collection-meter progress,.high .part-collection-overall progress,.high .part-collection-name progress{accent-color:#000}
+@media(max-width:800px){.part-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.part-collection-grid{grid-template-columns:minmax(0,1fr)}.part-collection-meter{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.part-collection-meter button{grid-column:1/-1}.part-collection-meter small{font-size:.8rem}}
+
+/* v0.20.1 — component review, shared museum design. */
+.partquiz-nav{flex-wrap:wrap}.partquiz-progress{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}.partquiz-progress progress{flex:1;max-width:260px;accent-color:var(--accent)}
+.partquiz-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:16px 0}.partquiz-figure,.partquiz-choices{min-width:0;margin:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.partquiz-figure canvas{display:block;width:100%;height:auto;background:#fffefa}.partquiz-figure h2,.partquiz-choices h2{margin:6px 0 12px}.partquiz-figure figcaption{font-weight:700}
+.partquiz-options{display:grid;gap:8px;margin:12px 0}.partquiz-options .partquiz-option{min-height:56px;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:12px}
+.partquiz .partquiz-next{min-height:56px;width:100%;margin-top:8px}.partquiz button:focus-visible{outline:3px solid currentColor;outline-offset:3px}.partquiz .row button,.partquiz-nav button{min-height:48px}
+.partquiz-review{display:grid;gap:8px;margin:12px 0}.partquiz-review>div{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);overflow-wrap:anywhere}.partquiz-review small{font-size:.86rem}
+.high .partquiz-figure,.high .partquiz-choices,.high .partquiz-review>div{background:white;color:black;border-color:black}
+@media(max-width:780px){.partquiz-layout{grid-template-columns:minmax(0,1fr);gap:10px}.partquiz-figure canvas{max-height:200px;object-fit:contain}.partquiz-figure,.partquiz-choices{padding:10px}}
+
+/* v0.21.0 — each observation entrance remains usable without unreviewed artwork. */
+.visual-types .visual-kind{min-height:72px;white-space:normal;line-height:1.4}
+.visual-types .visual-model-option{background:var(--paper);border-style:solid}
+.visual-types .visual-model-option small{font-weight:500}
+.visual-archive>.part-collection-meter{margin:14px 0}
+.visual-archive-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+.collection-part-copy{flex:1;min-width:0}
+.part-collection-parts li{align-items:center}
+.part-collection-parts .collection-part-open{min-height:48px;min-width:64px;padding:5px 9px;flex:none;white-space:nowrap}
+.high .visual-types .visual-model-option{background:white;color:black;border:2px solid black}
+@media(max-width:480px){.visual-types .visual-kind{min-height:76px;padding:8px}.visual-archive-shortcuts button{flex:1 1 100%}}
+
+/* v0.22.0: optional film companion; no animation or video loading on entrance. */
+.exhibit-film{margin:20px 0;scroll-margin-top:12px}
+.exhibit-film h2{margin:8px 0}.exhibit-film .story-content{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin:14px 0;align-items:start}
+.story-figure,.story-copy{margin:0;min-width:0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.story-figure figcaption{font-weight:700;margin:0 0 8px}.story-figure canvas{display:block;width:100%;height:auto;background:#fffefa}
+.story-progress{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums}.story-progress progress{flex:1;min-width:0;accent-color:var(--accent)}
+.story-copy h3{margin:10px 0 5px}.story-copy p{margin:0 0 12px}.story-part{display:grid;gap:5px;padding:10px;border:1px solid var(--line);border-radius:8px}
+.story-part button,.story-controls button,.story-steps button,.story-copy>button,.film-optional button{min-height:48px;white-space:normal}
+.story-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0}
+.story-steps{display:flex;gap:8px;margin-bottom:10px}.story-steps button{min-width:48px}
+.film-optional{border:1px solid var(--line);padding:12px;border-radius:10px}.film-optional h3{margin:0 0 6px;font-size:1rem}
+#story-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;margin-top:10px}
+.high .story-figure,.high .story-copy,.high .story-part,.high .film-optional{background:white;color:black;border-color:black}.high .story-progress progress{accent-color:black}
+@media(max-width:780px){.exhibit-film .story-content{grid-template-columns:minmax(0,1fr);gap:8px}.story-copy,.story-figure{padding:10px}}
+@media print{.story-controls,.story-steps,.story-part button,.story-copy>button,.film-optional button,#story-video{display:none!important}}

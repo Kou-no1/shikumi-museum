@@ -38,7 +38,7 @@ const directViews={
  'rect-open':'rect-lab','reg-open':'reg-lab','light-mission-open':'light-mission','daily-mission-open':'daily-mission',
  'journey-open':'journey','journey-device':'journey-device'
 };
-const prefixViews={open:'exhibit',gallery:'gallery',assembly:'assembly',discover:'discovery',unit:'unit',
+const prefixViews={open:'exhibit',gallery:'gallery',assembly:'assembly',discover:'discovery','part-quiz':'part-quiz',unit:'unit',
  'theme-open':'theme-course',research:'research',workbook:'workbook','path-open':'learning-path',compare:'compare',
  'fluid-open':'fluid-lab','water-open':'water-lab','optics-open':'optics-lab'};
 const expectedView=route=>directViews[route]||prefixViews[route.split(':')[0]];
@@ -48,6 +48,7 @@ const click=action=>page.locator('[data-action="'+action+'"]').first().click();
 const pressed=async action=>assert.equal(await page.locator('[data-action="'+action+'"]').first().getAttribute('aria-pressed'),'true',action+' selection');
 const waitView=view=>page.waitForFunction(expected=>document.body.dataset.view===expected,view);
 const readLab=()=>page.evaluate(()=>history.state?.lab);
+const readSave=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),CORE.key);
 const step=async(label,run)=>{await run();groups++;console.log('PASS '+label);};
 async function direct(route){
  activeRoute=route;
@@ -153,6 +154,69 @@ async function paperReturn(prefix,route,expected){
    assert.deepEqual(saved.assembled,seed.assembled,'URL navigation preserves assembly records');
    assert.equal(saved.grade,seed.grade,'URL navigation preserves grade choice');
    assert.deepEqual(saved.settings,seed.settings,'URL navigation preserves accessibility settings');
+   assert.deepEqual(saved.partCollection,seed.partCollection,'Opening URLs must not award discoveries');
+  });
+  await step('Part discovery is earned once; catalog visits and quiz practice do not inflate records',async()=>{
+   await direct('gallery:ballpoint');
+   const initial=await readSave();
+   await click('lens-part:ball');
+   let saved=await readSave();
+   assert.deepEqual(saved.partCollection.found,['ballpoint:ball']);
+   await click('lens-part:ball');
+   assert.deepEqual((await readSave()).partCollection,saved.partCollection);
+   await click('collection');
+   await waitView('collection');
+   const card=page.locator('.part-collection-exhibit').filter({has:page.locator('[data-action="collection-part:ballpoint~ball"]')});
+   await card.locator('summary').click();
+   await click('collection-part:ballpoint~tip');
+   await waitView('gallery');
+   await pressed('lens-part:tip');
+   assert.deepEqual((await readSave()).partCollection,saved.partCollection,'catalog visit is not a discovery');
+   await click('lens-part:tip');
+   saved=await readSave();
+   assert.deepEqual(saved.partCollection.found,['ballpoint:tip','ballpoint:ball']);
+   await click('partquiz-focus:tip');
+   await waitView('part-quiz');
+   assert.equal(await page.evaluate(()=>history.state.partQuiz.first),'tip');
+   await click('partquiz-hint');await click('partquiz-answer:ball');
+   assert.ok((await page.locator('#partquiz-result').textContent()).includes('働きを確かめよう'));
+   const answered=await page.evaluate(()=>history.state.partQuiz);
+   assert.equal(answered.answers[0].hint,true);
+   assert.equal(answered.answers[0].choice,'ball');
+   await page.reload({waitUntil:'domcontentloaded'});await waitView('part-quiz');
+   assert.deepEqual(await page.evaluate(()=>history.state.partQuiz),answered);
+   const Q=require('../part-quiz.js');
+   await click('partquiz-next');
+   for(let i=1;i<3;i++){
+    const s=await page.evaluate(()=>history.state.partQuiz),q=Q.question(s);
+    await click('partquiz-answer:'+q.part.partId);await click('partquiz-next');
+   }
+   assert.ok((await page.locator('.partquiz-summary').textContent()).includes('2 / 3 問 正解'));
+   const finished=await page.evaluate(()=>history.state.partQuiz);
+   await click('collection');await waitView('collection');
+   await backTo('part-quiz:ballpoint','part-quiz');
+   assert.deepEqual(await page.evaluate(()=>history.state.partQuiz),finished);
+   assert.deepEqual((await readSave()).partCollection,saved.partCollection,'quiz answers are not discoveries');
+   assert.deepEqual((await readSave()).done,initial.done);
+   assert.deepEqual((await readSave()).assembled,initial.assembled);
+  });
+
+  await step('All four storyboards restore scene and focus without recording a discovery',async()=>{
+   const F=require('../exhibit-films.js');
+   for(const id of F.ids()){
+    const route='gallery:'+id;await direct(route);
+    const saved=await readSave();
+    const p=F.get(id),q=p.stages[2];
+    await click('story-step:2');await pressed('story-step:2');
+    assert.equal(await page.locator('#story-stage-title').textContent(),q.name);
+    assert.equal(await page.locator('[data-action="story-video"]').count(),0,'unreceived movie cannot be opened');
+    await click('story-part:'+q.partId);await pressed('lens-part:'+q.partId);
+    assert.deepEqual((await readSave()).partCollection,saved.partCollection);
+    await click('partquiz-focus:'+q.partId);await waitView('part-quiz');
+    await backTo(route,'gallery');await pressed('story-step:2');await pressed('lens-part:'+q.partId);
+    assert.equal(await page.evaluate(()=>history.state.filmStory.index),2);
+    assert.deepEqual((await readSave()).partCollection,saved.partCollection);
+   }
   });
   assert.deepEqual(failures,[],'browser errors');
   console.log(groups+' navigation browser groups passed; '+NAV.entries().length+' direct entrances; console/page errors 0.');

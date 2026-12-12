@@ -1,0 +1,60 @@
+name: S58 release candidate QA
+on:
+  push:
+    branches:
+      - release/s58-v1.0.0-rc
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: s58-rc-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  node:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Static release and image verification
+        run: |
+          node scripts/check-release.cjs
+          node scripts/check-visual-assets.cjs
+      - name: All unit tests
+        run: |
+          set -e
+          for file in tests/*.test.cjs; do node "$file"; done
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Chromium test runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-cjk
+          fc-match -f '%{family}\n' :lang=ja
+      - name: Browser regression
+        run: |
+          set -e
+          export S58_BROWSER_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          git fetch --no-tags --depth=1 origin b9d621a292b544c2625f0545bb5df880aaa7d3ce
+          export S58_LEGACY_ROOT="$RUNNER_TEMP/s58-legacy-v019"
+          mkdir -p "$S58_LEGACY_ROOT"
+          git archive b9d621a292b544c2625f0545bb5df880aaa7d3ce | tar -x -C "$S58_LEGACY_ROOT"
+          export S58_QA_OUTPUT="$RUNNER_TEMP/s58-qa-samples"
+          failed=0
+          for file in tests/resume.test.cjs tests/*.smoke.cjs; do
+            echo "::group::$file"
+            if node "$file"; then echo "PASS $file"; else echo "::error file=$file::Browser regression failed"; failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
+      - name: Preserve all 60 illustrated print worksheets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s58-v1-print-review
+          path: ${{ runner.temp }}/s58-qa-samples/
+          if-no-files-found: warn
+          retention-days: 7
