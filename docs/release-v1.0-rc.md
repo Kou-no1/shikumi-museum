@@ -26,3 +26,6 @@
 `node scripts/check-release.cjs`、`node scripts/check-visual-assets.cjs`、`node tests/guide.test.cjs`。既存 tests/*.test.cjs もすべて実行。Playwright+Chromiumで tests/*.smoke.cjs と S58_BROWSER_PATH を設定した resume.test.cjs を実行する。
 ## 停止・復旧
 GitHub Pagesの配信元mainと公開URLは変更しない。公開承認後のマージ前にmainのSHAを再取得し、差分・衝突・QAを確認。配信後に問題があればリリースコミットのrevertによって復旧し、学習保存キーと旧記録のバックアップを保持する。強制push・キャッシュの他アプリ削除・学習データの初期化は行わない。原画/動画未審査、実機未確認、専門家レビュー未完了をリリース判断時に明示する。
+
+## 継続検証
+リリース候補専用ブランチのpushに限り、GitHub Actionsで静的・画像検査、全NodeテストとChromiumのブラウザ回帰を実行する。ワークフローは内容読み取り権限のみで、Pages配信・mainマージ・販売・タグ作成は行わない。合否は実際の実行結果から判断する。

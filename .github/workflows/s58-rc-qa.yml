@@ -1,0 +1,40 @@
+name: S58 release candidate QA
+on:
+  push:
+    branches:
+      - release/s58-v1.0.0-rc
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: s58-rc-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Static release and image verification
+        run: |
+          node scripts/check-release.cjs
+          node scripts/check-visual-assets.cjs
+      - name: All unit tests
+        run: |
+          set -e
+          for file in tests/*.test.cjs; do node "$file"; done
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install Chromium test runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Browser regression
+        run: |
+          set -e
+          export S58_BROWSER_PATH="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          node tests/resume.test.cjs
+          for file in tests/*.smoke.cjs; do node "$file"; done
