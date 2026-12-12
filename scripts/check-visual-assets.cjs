@@ -1,7 +1,7 @@
 'use strict';
 // Release-time byte verification. Does not certify scientific content or rights.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const D=require('../data.js'),V=require('../visual-assets.js');
+const D=require('../data.js'),V=require('../visual-assets.js'),P=require('../docs/visual-production-plan.json');
 function dimensions(buf){
  if(buf.length<20||buf.toString('ascii',0,4)!=='RIFF'||buf.toString('ascii',8,12)!=='WEBP'||buf.readUInt32LE(4)+8!==buf.length)throw Error('invalid WebP container');
  let pos=12,result=null,hasImage=false;
@@ -17,20 +17,22 @@ function dimensions(buf){
  return result;
 }
 function verify(root=path.resolve(__dirname,'..')){
- const uses=['cutaway','exploded','macro'],expected=new Set(),errors=[];let checked=0;
+ const uses=['cutaway','exploded','macro'],expected=new Set(),audit=V.auditPlan(P),errors=audit.errors.slice();let checked=0,exteriorChecked=0;
  for(const o of D.objects)for(const r of V.get(o.objectId)){
-  if(!uses.includes(r.use)||!r.ready)continue;
-  const a=r.asset,p=a.filePath;expected.add(p);
-  try{if(!V.approved(a,o.objectId,r.use))throw Error('review metadata invalid');
+  if(!r.ready)continue;
+  const a=r.asset,p=a.filePath,internal=uses.includes(r.use);
+  if(internal)expected.add(p);
+  try{if(internal&&!V.approved(a,o.objectId,r.use))throw Error('review metadata invalid');
+   if(!internal&&(r.use!=='exterior'||p!=='assets/exterior/'+o.objectId+'.webp'))throw Error('invalid exterior path');
    const file=path.join(root,p),resolved=fs.realpathSync(file),safeRoot=fs.realpathSync(root);
    if(!resolved.startsWith(safeRoot+path.sep)||!fs.statSync(resolved).isFile())throw Error('invalid asset path');
    const b=fs.readFileSync(resolved),hash=crypto.createHash('sha256').update(b).digest('hex'),[w,h]=dimensions(b);
    if(hash!==a.sha256||w!==a.widthPx||h!==a.heightPx)throw Error('hash/dimensions mismatch');
-   checked++;
+   if(internal)checked++;else exteriorChecked++;
   }catch(e){errors.push(p+': '+e.message);}
  }
  for(const use of uses){const dir=path.join(root,'assets',use);if(!fs.existsSync(dir))continue;for(const name of fs.readdirSync(dir)){const p='assets/'+use+'/'+name;if(!expected.has(p))errors.push('unregistered internal asset: '+p);}}
- return {checked,errors};
+ return {checked,exteriorChecked,ledgerSlots:audit.checked,errors};
 }
 if(require.main===module){const r=verify();console.log(JSON.stringify(r));if(r.errors.length)process.exitCode=1;}
 module.exports={dimensions,verify};
