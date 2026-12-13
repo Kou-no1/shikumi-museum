@@ -436,11 +436,18 @@
       "id": "sewing-machine",
       "name": "ミシン",
       "shelf": "factory",
-      "principle": "針と糸による縫い目（方式固定）",
-      "safety": "針の実操作・分解なし",
+      "principle": "上糸と下糸で縫い目をつくる",
+      "safety": "実物の針や動く部分に触れない。通電・分解や縫う実験は行わない。",
       "transfer": "回転から往復運動",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "JUKI ミシン博物館：ミシンのしくみ",
+          "url": "https://www.juki.co.jp/jp/muse/sew/stitch.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -452,11 +459,18 @@
       "id": "crane",
       "name": "クレーン",
       "shelf": "factory",
-      "principle": "滑車と力の向き（理想モデル）",
-      "safety": "荷の吊上げ・実設備操作なし",
+      "principle": "滑車と力・距離の関係",
+      "safety": "重量物を吊り上げない。吊り荷の下やクレーンの作業範囲に入らず、実物の操作や分解を行わない。",
       "transfer": "滑車",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "OpenStax：9.3 Simple Machines",
+          "url": "https://openstax.org/books/physics/pages/9-3-simple-machines",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -491,11 +505,24 @@
       "id": "paper-folder",
       "name": "紙の折り機",
       "shelf": "factory",
-      "principle": "紙の送りと折り（方式固定）",
-      "safety": "機械への手入れ・分解なし",
+      "principle": "折り位置で紙の部分の長さが変わる",
+      "safety": "動くローラーや機械に手を近づけない。紙詰まりの除去や調整・分解は行わない。",
       "transfer": "ベルトコンベヤー",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "印刷製本用語オンライン辞典：バックル折り（羽根折り）機",
+          "url": "https://www.ori-marusin.com/jiten/%E3%83%90%E3%83%83%E3%82%AF%E3%83%AB%E6%8A%98%E3%82%8A%EF%BC%88%E7%BE%BD%E6%A0%B9%E6%8A%98%E3%82%8A%EF%BC%89%E6%A9%9F",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "公開特許 JP4307460B2：紙折り機用ローラ装置（原理の参照）",
+          "url": "https://patents.google.com/patent/JP4307460B2/ja",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,

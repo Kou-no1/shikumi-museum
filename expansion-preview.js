@@ -102,6 +102,27 @@ function draw(m,id){
   text('赤',240,b+8,'#172435',26);text(m.label==='青点滅'?'青点滅（静止表示）':'青',240,b+123,'#172435',26);
   text(m.label,460,110,'#172435',32);text(m.mayStart?'安全確認':'渡り始めない',420,195,'#172435',25);
   text('色だけでなく文字でも確認',115,345,'#405d71',22);
+ }else if(id==='sewing-machine'){
+  const upper='#28658e',lower='#ab582a',quiet='#a7b6c0';
+  x.fillStyle='#f5dfae';x.fillRect(72,145,576,46);x.fillStyle='#e6c991';x.fillRect(72,193,576,46);x.strokeStyle='#637b8c';x.lineWidth=2;x.strokeRect(72,145,576,94);
+  text('布（2枚の概念）',84,130,'#405d71',19);
+  // A symbolic interlocking-thread diagram, not actual needle/hook geometry.
+  for(let j=0;j<3;j++){const a=156+j*200;
+   x.beginPath();x.moveTo(a-60,111);x.lineTo(a-12,111);x.bezierCurveTo(a+24,111,a+38,158,a+6,188);x.bezierCurveTo(a-23,209,a-18,163,a+26,155);x.lineTo(a+83,111);x.strokeStyle=m.focus==='lower'?quiet:upper;x.lineWidth=6;x.stroke();
+   x.beginPath();x.moveTo(a-60,269);x.lineTo(a-12,269);x.bezierCurveTo(a+32,269,a+40,221,a+7,193);x.bezierCurveTo(a-20,172,a-21,222,a+27,230);x.lineTo(a+83,269);x.strokeStyle=m.focus==='upper'?quiet:lower;x.lineWidth=6;x.stroke();
+  }
+  text('上糸',31,83,upper,23);text('下糸',31,298,lower,23);text('糸の関係を表す概念図・機構と運動は省略',110,358,'#405d71',19);
+ }else if(id==='crane'){
+  text('力と移動距離の比較（理想模型）',36,72,'#172435',24);
+  const bars=[{a:105,n:m.force/12,label:'入力の力',value:m.force+' N',color:'#6f9eb5'},{a:430,n:m.distance/4,label:'入力の距離',value:m.distance+' m',color:'#e5b960'}];
+  line(70,290,650,290,'#637b8c',3);
+  for(const b of bars){const h=160*b.n;x.fillStyle=b.color;x.fillRect(b.a,290-h,175,h);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(b.a,290-h,175,h);text(b.value,b.a+38,278-h,'#172435',25);text(b.label,b.a+16,325);}
+  text('仕事：'+m.work+' J（一定）',244,368,'#172435',22);text('支える部分：'+m.support+' 本',470,105,'#405d71',19);
+ }else if(id==='paper-folder'){
+  const start=90,y=130,scale=90,fold=start+m.left*scale;
+  x.fillStyle='#d2e6ee';x.fillRect(start,y,m.left*scale,95);x.fillStyle='#f2dca4';x.fillRect(fold,y,m.right*scale,95);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(start,y,m.length*scale,95);line(fold,y-28,fold,y+110,'#a04425',4,[8,5]);
+  text('折り目',fold-34,91,'#a04425',23);text(String(m.left),start+m.left*scale/2-8,y+55,'#172435',32);text(String(m.right),fold+m.right*scale/2-8,y+55,'#172435',32);
+  line(start,252,fold,252,'#28658e',3);line(fold,252,start+m.length*scale,252,'#9d7126',3);text('全体 '+m.length,304,307,'#172435',25);text(m.equal?'同じ長さに分かれる':'異なる長さに分かれる',215,355,'#405d71',22);
  }else{
   const cx=350,cy=205,k=1.25;circle(cx,cy,(m.outerR+12)*k,'#d7e1e8');circle(cx,cy,m.outerR*k,'#f4f8fa');circle(cx,cy,m.innerR*k,'#c7d9e6');circle(cx,cy,45,null,'#25485f',4);line(cx,cy,cx+Math.cos(m.innerAngle)*65,cy+Math.sin(m.innerAngle)*65,'#a04425',6);
   for(let j=0;j<8;j++){const a=j*Math.PI/4+m.orbit,px=cx+Math.cos(a)*m.R*k,py=cy+Math.sin(a)*m.R*k;circle(px,py,m.r*k,'#e4b45e');line(px,py,px+Math.cos(m.spin)*13,py+Math.sin(m.spin)*13,'#63461c',3);}
