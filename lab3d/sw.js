@@ -1,5 +1,5 @@
 // Local-only development scope. Never delete or modify the parent museum PWA cache.
-const CACHE='manabitane-s58-lab3d-dev-v1',base=self.registration.scope;
+const CACHE='manabitane-s58-lab3d-dev-v2',base=self.registration.scope;
 const core=['./','./index.html','./lab.css','./lesson.js','./ui.js','../ratio-lab.js','../expansion-data.js','../card-access.js'];
 const optional=['./engine.mjs','./mechanisms.mjs','./vendor/three.module.min.js','./vendor/three.core.min.js','./vendor/LICENSE.txt','./vendor/manifest.json'];
 const url=p=>new URL(p,base).href;

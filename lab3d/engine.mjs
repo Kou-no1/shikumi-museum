@@ -8,9 +8,9 @@ export async function mountEngine({host,build,onSelect,onFailure,quality='low'})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100),root=new T.Group();scene.add(root);
  scene.add(new T.HemisphereLight(0xffffff,0x546776,2.0));
  const key=new T.DirectionalLight(0xffffff,2.2);key.position.set(4,8,9);scene.add(key);
- let yaw=.48,pitch=.48,zoom=1,content=null,disposed=false;
+ let yaw=.48,pitch=.48,zoom=1,content=null,disposed=false,lastW=0,lastH=0;
  const ray=new T.Raycaster(),point=new T.Vector2(),pointers=new Map();let moved=false,startPoint=null;
- function draw(){if(disposed||document.hidden)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const d=10.8/zoom*(w/h<1?1.15:1);camera.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);renderer.render(scene,camera);}
+ function draw(){if(disposed||document.hidden)return;const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);if(w!==lastW||h!==lastH){renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();lastW=w;lastH=h;}const d=10.8/zoom*(w/h<1?1.15:1);camera.position.set(d*Math.sin(yaw)*Math.cos(pitch),d*Math.sin(pitch),d*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(0,0,0);renderer.render(scene,camera);}
  function free(obj){if(!obj)return;const gs=new Set(),ms=new Set();obj.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of [].concat(o.material))ms.add(m);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
  function update(model){if(disposed)return;if(content){root.remove(content);free(content);}content=build(T,model,quality);root.add(content);draw();}
  function control(action){if(disposed)return;
