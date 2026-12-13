@@ -1,11 +1,12 @@
 // Original analytic demonstration geometry, not a CAD drawing or an actual product.
 import {buildPhase2} from './phase2-geometry.mjs';
+import {buildPhase3} from './phase3-geometry.mjs';
 export function buildMechanism(T,m,quality='low'){
  const group=new T.Group(),segments=quality==='standard'?64:40;
  function material(color,part){return new T.MeshStandardMaterial({color,roughness:.55,metalness:.16,emissive:m.part===part?0x95600a:0x000000,emissiveIntensity:m.part===part?.35:0});}
  function mesh(geo,part,color,x=0,y=0,z=0,parent=group){const a=new T.Mesh(geo,material(color,part));a.position.set(x,y,z);a.userData.partId=part;parent.add(a);return a;}
  function ring(outer,inner,depth,part,color,z,parent){const shape=new T.Shape();shape.absarc(0,0,outer,0,Math.PI*2,false);const hole=new T.Path();hole.absarc(0,0,inner,0,Math.PI*2,true);shape.holes.push(hole);const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,curveSegments:segments/2});geo.translate(0,0,-depth/2);return mesh(geo,part,color,0,0,z,parent);}
- if(buildPhase2(T,m,quality,{group,mesh,ring,segments}))return group;
+ if(buildPhase2(T,m,quality,{group,mesh,ring,segments})||buildPhase3(T,m,quality,{group,mesh,ring,segments}))return group;
  if(m.id==='gears'){
   const scale=3.1/(m.rA+m.rB),a=m.rA*scale,b=m.rB*scale,centers=[-b,a],gears=[{r:a,n:m.a,angle:m.inputAngle,id:'driver-gear',color:0x5799bd,z:m.exploded?-.75:0},{r:b,n:m.b,angle:m.outputAngle,id:'driven-gear',color:0xdba855,z:m.exploded?.75:0}];
   for(let j=0;j<2;j++){const x=gears[j],p=new T.Group();p.position.set(centers[j],0,x.z);p.rotation.z=x.angle;group.add(p);

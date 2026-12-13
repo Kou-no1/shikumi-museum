@@ -61,11 +61,13 @@
         "G05",
         "G04"
       ],
-      "scope": "筆記モデルに限定、ノック式は別",
+      "scope": "筆記モデルに限定、ノック式は別。機能模式の開発試作、実形状・科学/権利/実機審査前",
       "name": "ボールペン",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
-      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）",
+      "prototypeType": "procedural-symbolic",
+      "glbStatus": "not-received"
     },
     {
       "id": "mechanical-pencil",
@@ -77,11 +79,13 @@
         "G05",
         "G11"
       ],
-      "scope": "方式を固定した原画・動画と整合",
+      "scope": "方式を固定した原画・動画と整合。機能模式の開発試作、実形状・科学/権利/実機審査前",
       "name": "シャープペンシル",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
-      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）",
+      "prototypeType": "procedural-symbolic",
+      "glbStatus": "not-received"
     },
     {
       "id": "zipper",
@@ -93,11 +97,13 @@
         "G05",
         "G11"
       ],
-      "scope": "歯形の根拠確認後",
+      "scope": "歯形の根拠確認後。機能模式の開発試作、実形状・科学/権利/実機審査前",
       "name": "ファスナー",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
-      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）",
+      "prototypeType": "procedural-symbolic",
+      "glbStatus": "not-received"
     },
     {
       "id": "umbrella",
@@ -109,11 +115,13 @@
         "G09",
         "G11"
       ],
-      "scope": "支点・長さを検算、外観一致",
+      "scope": "支点・長さを検算、外観一致。機能模式の開発試作、実形状・科学/権利/実機審査前",
       "name": "傘",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
-      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）",
+      "prototypeType": "procedural-symbolic",
+      "glbStatus": "not-received"
     },
     {
       "id": "hand-pump",
