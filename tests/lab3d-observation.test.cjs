@@ -1,0 +1,1 @@
+'use strict';const A=require('node:assert/strict'),H=require('../lab3d/observation.js'),L=require('../lab3d/lesson.js');A.deepEqual(H.ids().sort(),Object.keys(L.names).sort());for(const id of H.ids()){A.ok(H.hint(id).length>10);A.equal(L.view(L.fresh(id)).observation,null);}A.equal(H.hint('constructor'),null);console.log('Observation hints: all nine lessons covered.');
