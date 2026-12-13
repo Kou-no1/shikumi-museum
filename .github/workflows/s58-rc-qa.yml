@@ -4,6 +4,7 @@ on:
     branches:
       - release/s58-v1.0.0-rc
       - feature/s58-v1.1-paper-card-studio
+      - feature/s58-v1.2-exhibit-expansion
   workflow_dispatch:
 permissions:
   contents: read

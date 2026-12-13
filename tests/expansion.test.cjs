@@ -1,0 +1,21 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),E=require('../expansion-data.js'),D=require('../data.js'),C=require('../cards-data.js'),N=require('../navigation.js'),L=require('../docs/v1.2-exhibit-ledger.json');
+const ids=new Set(D.objects.map(o=>o.objectId));A.equal(ids.size,30);A.equal(C.list().length,102);A.equal(N.entries().length,363);
+A.equal(L.items.length,20);A.equal(new Set(L.items.map(i=>i.id)).size,20);
+L.items.forEach((i,j)=>{A.equal(i.reservedExhibitNo,31+j);A.ok(!ids.has(i.id));A.equal(i.publicEligible,false);A.equal(i.scientificApproval,false);A.equal(i.rightsApproval,false);A.equal(i.approvedExterior,false);A.equal(i.approvedInternalArt,false);A.ok(i.safety&&i.transfer);});
+A.equal(E.list().length,4);A.deepEqual(E.list().map(x=>x.id).sort(),L.items.filter(x=>x.status==='prototype-source-referenced').map(x=>x.id).sort());
+let journeys=0;
+for(const e of E.list()){
+ const d=E.get(e.id),l=L.items.find(x=>x.id===e.id);A.equal(d.no,l.reservedExhibitNo);A.deepEqual(d.sources,l.sources.map(({title,url})=>({title,url})));
+ for(let condition=0;condition<d.conditions.length;condition++)for(let prediction=0;prediction<d.choices.length;prediction++){
+  let s=E.act(E.fresh(e.id),'condition',condition);A.equal(E.act(s,'observe'),null);A.equal(E.act(s,'explain'),null);A.equal(E.view(s).observation,null);A.equal(E.view(s).explanation,null);A.ok(!Object.hasOwn(E.view(s).item,'reason'));
+  s=E.act(s,'predict',prediction);A.equal(E.view(s).explanation,null);const old={...s};s=E.act(s,'observe');A.deepEqual(old,{id:e.id,condition,prediction,stage:0});A.ok(E.view(s).observation);A.equal(E.view(s).explanation,null);A.equal(E.act(s,'predict',0),null);
+  s=E.act(s,'explain');A.equal(E.view(s).explanation.correct,d.correct);A.equal(E.view(s).explanation.matched,prediction===d.correct);A.equal(E.act(s,'explain'),null);
+  const n=E.act(s,'condition',condition);A.deepEqual(n,{id:e.id,condition,prediction:null,stage:0});A.deepEqual(E.act(s,'reset'),E.fresh(e.id));journeys++;
+ }
+ A.equal(E.act(E.fresh(e.id),'condition',3),null);A.equal(E.act(E.fresh(e.id),'predict','0'),null);A.equal(E.model(e.id,-1),null);
+}
+for(let i=0;i<3;i++){const h=E.model('hole-punch',i),c=E.model('compass',i),v=E.model('vacuum-flask',i),b=E.model('ball-bearing',i);A.equal(h.forceRatio,h.inputArm/h.outputArm);A.equal(c.diameter,2*c.radius);A.equal(v.solid,true);A.equal(v.gas,i===0);A.equal(v.radiation,i<2);A.equal(b.outerR-b.R,b.r);A.equal(b.R-b.innerR,b.r);A.ok(Math.abs(b.orbit*b.R+b.spin*b.r)<1e-9);A.ok(Math.abs(b.innerAngle*b.innerR-2*b.orbit*b.R)<1e-9);}
+for(const bad of [null,{}, {id:'compass',condition:1,prediction:null,stage:2},{id:'compass',condition:9,prediction:0,stage:1}]){A.equal(E.valid(bad),false);A.equal(E.view(bad),null);}
+for(const file of ['index.html','guide.html','cards.html','classroom.html','sw.js','data.js'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').includes('expansion-preview.html'),file+' must not expose preview');
+console.log('Expansion: 20 reserved candidates, 4 isolated models, '+journeys+' prediction journeys, formula checks and existing registry protection passed.');
