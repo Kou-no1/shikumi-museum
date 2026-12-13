@@ -29,6 +29,7 @@ function render(){
  label('lab-question',v.prompt);group('lab-choices',v.choices,s.prediction,id=>change('predict',id));for(const b of $('lab-choices').children)b.disabled=s.stage>=2;
  $('lab-observe').disabled=s.stage!==1;$('lab-observation').hidden=!m;if(!m)return;
  label('lab-hint',S58OBSERVE.hint(s.id));
+ label('lab-compare-question',S58COMPARE.get(s.id));
  label('lab-result',!['gears','bearing'].includes(m.id)?L.describe(m):m.id==='gears'?'入力 '+m.a+'歯：'+m.inputTurns+'回転 ／ 出力 '+m.b+'歯：'+m.outputTurns+'回転。外歯車の向きは反対。歯形は省略したピッチ円模型。':'外輪固定・内輪 '+Math.round(m.innerAngle*180/Math.PI)+'°。玉の中心の移動と自転を理想転がりで表示。保持器の形は省略。');
  if(m.exploded)$('lab-result').textContent+=' 部品を離した説明表示で、実際の運転状態ではありません。';
  $('lab-diagram').setAttribute('aria-label',$('lab-result').textContent);draw(m);if(engine){try{engine.update(m);label('lab-render-status','Three.js r'+engine.revision+' · '+(quality==='low'?'軽量':'標準')+' · '+engine.stats().triangles+' 三角形');}catch{fallback('描画できません。2Dで学習を続けられます。');}}

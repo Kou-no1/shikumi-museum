@@ -1,0 +1,1 @@
+'use strict';const A=require('node:assert/strict'),C=require('../lab3d/compare.js'),L=require('../lab3d/lesson.js');A.deepEqual(C.ids().sort(),Object.keys(L.names).sort());for(const id of C.ids()){A.ok(C.get(id).endsWith('？'));A.equal(L.view(L.fresh(id)).observation,null);}A.equal(C.get('constructor'),null);console.log('Comparison worksheet prompts: nine lessons.');
