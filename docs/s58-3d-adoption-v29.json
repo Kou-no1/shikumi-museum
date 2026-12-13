@@ -45,9 +45,9 @@
         "K07",
         "G09"
       ],
-      "scope": "既存40/20モデルと照合",
+      "scope": "既存40/20モデルと照合。Phase 2開発試作・個別科学/実機レビュー前",
       "name": "自転車の伝動",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
       "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
     },
@@ -125,9 +125,9 @@
         "G04",
         "G05"
       ],
-      "scope": "既存流れ・弁モデルを再利用",
+      "scope": "既存流れ・弁モデルを再利用。Phase 2開発試作・個別科学/実機レビュー前",
       "name": "手動ポンプ",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
       "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
     },
@@ -141,9 +141,9 @@
         "G05",
         "G09"
       ],
-      "scope": "通電を促さない理想モデル",
+      "scope": "通電を促さない理想モデル。Phase 2開発試作・個別科学/実機レビュー前",
       "name": "モーター",
-      "implemented": false,
+      "implemented": true,
       "publicEligible": false,
       "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
     },
