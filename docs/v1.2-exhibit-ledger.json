@@ -30,7 +30,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "てーぷかったー",
+      "aliases": [
+        "摩擦",
+        "すべり止め"
+      ]
     },
     {
       "reservedExhibitNo": 32,
@@ -59,7 +64,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "じょうぎ",
+      "aliases": [
+        "定規",
+        "ものさし",
+        "長さ"
+      ]
     },
     {
       "reservedExhibitNo": 33,
@@ -82,7 +93,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "あなあけぱんち",
+      "aliases": [
+        "てこ",
+        "力点"
+      ]
     },
     {
       "reservedExhibitNo": 34,
@@ -105,7 +121,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "こんぱす",
+      "aliases": [
+        "円",
+        "半径"
+      ]
     },
     {
       "reservedExhibitNo": 35,
@@ -128,7 +149,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "くりっぷ",
+      "aliases": [
+        "ばね",
+        "弾性"
+      ]
     },
     {
       "reservedExhibitNo": 36,
@@ -157,7 +183,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "しゅうせいてーぷ",
+      "aliases": [
+        "リール",
+        "巻き取り"
+      ]
     },
     {
       "reservedExhibitNo": 37,
@@ -186,7 +217,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "くおーつどけい",
+      "aliases": [
+        "時計",
+        "分周",
+        "水晶"
+      ]
     },
     {
       "reservedExhibitNo": 38,
@@ -215,7 +252,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "どあのぶ",
+      "aliases": [
+        "回転",
+        "直線移動"
+      ]
     },
     {
       "reservedExhibitNo": 39,
@@ -244,7 +286,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "すいどうのじゃぐち",
+      "aliases": [
+        "水栓",
+        "弁"
+      ]
     },
     {
       "reservedExhibitNo": 40,
@@ -267,7 +314,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "といれのたんく",
+      "aliases": [
+        "水位",
+        "浮き",
+        "給水"
+      ]
     },
     {
       "reservedExhibitNo": 41,
@@ -296,7 +349,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "まほうびん",
+      "aliases": [
+        "熱",
+        "真空",
+        "保温"
+      ]
     },
     {
       "reservedExhibitNo": 42,
@@ -325,7 +384,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "かんきり",
+      "aliases": [
+        "円周",
+        "回転"
+      ]
     },
     {
       "reservedExhibitNo": 43,
@@ -348,7 +412,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "えれべーたー",
+      "aliases": [
+        "つり合い",
+        "おもり"
+      ]
     },
     {
       "reservedExhibitNo": 44,
@@ -371,7 +440,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "えすかれーたー",
+      "aliases": [
+        "循環",
+        "踏段"
+      ]
     },
     {
       "reservedExhibitNo": 45,
@@ -400,7 +474,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "ふみきり",
+      "aliases": [
+        "安全",
+        "警報"
+      ]
     },
     {
       "reservedExhibitNo": 46,
@@ -429,7 +508,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "しんごうき",
+      "aliases": [
+        "安全",
+        "歩行者"
+      ]
     },
     {
       "reservedExhibitNo": 47,
@@ -452,7 +536,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "みしん",
+      "aliases": [
+        "本縫い",
+        "糸"
+      ]
     },
     {
       "reservedExhibitNo": 48,
@@ -475,7 +564,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "くれーん",
+      "aliases": [
+        "滑車",
+        "仕事",
+        "力"
+      ]
     },
     {
       "reservedExhibitNo": 49,
@@ -498,7 +593,13 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "ぼーるべありんぐ",
+      "aliases": [
+        "軸受",
+        "摩擦",
+        "回転"
+      ]
     },
     {
       "reservedExhibitNo": 50,
@@ -527,7 +628,12 @@
       "rightsApproval": false,
       "approvedExterior": false,
       "approvedInternalArt": false,
-      "publicEligible": false
+      "publicEligible": false,
+      "reading": "かみのおりき",
+      "aliases": [
+        "折り目",
+        "長さ"
+      ]
     }
   ]
 }

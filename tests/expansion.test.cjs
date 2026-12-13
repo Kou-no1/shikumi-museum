@@ -46,5 +46,5 @@ for(let i=0;i<3;i++){
 }
 A.equal(journeys,180);
 for(const bad of [null,{}, {id:'compass',condition:1,prediction:null,stage:2},{id:'compass',condition:9,prediction:0,stage:1}]){A.equal(E.valid(bad),false);A.equal(E.view(bad),null);}
-for(const file of ['index.html','guide.html','cards.html','classroom.html','sw.js','data.js'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').includes('expansion-preview.html'),file+' must not expose preview');
+for(const file of ['index.html','guide.html','cards.html','classroom.html','sw.js','data.js'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').match(/expansion-(preview|catalog)\.html/),file+' must not expose preview');
 console.log('Expansion: 20 reserved candidates, 20 isolated models, '+journeys+' prediction journeys, formula checks and existing registry protection passed.');
