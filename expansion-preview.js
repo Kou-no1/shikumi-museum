@@ -80,6 +80,28 @@ function draw(m,id){
   circle(cx,cy,r,'#e4ebef','#637b8c',4);x.beginPath();x.arc(cx,cy,r,a,a+m.angle);x.strokeStyle='#a04425';x.lineWidth=9;x.stroke();
   circle(cx,cy,5,'#25485f');line(cx,cy,cx+r,cy,'#637b8c',2,[5,5]);circle(cx+Math.cos(a+m.angle)*r,cy+Math.sin(a+m.angle)*r,7,'#a04425');
   text('半径 '+m.radius,cx+20,cy-12,'#25485f',20);text(m.turns+'周',470,132,'#172435',27);text('距離 約'+m.distance.toFixed(2),470,182,'#172435',21);text('円周に沿った移動',180,350);text('切断部の形・操作は省略',445,250,'#405d71',17);
+ }else if(id==='elevator'){
+  text('重さの比較（動かさない模型）',36,76,'#172435',24);
+  const bars=[{a:125,n:m.car,label:'かご側',color:'#6f9eb5'},{a:435,n:m.counter,label:'おもり側',color:'#e5b960'}];
+  line(80,290,640,290,'#637b8c',3);
+  for(const b of bars){x.fillStyle=b.color;x.fillRect(b.a,290-42*b.n,155,42*b.n);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(b.a,290-42*b.n,155,42*b.n);text(String(b.n),b.a+65,280-42*b.n,'#172435',26);text(b.label,b.a+28,326);}
+  text('重さの差 '+m.difference,290,368,'#172435',22);
+ }else if(id==='escalator'){
+  const cx=360,cy=204,r=118;circle(cx,cy,r,null,'#637b8c',6);
+  for(let j=0;j<m.count;j++){const a=-Math.PI/2+2*Math.PI*j/m.count+m.angle,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;circle(px,py,19,j===0?'#e5b960':'#c7d9e6');if(j===0)text('★',px-11,py+8,'#704d15',21);}
+  text('輪の経路',cx-48,cy+8);text('注目する印の位置 '+m.position,23,68,'#172435',22);text('実物の踏段・戻り機構は省略',205,369,'#405d71',18);
+ }else if(id==='rail-crossing'){
+  // No depiction of equipment geometry, sequence or timing. Signs only.
+  const panel=(a,b,w,h,color)=>{x.fillStyle=color;x.fillRect(a,b,w,h);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(a,b,w,h);};
+  panel(65,87,590,120,'#e9eff3');text('踏切の表示',93,128,'#405d71',20);text(m.label,93,177,'#172435',27);
+  panel(65,234,590,94,m.enterForbidden?'#fae3dc':'#fff0cc');
+  text(m.enterForbidden?'止まる・入らない':'止まる・安全を確かめる',94,291,'#172435',30);
+  text('実設備の状態・時間を予測するものではない',90,365,'#405d71',17);
+ }else if(id==='traffic-signal'){
+  const a=180,b=110;circle(a,b,38,m.label==='赤'?'#b94238':'#e0e7eb');circle(a,b+115,38,m.label!=='赤'?'#398567':'#e0e7eb');
+  text('赤',240,b+8,'#172435',26);text(m.label==='青点滅'?'青点滅（静止表示）':'青',240,b+123,'#172435',26);
+  text(m.label,460,110,'#172435',32);text(m.mayStart?'安全確認':'渡り始めない',420,195,'#172435',25);
+  text('色だけでなく文字でも確認',115,345,'#405d71',22);
  }else{
   const cx=350,cy=205,k=1.25;circle(cx,cy,(m.outerR+12)*k,'#d7e1e8');circle(cx,cy,m.outerR*k,'#f4f8fa');circle(cx,cy,m.innerR*k,'#c7d9e6');circle(cx,cy,45,null,'#25485f',4);line(cx,cy,cx+Math.cos(m.innerAngle)*65,cy+Math.sin(m.innerAngle)*65,'#a04425',6);
   for(let j=0;j<8;j++){const a=j*Math.PI/4+m.orbit,px=cx+Math.cos(a)*m.R*k,py=cy+Math.sin(a)*m.R*k;circle(px,py,m.r*k,'#e4b45e');line(px,py,px+Math.cos(m.spin)*13,py+Math.sin(m.spin)*13,'#63461c',3);}

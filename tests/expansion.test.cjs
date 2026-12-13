@@ -3,7 +3,7 @@ const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:p
 const ids=new Set(D.objects.map(o=>o.objectId));A.equal(ids.size,30);A.equal(C.list().length,102);A.equal(N.entries().length,363);
 A.equal(L.items.length,20);A.equal(new Set(L.items.map(i=>i.id)).size,20);
 L.items.forEach((i,j)=>{A.equal(i.reservedExhibitNo,31+j);A.ok(!ids.has(i.id));A.equal(i.publicEligible,false);A.equal(i.scientificApproval,false);A.equal(i.rightsApproval,false);A.equal(i.approvedExterior,false);A.equal(i.approvedInternalArt,false);A.ok(i.safety&&i.transfer);});
-A.equal(E.list().length,13);A.deepEqual(E.list().map(x=>x.id).sort(),L.items.filter(x=>x.status==='prototype-source-referenced').map(x=>x.id).sort());
+A.equal(E.list().length,17);A.deepEqual(E.list().map(x=>x.id).sort(),L.items.filter(x=>x.status==='prototype-source-referenced').map(x=>x.id).sort());
 let journeys=0;
 for(const e of E.list()){
  const d=E.get(e.id),l=L.items.find(x=>x.id===e.id);A.equal(d.no,l.reservedExhibitNo);A.deepEqual(d.sources,l.sources.map(({title,url})=>({title,url})));
@@ -31,7 +31,14 @@ for(let i=0;i<3;i++){
  A.equal(t.level,i+1);A.equal(t.floatLevel,t.level);A.equal(t.inletOpen,t.level<t.target);A.equal(t.inletOpen,i<2);
  A.ok(Math.abs(o.distance-o.radius*o.angle)<1e-9);A.equal(o.turns,[.25,.5,1][i]);A.equal(o.circumference,2*Math.PI*o.radius);
 }
-A.equal(journeys,117);
+for(let i=0;i<3;i++){
+ const e=E.model('elevator',i),s=E.model('escalator',i),r=E.model('rail-crossing',i),t=E.model('traffic-signal',i);
+ A.equal(e.difference,Math.abs(e.car-e.counter));A.equal(e.difference,[1,0,1][i]);
+ A.equal(s.count,8);A.equal(s.position,i);A.ok(Math.abs(s.angle-2*Math.PI*i/s.count)<1e-9);
+ A.equal(r.enterForbidden,i!==2);A.ok(r.description.includes(i!==2?'中に入らない':'安全とは判断せず'));A.ok(!Object.hasOwn(r,'timing'));
+ A.equal(t.mayStart,i===0);if(i===1)A.ok(t.description.includes('新たに横断を始めない'));
+}
+A.equal(journeys,153);
 for(const bad of [null,{}, {id:'compass',condition:1,prediction:null,stage:2},{id:'compass',condition:9,prediction:0,stage:1}]){A.equal(E.valid(bad),false);A.equal(E.view(bad),null);}
 for(const file of ['index.html','guide.html','cards.html','classroom.html','sw.js','data.js'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').includes('expansion-preview.html'),file+' must not expose preview');
-console.log('Expansion: 20 reserved candidates, 13 isolated models, '+journeys+' prediction journeys, formula checks and existing registry protection passed.');
+console.log('Expansion: 20 reserved candidates, 17 isolated models, '+journeys+' prediction journeys, formula checks and existing registry protection passed.');

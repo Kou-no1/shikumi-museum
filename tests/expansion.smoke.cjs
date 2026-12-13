@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{try{const p=new URL(req.url,'http://l
  browser=await chromium.launch({headless:true,executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath()});
  const ctx=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  const raw=JSON.stringify(C.fresh());await p.goto(origin+'/expansion-preview.html');await p.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:C.key,raw});
- A.equal(await p.locator('#exp-select button').count(),13);
+ A.equal(await p.locator('#exp-select button').count(),17);
  let visits=0;
  for(const w of [320,390,768,1440]){await p.setViewportSize({width:w,height:900});
   for(let i=0;i<E.list().length;i++){await p.locator('#exp-select button').nth(i).click();const id=E.list()[i].id;

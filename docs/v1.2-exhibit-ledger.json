@@ -332,11 +332,18 @@
       "id": "elevator",
       "name": "エレベーター",
       "shelf": "town",
-      "principle": "つり合い・運動の概念",
-      "safety": "安全装置の解除・保守手順なし",
+      "principle": "つり合いおもりの働き",
+      "safety": "エレベーターの設備には触れず、点検口や機械室に入らない。実機操作の実験をしない。",
       "transfer": "滑車",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本エレベーター協会：エレベーターの駆動の仕組み（ロープ式）",
+          "url": "https://www.n-elekyo.or.jp/encyclopedia/mechanism/elevator.html?tab=3",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -348,11 +355,18 @@
       "id": "escalator",
       "name": "エスカレーター",
       "shelf": "town",
-      "principle": "循環する段の動き",
-      "safety": "設備に近づく実験・保守なし",
+      "principle": "踏段が循環して戻る",
+      "safety": "実物では手すりにつかまり、黄色い線の内側に立つ。設備に触れる・近づく実験や分解はしない。",
       "transfer": "ベルトコンベヤー",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本エレベーター協会：エスカレーターの駆動の仕組み",
+          "url": "https://www.n-elekyo.or.jp/encyclopedia/mechanism/escalator.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -364,11 +378,24 @@
       "id": "rail-crossing",
       "name": "踏切（信号の概念）",
       "shelf": "town",
-      "principle": "検知・警報の役割（非実機）",
-      "safety": "設備動作順の操作・回避方法なし",
+      "principle": "警報で危険を知らせる",
+      "safety": "実際の踏切で試さない。線路・設備には近づかず、通行時は安全確認と現地の表示に従う。",
       "transfer": "信号",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "JR東海：踏切事故防止キャンペーン",
+          "url": "https://railway.jr-central.co.jp/crossing/",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "国土交通省：踏切道の現状・踏切道の種類",
+          "url": "https://www.mlit.go.jp/road/sisaku/fumikiri/fu_01.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -380,11 +407,24 @@
       "id": "traffic-signal",
       "name": "信号機",
       "shelf": "town",
-      "principle": "表示と交通整理（架空モデル）",
-      "safety": "実設備制御・通信手順なし",
+      "principle": "表示で安全な行動を伝える",
+      "safety": "実際の道路で試さず、交通ルールと周囲の安全確認を優先する。",
       "transfer": "スイッチ",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "e-Gov：道路交通法施行令 第2条（信号の意味）",
+          "url": "https://laws.e-gov.go.jp/law/335CO0000000270",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "内閣府：交通安全施設（歩行者用信号機）",
+          "url": "https://www8.cao.go.jp/koutu/kyouiku/i008.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
