@@ -22,6 +22,29 @@ function draw(m,id){
   arrow(425,185,570,185,'#aa452e',m.gas?[]:[6,7]);text(m.gas?'気体の経路':'気体の経路：抑制',24,60,'#aa452e',18);
   arrow(415,247,570,247,'#6e4e9c',m.radiation?[]:[5,7]);text(m.radiation?'放射：残る':'放射：抑制',490,280,'#6e4e9c',18);
   line(290,125,290,84,'#516c7f',6);arrow(290,105,290,50,'#516c7f');text('口・固体の経路',314,65,'#405d71',17);
+ }else if(id==='tape-cutter'){
+  const a=m.startsSliding?300:230;
+  line(70,286,650,286,'#637b8c',4);x.fillStyle='#c7d9e6';x.fillRect(a,175,235,100);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(a,175,235,100);circle(a+80,174,44,'#fff');circle(a+80,174,16,'#d9e4eb');x.fillStyle='#8b9da8';x.fillRect(a+25,275,185,10);
+  arrow(a+235,230,a+300,230);text('水平力 3 N',a+160,205,'#a04425',20);
+  arrow(a+80,309,a+80-20*Math.min(m.pull,m.limit),309,'#25485f');text('静止摩擦の上限 '+m.limit+' N',70,343,'#25485f',20);text(m.startsSliding?'滑り出す':'静止を保つ',300,105,'#172435',30);
+ }else if(id==='ruler'){
+  const x0=90,y=225,scale=54;
+  x.fillStyle='#fff0cc';x.fillRect(x0-10,y,560,85);x.strokeStyle='#25485f';x.strokeRect(x0-10,y,560,85);
+  for(let n=0;n<=10;n++){line(x0+n*scale,y,x0+n*scale,y+30,'#25485f',2);text(String(n),x0+n*scale-8,y+55,'#25485f',20);}
+  const a=x0+m.start*scale,b=x0+m.end*scale;x.fillStyle='#6c9eaf';x.fillRect(a,135,b-a,55);line(a,190,a,y,'#637b8c',2,[5,5]);line(b,190,b,y,'#637b8c',2,[5,5]);text('同じ棒',a+55,125);text(m.end+' − '+m.start+' = '+m.length+' cm',210,355,'#172435',24);
+ }else if(id==='paper-clip'){
+  const base=200,tip=base+45*m.displacement;
+  text('等価ばねで考える',45,85,'#172435',25);line(85,120,85,285,'#637b8c',5);line(85,200,110,200);
+  x.beginPath();x.strokeStyle='#25485f';x.lineWidth=5;x.moveTo(110,200);for(let i=1;i<=12;i++)x.lineTo(110+(tip-110)*i/13,200+(i%2?30:-30));x.lineTo(tip,200);x.stroke();circle(tip,200,12,'#e3ae55');
+  if(m.force)arrow(tip,260,tip-20*m.force,260,'#a04425');
+  text('変形 '+m.displacement,360,165);text('復元力 '+m.force,360,220);text('針金の形ではなく、弾性の働きだけを表す',45,350,'#405d71',19);
+ }else if(id==='correction-tape'){
+  const a=200,b=520,y=175,rs=32*m.supplyRadius,rt=32*m.takeRadius;
+  circle(a,y,rs,'#e2c690');circle(b,y,rt,'#b9d4e0');
+  line(a,y,a+Math.cos(-m.supplyAngle)*rs,y+Math.sin(-m.supplyAngle)*rs,'#a04425',5);
+  line(b,y,b+Math.cos(-m.takeAngle)*rt,y+Math.sin(-m.takeAngle)*rt,'#a04425',5);
+  line(a,y+rs,a,296,'#637b8c',3);line(a,296,b,296,'#637b8c',3);line(b,296,b,y+rt,'#637b8c',3);arrow(320,296,405,296);
+  text('供給',a-27,67);text('巻取',b-27,67);text('半径 '+m.supplyRadius,a-45,280,'#25485f',18);text('半径 '+m.takeRadius,b-45,280,'#25485f',18);text('同じ移動長：'+m.length,245,342);text('回転角 '+m.supplyAngle+' rad',75,372,'#405d71',18);text('回転角 '+m.takeAngle+' rad',425,372,'#405d71',18);
  }else{
   const cx=350,cy=205,k=1.25;circle(cx,cy,(m.outerR+12)*k,'#d7e1e8');circle(cx,cy,m.outerR*k,'#f4f8fa');circle(cx,cy,m.innerR*k,'#c7d9e6');circle(cx,cy,45,null,'#25485f',4);line(cx,cy,cx+Math.cos(m.innerAngle)*65,cy+Math.sin(m.innerAngle)*65,'#a04425',6);
   for(let j=0;j<8;j++){const a=j*Math.PI/4+m.orbit,px=cx+Math.cos(a)*m.R*k,py=cy+Math.sin(a)*m.R*k;circle(px,py,m.r*k,'#e4b45e');line(px,py,px+Math.cos(m.spin)*13,py+Math.sin(m.spin)*13,'#63461c',3);}

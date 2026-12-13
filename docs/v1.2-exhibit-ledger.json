@@ -8,11 +8,24 @@
       "id": "tape-cutter",
       "name": "テープカッター",
       "shelf": "school",
-      "principle": "粘着テープの保持・切り離し",
-      "safety": "刃の実操作・製品分解を扱わない",
+      "principle": "すべり止めと静止摩擦",
+      "safety": "刃には触れず、切断や分解は行わない。",
       "transfer": "紙を切るハサミとの違い",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "ニチバン：テープカッター 直線美 大巻用",
+          "url": "https://www.nichiban.co.jp/general/stationery/tape_cutter/line_beauty_big/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "OpenStax：Friction",
+          "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -24,11 +37,24 @@
       "id": "ruler",
       "name": "定規の目盛",
       "shelf": "school",
-      "principle": "等間隔の目盛と基準の0",
-      "safety": "定規の実測誤差や規格を保証しない",
+      "principle": "目盛の差で長さを測る",
+      "safety": "画面上の模型だけで確認する。端末画面を実際の定規として使用しない。",
       "transfer": "コンパスの距離",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "練馬区立旭町小学校：長さをはかってあらわそう",
+          "url": "https://cms.nerima-tky.ed.jp/weblog/index.php?category_id=9174&date=20240704&id=126&no=1&optiondate=202406&type=2",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "OpenStax：Distance and Midpoint Formulas; Circles",
+          "url": "https://openstax.org/books/intermediate-algebra/pages/11-1-distance-and-midpoint-formulas-circles",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -86,11 +112,18 @@
       "id": "paper-clip",
       "name": "クリップ",
       "shelf": "school",
-      "principle": "弾性変形と紙の保持",
-      "safety": "針金の加工や強度実験なし",
+      "principle": "元に戻ろうとする力",
+      "safety": "針金を曲げたり伸ばしたりする実験は行わない。小部品を口に入れない。",
       "transfer": "ばねの作用",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "OpenStax：Elasticity: Stress and Strain",
+          "url": "https://openstax.org/books/college-physics/pages/5-3-elasticity-stress-and-strain",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -102,11 +135,24 @@
       "id": "correction-tape",
       "name": "修正テープ",
       "shelf": "school",
-      "principle": "供給側・巻取り側のテープ",
-      "safety": "実分解・交換手順なし",
+      "principle": "同じ長さを異なる半径で巻く",
+      "safety": "実物の分解や部品交換を行わず、模型だけで観察する。",
       "transfer": "自転車の伝動",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "トンボ鉛筆：テープ巻き取りのメカニズム",
+          "url": "https://www.tombow.com/mamechishiki/c113/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "トンボKIDS：修正テープの豆知識",
+          "url": "https://www.tombow.com/sp/kids/correction_tape/tips.html",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,

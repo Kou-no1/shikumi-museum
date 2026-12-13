@@ -7,10 +7,10 @@ const server=http.createServer((req,res)=>{try{const p=new URL(req.url,'http://l
  browser=await chromium.launch({headless:true,executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath()});
  const ctx=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  const raw=JSON.stringify(C.fresh());await p.goto(origin+'/expansion-preview.html');await p.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:C.key,raw});
- A.equal(await p.locator('#exp-select button').count(),4);
+ A.equal(await p.locator('#exp-select button').count(),8);
  let visits=0;
  for(const w of [320,390,768,1440]){await p.setViewportSize({width:w,height:900});
-  for(let i=0;i<4;i++){await p.locator('#exp-select button').nth(i).click();const id=E.list()[i].id;
+  for(let i=0;i<E.list().length;i++){await p.locator('#exp-select button').nth(i).click();const id=E.list()[i].id;
    for(let cond=0;cond<3;cond++){await p.locator('#exp-conditions button').nth(cond).click();A.ok(await p.locator('#exp-observe').isDisabled());A.equal(await p.locator('#exp-result').isVisible(),false);A.equal(await p.locator('#exp-reason').textContent(),'');
     await p.locator('#exp-predict button').nth((cond+i)%3).click();A.ok(await p.locator('#exp-observe').isEnabled());await p.locator('#exp-observe').click();A.ok(await p.locator('#exp-model').isVisible());A.ok(await p.locator('#exp-canvas').evaluate(c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data.some((x,i)=>i%4===3&&x>0)));
     A.equal(await p.locator('#exp-result').isVisible(),false);await p.locator('#exp-explain').click();A.ok(await p.locator('#exp-result').isVisible());A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+id+' '+w);visits++;}
