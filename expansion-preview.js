@@ -142,7 +142,7 @@ function render(){
  if(v.observation){$('exp-canvas').setAttribute('aria-label',d.name+'の機能模式図。'+v.observation.description);draw(v.observation,state.id);}
  $('exp-answer').textContent=v.explanation?'答え：'+d.choices[v.explanation.correct]+(v.explanation.matched?'（予想と一致）':'（予想と比較しよう）'):'';
  $('exp-reason').textContent=v.explanation?.reason||'';
- $('exp-limit').textContent=d.limit;$('exp-safety').textContent=d.safety;$('exp-parts').replaceChildren(...d.parts.map(p=>el('li',p)));
+ $('exp-part-link').href='expansion-parts.html?exhibit='+d.id;$('exp-limit').textContent=d.limit;$('exp-safety').textContent=d.safety;$('exp-parts').replaceChildren(...d.parts.map(p=>el('li',p)));
  $('exp-sources').replaceChildren(...d.sources.map(s=>{const li=el('li'),a=el('a',s.title);a.href=s.url;a.rel='noopener noreferrer';a.target='_blank';li.append(a);return li;}));
  say(state.stage===2?'説明を表示しました':state.stage===1?'観察結果を表示しました':state.prediction===null?'予想を選ぼう':'模型を開こう');
 }
