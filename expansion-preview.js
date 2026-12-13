@@ -45,6 +45,41 @@ function draw(m,id){
   line(b,y,b+Math.cos(-m.takeAngle)*rt,y+Math.sin(-m.takeAngle)*rt,'#a04425',5);
   line(a,y+rs,a,296,'#637b8c',3);line(a,296,b,296,'#637b8c',3);line(b,296,b,y+rt,'#637b8c',3);arrow(320,296,405,296);
   text('供給',a-27,67);text('巻取',b-27,67);text('半径 '+m.supplyRadius,a-45,280,'#25485f',18);text('半径 '+m.takeRadius,b-45,280,'#25485f',18);text('同じ移動長：'+m.length,245,342);text('回転角 '+m.supplyAngle+' rad',75,372,'#405d71',18);text('回転角 '+m.takeAngle+' rad',425,372,'#405d71',18);
+ }else if(id==='clock'){
+  const rect=(a,b,w,h,fill)=>{x.fillStyle=fill;x.fillRect(a,b,w,h);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(a,b,w,h);};
+  rect(35,105,180,120,'#e9d5a8');rect(270,105,180,120,'#d4e3eb');rect(505,105,180,120,'#d4e3eb');
+  text('水晶の振動',58,140);text('32768 Hz',64,190);text('2分周 × '+m.divisions,282,145);text('÷ '+(2**m.divisions),300,191);text('出力信号',542,145);text(m.outputHz+' Hz',560,191);
+  arrow(218,165,266,165);arrow(453,165,501,165);
+  line(70,315,650,315,'#637b8c',2);for(let i=0;i<m.outputHz;i++){const a=80+i*550/m.outputHz;line(a,315,a,267,'#a04425',5);circle(a,266,5,'#a04425');}
+  text('1秒間の合図：'+m.outputHz+'回',180,358);
+ }else if(id==='door-knob'){
+  text('入力：回転',72,105);circle(160,190,67,'#d4e3eb');line(160,190,160+Math.cos(m.operated?.5:-.7)*55,190+Math.sin(m.operated?.5:-.7)*55,'#a04425',9);
+  arrow(240,190,306,190);x.fillStyle='#eee5cb';x.fillRect(310,145,116,90);x.strokeStyle='#25485f';x.strokeRect(310,145,116,90);text('変換',345,196);
+  arrow(430,190,480,190);text('出力：直線移動',475,105,'#172435',20);
+  x.strokeStyle='#637b8c';x.lineWidth=3;x.strokeRect(485,145,176,90);const bx=m.retracted?492:550;x.fillStyle='#78a4ba';x.fillRect(bx,167,95,44);x.strokeStyle='#25485f';x.strokeRect(bx,167,95,44);
+  text(m.retracted?'移動した状態':'通常位置',490,272,'#172435',22);text('機構の詳細・施錠機構は省略',150,345,'#405d71',20);
+ }else if(id==='faucet'){
+  text('固定側の穴',72,82);text('可動側の穴',435,82);
+  const pane=(a,b)=>{x.fillStyle='#d6dfe6';x.fillRect(a,b,220,120);x.strokeStyle='#25485f';x.lineWidth=3;x.strokeRect(a,b,220,120);};
+  pane(55,96);pane(435,96);x.fillStyle='#fff';x.fillRect(75,120,96,70);x.fillRect(455+48*m.offset,120,96,70);
+  const start=260,end=260+96;line(180,223,340,259,'#637b8c',2,[5,6]);line(545,223,380,259,'#637b8c',2,[5,6]);
+  x.fillStyle='#d6dfe6';x.fillRect(240,255,240,82);x.strokeStyle='#25485f';x.strokeRect(240,255,240,82);
+  x.fillStyle='#fff';x.fillRect(start,265,96,60);x.fillStyle='#d6dfe6';x.fillRect(start,265,48*m.offset,60);x.strokeStyle='#25485f';x.setLineDash([5,5]);x.strokeRect(start,265,96,60);x.strokeRect(start+48*m.offset,265,96,60);x.setLineDash([]);
+  if(m.overlap){x.fillStyle='#4b9bc2';x.fillRect(start+48*m.offset,265,48*m.overlap,60);}
+  text('重なる面積 '+m.overlap,245,366,'#172435',22);
+ }else if(id==='toilet-tank'){
+  const top=90,bottom=320,left=155,w=425,water=bottom-65*m.level;
+  x.fillStyle='#e5f1f6';x.fillRect(left,water,w,bottom-water);line(left,top,left,bottom);line(left,bottom,left+w,bottom);line(left+w,bottom,left+w,top);
+  line(left,water,left+w,water,'#277da9',4);line(left,125,left+w,125,'#637b8c',2,[6,5]);text('設定水位',440,117,'#405d71',18);
+  circle(440,water-5,22,'#e3ae55');text('浮き',474,water+4);line(120,72,120,142,'#25485f',10);line(120,142,215,142,'#25485f',10);
+  x.fillStyle=m.inletOpen?'#78b8d4':'#c2cbd1';x.fillRect(202,124,50,36);x.strokeStyle='#25485f';x.strokeRect(202,124,50,36);
+  if(m.inletOpen)arrow(227,165,227,Math.min(water-5,water),'#277da9');
+  text(m.inletOpen?'給水中':'給水停止',28,55,'#172435',24);text('水位 '+m.level+' / '+m.target,260,355,'#172435',22);
+ }else if(id==='can-opener'){
+  const cx=300,cy=198,r=120,a=-Math.PI/2;
+  circle(cx,cy,r,'#e4ebef','#637b8c',4);x.beginPath();x.arc(cx,cy,r,a,a+m.angle);x.strokeStyle='#a04425';x.lineWidth=9;x.stroke();
+  circle(cx,cy,5,'#25485f');line(cx,cy,cx+r,cy,'#637b8c',2,[5,5]);circle(cx+Math.cos(a+m.angle)*r,cy+Math.sin(a+m.angle)*r,7,'#a04425');
+  text('半径 '+m.radius,cx+20,cy-12,'#25485f',20);text(m.turns+'周',470,132,'#172435',27);text('距離 約'+m.distance.toFixed(2),470,182,'#172435',21);text('円周に沿った移動',180,350);text('切断部の形・操作は省略',445,250,'#405d71',17);
  }else{
   const cx=350,cy=205,k=1.25;circle(cx,cy,(m.outerR+12)*k,'#d7e1e8');circle(cx,cy,m.outerR*k,'#f4f8fa');circle(cx,cy,m.innerR*k,'#c7d9e6');circle(cx,cy,45,null,'#25485f',4);line(cx,cy,cx+Math.cos(m.innerAngle)*65,cy+Math.sin(m.innerAngle)*65,'#a04425',6);
   for(let j=0;j<8;j++){const a=j*Math.PI/4+m.orbit,px=cx+Math.cos(a)*m.R*k,py=cy+Math.sin(a)*m.R*k;circle(px,py,m.r*k,'#e4b45e');line(px,py,px+Math.cos(m.spin)*13,py+Math.sin(m.spin)*13,'#63461c',3);}

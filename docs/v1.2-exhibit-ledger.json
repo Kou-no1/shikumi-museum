@@ -164,11 +164,24 @@
       "id": "clock",
       "name": "時計",
       "shelf": "home",
-      "principle": "歯車による回転の伝達（方式固定）",
-      "safety": "電池・ぜんまいの取り外しなし",
+      "principle": "速い振動から1秒の合図を取り出す",
+      "safety": "実物の時計を分解したり、電池を取り外したりしない。",
       "transfer": "かみ合う歯車",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "セイコーグループ：時のQ 謎解き",
+          "url": "https://www.seiko.co.jp/csr/toki-iku/tokiq-nazotoki/",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "グランドセイコー：クオーツのメカニズム",
+          "url": "https://www.grand-seiko.com/jp-ja/collections/movement/quartz",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -180,11 +193,24 @@
       "id": "door-knob",
       "name": "ドアノブ",
       "shelf": "home",
-      "principle": "回転とラッチの移動",
-      "safety": "鍵の解錠・防犯回避・実分解なし",
+      "principle": "回転の動きを直線の動きに変える",
+      "safety": "指を扉のすき間に入れない。実物の分解、解錠や施錠装置の操作実験は行わない。",
       "transfer": "動きの変換",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "長沢製作所：レバーハンドル用語集（ラッチ）",
+          "url": "https://www.nagasawa-mfg.co.jp/store/contents/useful_lever",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "ドア操作装置及びドア：公開特許 JP2022072119A（背景技術）",
+          "url": "https://patents.google.com/patent/JP2022072119A/ja",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -196,11 +222,24 @@
       "id": "faucet",
       "name": "水道の蛇口",
       "shelf": "home",
-      "principle": "弁と流れ（代表方式）",
-      "safety": "止水工事・分解・温水実験なし",
+      "principle": "穴の重なりで水の通り道を変える",
+      "safety": "実際の水栓の分解・止水工事・熱湯を使う実験はしない。",
       "transfer": "手動ポンプ・霧吹き",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本セラミックス協会 セラミックス博物館：水栓金具",
+          "url": "https://www.ceramic.or.jp/museum/contents/jyutaku/jyutaku04.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "American Standard：What is ceramic disc valving?",
+          "url": "https://faq.americanstandard-us.com/article/1028",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -212,11 +251,18 @@
       "id": "toilet-tank",
       "name": "トイレのタンク",
       "shelf": "home",
-      "principle": "浮力と給水停止（方式固定）",
-      "safety": "実機の分解・衛生設備操作なし",
+      "principle": "浮きが水位を知らせる",
+      "safety": "タンクのふたを開けたり、衛生設備を分解したりしない。模型だけで観察する。",
       "transfer": "水の性質",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "LIXIL：トイレのロータンクの各部名称と役割",
+          "url": "https://faq.lixil.co.jp/%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%BF%E3%83%B3%E3%82%AF%E3%81%AE%E5%90%84%E9%83%A8%E5%90%8D%E7%A7%B0%E3%81%A8%E5%BD%B9%E5%89%B2-626cd6cbf8139c001dc7adfb",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
@@ -257,11 +303,24 @@
       "id": "can-opener",
       "name": "缶切り",
       "shelf": "home",
-      "principle": "力の伝達と刃の役割",
-      "safety": "実際の刃の操作・缶の開封なし",
+      "principle": "回転によって円周に沿って進む",
+      "safety": "実際の刃や開いた缶の縁に触れない。缶の開封、実物の分解は行わない。",
       "transfer": "ハサミ",
-      "status": "candidate",
-      "sources": [],
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "公開特許 US1859478A：Can opener（送り輪と切断部の機能）",
+          "url": "https://patents.google.com/patent/US1859478A/en",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "公開特許 US2466117A：Rotary feed wheel type can opener（機能の一例）",
+          "url": "https://patents.google.com/patent/US2466117A/en",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
       "scientificApproval": false,
       "rightsApproval": false,
       "approvedExterior": false,
