@@ -1,0 +1,29 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright'),C=require('../core.js');
+const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.txt':'text/plain'};
+const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://localhost').pathname,p=path.resolve(root,'.'+(u.endsWith('/')?u+'index.html':u));if(!p.startsWith(root+path.sep)||!fs.statSync(p).isFile())throw Error();res.writeHead(200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});fs.createReadStream(p).pipe(res);}catch{res.writeHead(404).end();}});
+(async()=>{let browser;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch({headless:true,executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath(),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+ const ctx=await browser.newContext({reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[],external=[];p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith('data:'))external.push(r.url());});
+ await p.goto(origin+'/lab3d/');await p.waitForSelector('#lab-question');const raw=JSON.stringify(C.fresh());await p.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:C.key,raw});
+ A.ok(await p.locator('#lab-observe').isDisabled());A.equal(await p.locator('#lab-observation').isVisible(),false);
+ for(const width of [320,390,768,1440]){await p.setViewportSize({width,height:900});A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));}
+ await p.locator('#lab-choices button[data-value="1/2"]').click();await p.locator('#lab-observe').click();A.equal(await p.locator('#lab-fallback').isVisible(),true);A.equal(await p.locator('#lab-answer').isVisible(),false);
+ await p.locator('#lab-enable').click();await p.waitForFunction(()=>document.body.dataset.renderer==='three',{},{timeout:30000});
+ const text=await p.locator('#lab-render-status').textContent();A.ok(text.includes('r180'));const tris=Number(text.match(/([0-9]+) 三角形/)[1]);A.ok(tris>0&&tris<50000);
+ await p.locator('#lab-camera button[data-camera="side"]').click();await p.locator('#lab-viewport canvas').focus();await p.keyboard.press('ArrowLeft');
+ await p.locator('#lab-next').click();A.ok((await p.locator('#lab-result').textContent()).includes('1/8'));await p.locator('#lab-explode').click();A.ok(await p.locator('#lab-next').isDisabled());await p.locator('#lab-explode').click();
+ await p.locator('#lab-parts button[data-value="driver-gear"]').click();A.ok((await p.locator('#lab-part-role').textContent()).includes('入力歯車'));await p.locator('#lab-explain').click();A.ok((await p.locator('#lab-answer').textContent()).includes('一致'));
+ if(process.env.S58_QA_OUTPUT){const out=path.join(process.env.S58_QA_OUTPUT,'3d-phase1');fs.mkdirSync(out,{recursive:true});await p.screenshot({path:path.join(out,'gears-3d.png'),fullPage:true});}
+ await p.locator('#lab-viewport canvas').evaluate(c=>c.dispatchEvent(new Event('webglcontextlost',{cancelable:true})));A.equal(await p.locator('#lab-fallback').isVisible(),true);A.ok((await p.locator('#lab-result').textContent()).includes('1/8'));
+ await p.locator('#lab-lessons button[data-value="bearing"]').click();await p.locator('#lab-choices button[data-value="2"]').click();await p.locator('#lab-observe').click();await p.locator('#lab-enable').click();await p.waitForFunction(()=>document.body.dataset.renderer==='three');
+ await p.locator('#lab-next').click();A.ok((await p.locator('#lab-result').textContent()).includes('90°'));await p.locator('#lab-parts button[data-value="cage"]').click();A.ok((await p.locator('#lab-part-role').textContent()).includes('省略'));
+ if(process.env.S58_QA_OUTPUT){await p.screenshot({path:path.join(process.env.S58_QA_OUTPUT,'3d-phase1','bearing-3d.png'),fullPage:true});}
+ await p.locator('#lab-offline').click();await p.waitForFunction(()=>document.getElementById('lab-offline-status').textContent.includes('2Dと3Dのオフライン準備完了'),{},{timeout:30000});
+ await ctx.setOffline(true);await p.reload();await p.waitForSelector('#lab-choices button');await p.locator('#lab-choices button[data-value="1/2"]').click();await p.locator('#lab-observe').click();await p.locator('#lab-enable').click();await p.waitForFunction(()=>document.body.dataset.renderer==='three');
+ await p.locator('#lab-next').click();A.ok((await p.locator('#lab-result').textContent()).includes('1/8'));A.equal(await p.evaluate(key=>localStorage.getItem(key),C.key),raw);A.deepEqual(external,[]);A.deepEqual(errors,[]);
+ // A fresh context with the local runtime blocked must retain the 2D learning path.
+ const blocked=await browser.newContext({serviceWorkers:'block'}),b=await blocked.newPage();await b.route('**/vendor/three.module.min.js',r=>r.abort());await b.goto(origin+'/lab3d/');await b.locator('#lab-choices button[data-value="1/2"]').click();await b.locator('#lab-observe').click();await b.locator('#lab-enable').click();await b.waitForFunction(()=>document.getElementById('lab-render-status').textContent.includes('利用できません'));await b.locator('#lab-next').click();await b.locator('#lab-explain').click();A.ok(await b.locator('#lab-answer').isVisible());await blocked.close();
+ console.log('S58 3D browser: r180 actual render, '+tris+' gear triangles, gear/bearing canonical state, four widths, camera buttons/keyboard, separation gate, loss and missing-module fallback, local-only offline and save isolation passed.');
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

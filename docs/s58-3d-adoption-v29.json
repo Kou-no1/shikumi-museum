@@ -1,0 +1,745 @@
+{
+  "schemaVersion": 1,
+  "masterVersion": "2.9 / 2026-12-13",
+  "baseCommit": "44cdddb34bd5761018a36b3f353eb5c8454902aa",
+  "status": "development-only",
+  "abilityStatus": "R10参照候補。研究室正本未照合、学年単元・到達評価は未認定",
+  "entries": [
+    {
+      "id": "spur-gears",
+      "priority": "P0",
+      "method": "code",
+      "value": "同軸・軸間距離・歯数と方向を視点変更で理解",
+      "abilityCandidates": [
+        "G09",
+        "G11"
+      ],
+      "scope": "P0先行：ピッチ円・歯位置の模式マーク",
+      "name": "かみ合う歯車",
+      "implemented": true,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "ball-bearing",
+      "priority": "P0",
+      "method": "code",
+      "value": "内外輪の間を玉が転がる関係と相対運動",
+      "abilityCandidates": [
+        "K07",
+        "G09",
+        "G11"
+      ],
+      "scope": "P0先行：理想転がり",
+      "name": "ボールベアリング",
+      "implemented": true,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "bicycle",
+      "priority": "P0",
+      "method": "code",
+      "value": "チェーンと前後歯車の共面配置・回転比",
+      "abilityCandidates": [
+        "K07",
+        "G09"
+      ],
+      "scope": "既存40/20モデルと照合",
+      "name": "自転車の伝動",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "ballpoint",
+      "priority": "P0",
+      "method": "glb",
+      "value": "インク収容部・チップ・ボールの入れ子と観察方向",
+      "abilityCandidates": [
+        "K02",
+        "G05",
+        "G04"
+      ],
+      "scope": "筆記モデルに限定、ノック式は別",
+      "name": "ボールペン",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "mechanical-pencil",
+      "priority": "P0",
+      "method": "glb",
+      "value": "チャック・リング・芯戻り止めの相対配置",
+      "abilityCandidates": [
+        "K02",
+        "G05",
+        "G11"
+      ],
+      "scope": "方式を固定した原画・動画と整合",
+      "name": "シャープペンシル",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "zipper",
+      "priority": "P0",
+      "method": "glb",
+      "value": "左右歯列・スライダーの空間的案内",
+      "abilityCandidates": [
+        "K02",
+        "G05",
+        "G11"
+      ],
+      "scope": "歯形の根拠確認後",
+      "name": "ファスナー",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "umbrella",
+      "priority": "P0",
+      "method": "glb",
+      "value": "親骨と受骨の立体的な支え、開閉のリンク",
+      "abilityCandidates": [
+        "K07",
+        "G09",
+        "G11"
+      ],
+      "scope": "支点・長さを検算、外観一致",
+      "name": "傘",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "hand-pump",
+      "priority": "P0",
+      "method": "code",
+      "value": "シリンダーとピストン、弁の位置関係",
+      "abilityCandidates": [
+        "K02",
+        "G04",
+        "G05"
+      ],
+      "scope": "既存流れ・弁モデルを再利用",
+      "name": "手動ポンプ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "motor",
+      "priority": "P0",
+      "method": "code",
+      "value": "磁石・コイル・軸の三次元関係",
+      "abilityCandidates": [
+        "K02",
+        "G05",
+        "G09"
+      ],
+      "scope": "通電を促さない理想モデル",
+      "name": "モーター",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "stapler",
+      "priority": "P1",
+      "method": "code",
+      "value": "押す部品と曲げ台の位置",
+      "abilityCandidates": [
+        "K02",
+        "G05"
+      ],
+      "scope": "刃・針の実操作なし",
+      "name": "ホチキス",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "scissors",
+      "priority": "P1",
+      "method": "code",
+      "value": "同じ支点の2部材と作用点",
+      "abilityCandidates": [
+        "K07",
+        "G09"
+      ],
+      "scope": "力の計算は既存2D優先",
+      "name": "ハサミ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "music-box",
+      "priority": "P1",
+      "method": "glb",
+      "value": "円筒と櫛歯の位置",
+      "abilityCandidates": [
+        "K02",
+        "G05"
+      ],
+      "scope": "形状根拠が必要、動画を併用",
+      "name": "オルゴール",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "fan",
+      "priority": "P1",
+      "method": "code",
+      "value": "モーター軸と羽根の配置",
+      "abilityCandidates": [
+        "K02",
+        "G05"
+      ],
+      "scope": "風量の推定なし",
+      "name": "扇風機",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "camera",
+      "priority": "P1",
+      "method": "code",
+      "value": "レンズ軸とセンサー面",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "光線は厳密2Dを併用",
+      "name": "カメラの光学系",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "pulley-system",
+      "priority": "P1",
+      "method": "code",
+      "value": "ロープと滑車の位置・向き",
+      "abilityCandidates": [
+        "G09",
+        "G11"
+      ],
+      "scope": "定量は既存理想モデル、実機の掛け方なし",
+      "name": "滑車で持ち上げる",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "hydraulic",
+      "priority": "P1",
+      "method": "code",
+      "value": "ピストン面積と連結空間",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "数値は既存2D",
+      "name": "油圧のしくみ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "generator",
+      "priority": "P1",
+      "method": "code",
+      "value": "磁石とコイルの相対運動",
+      "abilityCandidates": [
+        "K07",
+        "G09"
+      ],
+      "scope": "電気量は概念",
+      "name": "手回し発電機",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "electromagnet",
+      "priority": "P1",
+      "method": "code",
+      "value": "コイルと鉄心の空間配置",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "通電実験なし",
+      "name": "電磁石",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "vacuum",
+      "priority": "P1",
+      "method": "code",
+      "value": "吸気・フィルターの概念配置",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "流体計算なし",
+      "name": "掃除機",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "speaker",
+      "priority": "P1",
+      "method": "code",
+      "value": "振動板・コイル・磁石の同軸構造",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "波形は2D",
+      "name": "スピーカー",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "washing-machine",
+      "priority": "P1",
+      "method": "code",
+      "value": "外槽とドラムの入れ子",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "実機構造・保守なし",
+      "name": "ドラム式洗濯機",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "pencil-sharpener",
+      "priority": "P1",
+      "method": "glb",
+      "value": "回転部品の位置関係",
+      "abilityCandidates": [
+        "K02",
+        "G05"
+      ],
+      "scope": "刃の詳細形状・操作を省略",
+      "name": "手回し鉛筆削り",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "trigger-sprayer",
+      "priority": "P1",
+      "method": "code",
+      "value": "ピストン・弁・ノズルの関係",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "圧力・流量は概念",
+      "name": "霧吹き",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "microscope",
+      "priority": "P1",
+      "method": "code",
+      "value": "対物・接眼・試料の光軸",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "像は2D光学",
+      "name": "光学顕微鏡",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "telescope",
+      "priority": "P1",
+      "method": "code",
+      "value": "2レンズと光軸",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "光線・倍率は2D",
+      "name": "屈折望遠鏡",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "belt-conveyor",
+      "priority": "P1",
+      "method": "code",
+      "value": "ローラー・ベルトの空間関係",
+      "abilityCandidates": [
+        "K07",
+        "G09"
+      ],
+      "scope": "設備操作なし",
+      "name": "ベルトコンベヤー",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "hole-punch",
+      "priority": "P1",
+      "method": "code",
+      "value": "支点と入力位置の関係",
+      "abilityCandidates": [
+        "G09",
+        "G11"
+      ],
+      "scope": "既存てこ2D先行、刃省略",
+      "name": "穴あけパンチ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "correction-tape",
+      "priority": "P1",
+      "method": "code",
+      "value": "2つのリールと巻径",
+      "abilityCandidates": [
+        "K07",
+        "G09"
+      ],
+      "scope": "同一長の関係は2Dを維持",
+      "name": "修正テープ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "vacuum-flask",
+      "priority": "P1",
+      "method": "code",
+      "value": "内外びんの入れ子",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "熱伝達量は定性",
+      "name": "魔法瓶",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "sewing-machine",
+      "priority": "P1",
+      "method": "glb",
+      "value": "糸の空間的な関係",
+      "abilityCandidates": [
+        "G04",
+        "G05"
+      ],
+      "scope": "完成縫い目のみに限定、運転順序なし",
+      "name": "ミシン",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "refrigerator",
+      "priority": "P2",
+      "method": "code",
+      "value": "概念経路の俯瞰",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "冷媒循環2D優先・冷媒操作なし",
+      "name": "冷蔵庫の冷媒循環",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "hair-dryer",
+      "priority": "P2",
+      "method": "code",
+      "value": "部品の関係",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "通電・熱実験なし",
+      "name": "ドライヤー",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "rice-cooker",
+      "priority": "P2",
+      "method": "code",
+      "value": "内釜と加熱部の概念配置",
+      "abilityCandidates": [
+        "G04"
+      ],
+      "scope": "熱の経路は2D",
+      "name": "炊飯器",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "electric-toothbrush",
+      "priority": "P2",
+      "method": "code",
+      "value": "駆動部とブラシの関係",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "製品固有方式は未確定",
+      "name": "電動歯ブラシ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "tape-cutter",
+      "priority": "P2",
+      "method": "code",
+      "value": "台座の形と安定",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "摩擦の定量は2D優先",
+      "name": "テープカッター",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "paper-clip",
+      "priority": "P2",
+      "method": "code",
+      "value": "形と弾性",
+      "abilityCandidates": [
+        "K07"
+      ],
+      "scope": "等価ばねの2D優先",
+      "name": "クリップ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "clock",
+      "priority": "P2",
+      "method": "code",
+      "value": "時刻表示の部品関係",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "分周は2Dが明快",
+      "name": "クオーツ時計",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "door-knob",
+      "priority": "P2",
+      "method": "none",
+      "value": "回転→直線の抽象関係のみ",
+      "abilityCandidates": [
+        "G11"
+      ],
+      "scope": "内部構造・解錠に踏み込まない",
+      "name": "ドアノブ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "faucet",
+      "priority": "P2",
+      "method": "code",
+      "value": "穴の重なりと前後関係",
+      "abilityCandidates": [
+        "G04"
+      ],
+      "scope": "流量非再現",
+      "name": "水道の蛇口",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "toilet-tank",
+      "priority": "P2",
+      "method": "code",
+      "value": "浮きと水位の概念配置",
+      "abilityCandidates": [
+        "G04"
+      ],
+      "scope": "実機の調整なし",
+      "name": "トイレのタンク",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "can-opener",
+      "priority": "P2",
+      "method": "none",
+      "value": "円周の移動の概念",
+      "abilityCandidates": [
+        "G09"
+      ],
+      "scope": "刃・接触位置を出さない",
+      "name": "缶切り",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "elevator",
+      "priority": "P2",
+      "method": "none",
+      "value": "かご側とおもり側の比較",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "設備配置・制御なし",
+      "name": "エレベーター",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "escalator",
+      "priority": "P2",
+      "method": "none",
+      "value": "抽象的な循環経路",
+      "abilityCandidates": [
+        "K07"
+      ],
+      "scope": "設備の戻り構造を描かない",
+      "name": "エスカレーター",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "crane",
+      "priority": "P2",
+      "method": "none",
+      "value": "力と距離・仕事の比較",
+      "abilityCandidates": [
+        "G09"
+      ],
+      "scope": "ロープ配置・実機操作なし",
+      "name": "クレーン",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "paper-folder",
+      "priority": "P2",
+      "method": "none",
+      "value": "折り位置と長さ",
+      "abilityCandidates": [
+        "G04"
+      ],
+      "scope": "ローラー配置・操作なし",
+      "name": "紙の折り機",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "ruler",
+      "priority": "unnecessary",
+      "method": "none",
+      "value": "目盛差は2Dの方が読みやすい",
+      "abilityCandidates": [
+        "G04"
+      ],
+      "scope": "画面実寸ではない",
+      "name": "定規の目盛",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "compass",
+      "priority": "unnecessary",
+      "method": "none",
+      "value": "平面円と半径は2Dが最適",
+      "abilityCandidates": [
+        "G09"
+      ],
+      "scope": "針の操作不要",
+      "name": "コンパス",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "switch",
+      "priority": "unnecessary",
+      "method": "none",
+      "value": "電気経路の開閉は既存2Dが明快",
+      "abilityCandidates": [
+        "G05"
+      ],
+      "scope": "通電・配線を促さない",
+      "name": "スイッチ",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "rail-crossing",
+      "priority": "unnecessary",
+      "method": "none",
+      "value": "安全表示と行動は静止表示・文字が適切",
+      "abilityCandidates": [
+        "L04"
+      ],
+      "scope": "機構・検知・時間の3D化なし",
+      "name": "踏切（安全表示）",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    },
+    {
+      "id": "traffic-signal",
+      "priority": "unnecessary",
+      "method": "none",
+      "value": "色と文字の意味を理解する",
+      "abilityCandidates": [
+        "L04"
+      ],
+      "scope": "実機制御・周期なし",
+      "name": "信号機（歩行者用）",
+      "implemented": false,
+      "publicEligible": false,
+      "reference": "既存展示・試作台帳（個別形状の科学/権利レビュー前）"
+    }
+  ]
+}

@@ -5,5 +5,5 @@
  body.worksheet-dev{background:white;font-size:10pt;line-height:1.37;color:#111}
  .ws-ui{display:none!important}.ws-main{max-width:none;margin:0;padding:0}.ws-page{max-width:none;width:auto;border:0;margin:0;padding:0;break-inside:avoid;page-break-after:always}
  .ws-page:last-child{page-break-after:auto}.ws-page h2{font-size:17pt;margin:3px 0}.ws-page h3{font-size:11pt;margin:7px 0 3px}.ws-page p{margin:3px 0}.ws-page th,.ws-page td{padding:4px}.ws-writing{height:17mm;margin:4px 0}.ws-note{font-size:8.5pt}.ws-page .ws-sources{font-size:8pt}.ws-page .ws-answer{padding:3px 6px}
- .ws-fold{height:39mm;min-height:0;margin:2mm 0;break-inside:avoid}.ws-fold>div{padding:2.4mm}.ws-fold small{font-size:8pt}.ws-fold strong{font-size:11pt}.ws-fold .ws-card-role{font-size:10pt}.ws-card-page .ws-head{margin-bottom:2mm}.ws-card-page .ws-note{font-size:8pt}
+ .ws-main{width:188mm}.ws-card-page{width:188mm;max-width:188mm}.ws-fold{height:34mm;min-height:0;margin:1mm 0;break-inside:avoid}.ws-fold>div{padding:2.4mm}.ws-fold small{font-size:8pt}.ws-fold strong{font-size:11pt}.ws-fold .ws-card-role{font-size:10pt}.ws-card-page .ws-head{margin-bottom:2mm}.ws-card-page .ws-note{font-size:8pt}
 }
