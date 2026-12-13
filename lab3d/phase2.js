@@ -16,13 +16,13 @@ function chainTrack(rA,rB,d,travel){
 function model(id,step){
  if(!ids.includes(id)||!Number.isInteger(step)||step<0||step>max(id))return null;
  if(id==='bicycle'){const a=40,b=20,input=step/4,p=C.gear(a,b,input),rA=1.18,rB=rA*b/a,distance=3.05,travel=TAU*rA*input;return {a,b,rA,rB,distance,inputAngle:-TAU*input,outputAngle:-TAU*p.rearTurns,inputTurns:input,outputTurns:p.rearTurns,links:p.links,ratio:p.ratio,chain:chainTrack(rA,rB,distance,travel)};}
- if(id==='hand-pump'){const p=C.pumpStages[step],bottom=-1.35,height=2.7,volumeFraction=1-p.piston;return {stageId:p.id,stageName:p.name,piston:p.piston,inlet:p.inlet,outlet:p.outlet,flow:p.flow,description:p.desc,bottom,height,pistonY:bottom+height*volumeFraction,volumeFraction};}
+ if(id==='hand-pump'){const p=C.pumpStages[step],bottom=-1.35,height=1.8,volumeFraction=1-p.piston,rodLength=1.7,pistonY=bottom+height*volumeFraction,handleY=pistonY+.16+rodLength;return {stageId:p.id,stageName:p.name,piston:p.piston,inlet:p.inlet,outlet:p.outlet,flow:p.flow,description:p.desc,bottom,height,pistonY,rodLength,handleY,volumeFraction};}
  const p=M.models.motor[step],direction=[0,1,-1][step];return {stageName:p.name,description:p.desc,direction,angle:direction*.65,current:direction===0?'なし':direction===1?'基準方向':'逆方向'};
 }
 function describe(m){
  if(m.id==='bicycle')return '前 '+m.a+'歯：'+m.inputTurns+'回転 ／ 後 '+m.b+'歯：'+m.outputTurns+'回転。チェーンの移動 '+m.links+'歯分。前後は同方向。連続ピッチ線と観察用の印（実際のリンク数・歯形ではない）。';
  if(m.id==='hand-pump')return m.stageName+'。吸入口 '+m.inlet+' ／ 出口 '+m.outlet+'。流れ：'+m.flow+'。'+m.description+' 部屋の広さは概念値、圧力・実寸ではない。';
- return m.stageName+'。電流：'+m.current+'。正面から見た回転方向の例：'+(m.direction===0?'停止':m.direction===1?'反時計回り':'時計回り')+'。'+m.description+' 角度は方向を示す模式表示で、実際の回転量・速度ではない。';
+ return m.stageName+'。電流：'+m.current+'。磁界はN極からS極の向き（左→右の模型）。正面から見た回転方向の例：'+(m.direction===0?'停止':m.direction===1?'反時計回り':'時計回り')+'。'+m.description+' 角度は方向を示す模式表示で、実際の回転量・速度ではない。';
 }
 const api={ids,defaults,names,parts,max,model,question,describe,chainTrack};if(node)module.exports=api;else g.S58PHASE2=api;
 })(globalThis);

@@ -6,7 +6,7 @@ for(const id of P.ids){const start=L.fresh(id);A.ok(L.valid(start));A.equal(L.vi
   for(let i=0;i<=max;i++){s=L.act(s,'step',i);const m=L.model(s);
    A.equal(L.view(s).answer,null);A.equal(L.view(s).canExplain,i===max);
    if(id==='bicycle'){const q=C.gear(40,20,i/4);A.equal(m.outputTurns,q.rearTurns);A.equal(m.links,q.links);A.ok(Math.abs(m.rA*m.inputAngle-m.rB*m.outputAngle)<1e-9);A.ok(Math.abs(m.chain.travel+m.rA*m.inputAngle)<1e-9);A.equal(m.chain.track.length,128);A.equal(m.chain.markers.length,24);A.ok(m.chain.track.every(([x,y])=>Math.abs(x)<=m.distance/2+m.rA+1e-9&&Math.abs(y)<=m.rA+1e-9));}
-   else if(id==='hand-pump'){const q=C.pumpStages[i];A.equal(m.piston,q.piston);A.equal(m.inlet,q.inlet);A.equal(m.outlet,q.outlet);A.equal(m.flow,q.flow);A.ok(Math.abs((m.pistonY-m.bottom)/m.height-(1-q.piston))<1e-9);}
+   else if(id==='hand-pump'){const q=C.pumpStages[i];A.equal(m.piston,q.piston);A.equal(m.inlet,q.inlet);A.equal(m.outlet,q.outlet);A.equal(m.flow,q.flow);A.ok(Math.abs((m.pistonY-m.bottom)/m.height-(1-q.piston))<1e-9);A.equal(m.rodLength,1.7);A.ok(m.handleY>m.bottom+m.height);A.ok(Math.abs(m.handleY-m.pistonY-.16-m.rodLength)<1e-9);A.ok(m.pistonY+.16<m.bottom+m.height);const top=252-65*m.height,handle=252-65*(m.handleY-m.bottom);A.ok(handle>16&&handle<top);}
    else {A.equal(m.direction,[0,1,-1][i]);A.equal(m.angle,m.direction*.65);A.equal(m.description,M.models.motor[i].desc);}
    const d=L.act(s,'explode');A.equal(L.act(d,'step',i),null);A.equal(L.act(d,'explain'),null);A.equal(L.act(d,'explode').exploded,false);if(i<max)A.equal(L.act(s,'explain'),null);
    A.deepEqual(L.view(s).parts.map(p=>p.id),D.objects.find(o=>o.objectId===id).parts.map(p=>p.partId));

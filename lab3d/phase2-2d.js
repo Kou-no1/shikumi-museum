@@ -6,7 +6,7 @@ function draw(x,m,{circle,line,text}){
   x.beginPath();m.chain.track.forEach((pt,i)=>{const [a,b]=xy(pt);if(!i)x.moveTo(a,b);else x.lineTo(a,b);});x.closePath();x.strokeStyle='#304b61';x.lineWidth=3;x.stroke();
   for(const pt of m.chain.markers){const [a,b]=xy(pt);circle(a,b,3,'#304b61','#304b61',1);}text('前 40歯',20,28);text('後 20歯',490,28);text('同じ向き・ピッチ線と印（リンク形状省略）',100,285);
  }else if(m.id==='hand-pump'){
-  const top=75,bottom=252,py=bottom-177*m.volumeFraction,handleY=py-65;
+  const bottom=252,k=65,top=bottom-k*m.height,py=bottom-k*(m.pistonY-m.bottom),handleY=bottom-k*(m.handleY-m.bottom);
   x.fillStyle='#dbeef5';x.fillRect(255,py,130,bottom-py);line(255,top,255,bottom);line(385,top,385,bottom);line(255,bottom,385,bottom);
   x.fillStyle='#dba855';x.fillRect(260,py-8,120,10);line(320,py-8,320,handleY,'#9b7137',7);line(275,handleY,365,handleY,'#9b7137',7);
   for(const [pos,open,title] of [[140,m.inlet==='開','吸入口'],[500,m.outlet==='開','出口']]){line(pos,226,pos<320?255:385,226);circle(pos,226,15,open?'#dcefe6':'#9eabb5');if(!open)line(pos-9,217,pos+9,235,'#304b61',4);text(title+' '+(open?'開':'閉'),pos-60,200);}

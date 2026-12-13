@@ -14,7 +14,7 @@ export function buildPhase2(T,m,quality,{group,mesh,ring,segments}){
   mesh(new T.CylinderGeometry(r,r,.13,segments),'cylinder',0x78929e,0,m.bottom-.065,z);
   const pz=m.exploded?.85:0;mesh(new T.CylinderGeometry(.75,.75,.16,segments),'piston',0xdba855,0,py+.08,pz);
   // Fixed-length rod follows the piston. Top handle height changes with the state.
-  const rodH=1.0;mesh(new T.CylinderGeometry(.105,.105,rodH,16),'piston',0x9b7137,0,py+.16+rodH/2,pz);mesh(new T.BoxGeometry(1.03,.12,.23),'piston',0xdba855,0,py+.16+rodH,pz);
+  const rodH=m.rodLength;mesh(new T.CylinderGeometry(.105,.105,rodH,16),'piston',0x9b7137,0,py+.16+rodH/2,pz);mesh(new T.BoxGeometry(1.03,.12,.23),'piston',0xdba855,0,m.handleY,pz);
   if(!m.exploded){const ch=mesh(new T.CylinderGeometry(.67,.67,Math.max(.02,py-m.bottom),segments),'cylinder',0x80c5e6,0,(py+m.bottom)/2,0);ch.material.transparent=true;ch.material.opacity=.22;ch.material.depthWrite=false;}
   // Open ring versus closed block are symbols, not reconstructed valve shapes.
   for(const [id,x,open] of [['inlet',-1.5,m.inlet==='開'],['outlet',1.5,m.outlet==='開']]){
