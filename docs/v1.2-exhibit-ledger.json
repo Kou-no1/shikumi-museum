@@ -1,0 +1,639 @@
+{
+  "schema": 1,
+  "baseline": "v1.1.0-rc.6 / 30 registered exhibits",
+  "numbering": "31–50 are reserved candidate numbers, not public IDs or issued paper card numbers",
+  "items": [
+    {
+      "reservedExhibitNo": 31,
+      "id": "tape-cutter",
+      "name": "テープカッター",
+      "shelf": "school",
+      "principle": "すべり止めと静止摩擦",
+      "safety": "刃には触れず、切断や分解は行わない。",
+      "transfer": "紙を切るハサミとの違い",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "ニチバン：テープカッター 直線美 大巻用",
+          "url": "https://www.nichiban.co.jp/general/stationery/tape_cutter/line_beauty_big/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "OpenStax：Friction",
+          "url": "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "てーぷかったー",
+      "aliases": [
+        "摩擦",
+        "すべり止め"
+      ]
+    },
+    {
+      "reservedExhibitNo": 32,
+      "id": "ruler",
+      "name": "定規の目盛",
+      "shelf": "school",
+      "principle": "目盛の差で長さを測る",
+      "safety": "画面上の模型だけで確認する。端末画面を実際の定規として使用しない。",
+      "transfer": "コンパスの距離",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "練馬区立旭町小学校：長さをはかってあらわそう",
+          "url": "https://cms.nerima-tky.ed.jp/weblog/index.php?category_id=9174&date=20240704&id=126&no=1&optiondate=202406&type=2",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "OpenStax：Distance and Midpoint Formulas; Circles",
+          "url": "https://openstax.org/books/intermediate-algebra/pages/11-1-distance-and-midpoint-formulas-circles",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "じょうぎ",
+      "aliases": [
+        "定規",
+        "ものさし",
+        "長さ"
+      ]
+    },
+    {
+      "reservedExhibitNo": 33,
+      "id": "hole-punch",
+      "name": "穴あけパンチ",
+      "shelf": "school",
+      "principle": "第2種てこ・理想的な力の比",
+      "safety": "刃・パンチの実操作なし",
+      "transfer": "ハサミ・ホチキス",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "ＦＵＪＩなごや科学館：てこ",
+          "url": "https://www.ncsm.city.nagoya.jp/cgi-bin/visit/exhibition_guide/exhibit.cgi?id=S309&key=%E3%81%95&keyword=%E4%BD%9C%E7%94%A8%E7%82%B9",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "あなあけぱんち",
+      "aliases": [
+        "てこ",
+        "力点"
+      ]
+    },
+    {
+      "reservedExhibitNo": 34,
+      "id": "compass",
+      "name": "コンパス",
+      "shelf": "school",
+      "principle": "中心と一定の半径",
+      "safety": "針を使う実操作なし",
+      "transfer": "定規の距離",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "OpenStax：Distance and Midpoint Formulas; Circles",
+          "url": "https://openstax.org/books/intermediate-algebra/pages/11-1-distance-and-midpoint-formulas-circles",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "こんぱす",
+      "aliases": [
+        "円",
+        "半径"
+      ]
+    },
+    {
+      "reservedExhibitNo": 35,
+      "id": "paper-clip",
+      "name": "クリップ",
+      "shelf": "school",
+      "principle": "元に戻ろうとする力",
+      "safety": "針金を曲げたり伸ばしたりする実験は行わない。小部品を口に入れない。",
+      "transfer": "ばねの作用",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "OpenStax：Elasticity: Stress and Strain",
+          "url": "https://openstax.org/books/college-physics/pages/5-3-elasticity-stress-and-strain",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "くりっぷ",
+      "aliases": [
+        "ばね",
+        "弾性"
+      ]
+    },
+    {
+      "reservedExhibitNo": 36,
+      "id": "correction-tape",
+      "name": "修正テープ",
+      "shelf": "school",
+      "principle": "同じ長さを異なる半径で巻く",
+      "safety": "実物の分解や部品交換を行わず、模型だけで観察する。",
+      "transfer": "自転車の伝動",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "トンボ鉛筆：テープ巻き取りのメカニズム",
+          "url": "https://www.tombow.com/mamechishiki/c113/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "トンボKIDS：修正テープの豆知識",
+          "url": "https://www.tombow.com/sp/kids/correction_tape/tips.html",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "しゅうせいてーぷ",
+      "aliases": [
+        "リール",
+        "巻き取り"
+      ]
+    },
+    {
+      "reservedExhibitNo": 37,
+      "id": "clock",
+      "name": "時計",
+      "shelf": "home",
+      "principle": "速い振動から1秒の合図を取り出す",
+      "safety": "実物の時計を分解したり、電池を取り外したりしない。",
+      "transfer": "かみ合う歯車",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "セイコーグループ：時のQ 謎解き",
+          "url": "https://www.seiko.co.jp/csr/toki-iku/tokiq-nazotoki/",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "グランドセイコー：クオーツのメカニズム",
+          "url": "https://www.grand-seiko.com/jp-ja/collections/movement/quartz",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "くおーつどけい",
+      "aliases": [
+        "時計",
+        "分周",
+        "水晶"
+      ]
+    },
+    {
+      "reservedExhibitNo": 38,
+      "id": "door-knob",
+      "name": "ドアノブ",
+      "shelf": "home",
+      "principle": "回転の動きを直線の動きに変える",
+      "safety": "指を扉のすき間に入れない。実物の分解、解錠や施錠装置の操作実験は行わない。",
+      "transfer": "動きの変換",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "長沢製作所：レバーハンドル用語集（ラッチ）",
+          "url": "https://www.nagasawa-mfg.co.jp/store/contents/useful_lever",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "ドア操作装置及びドア：公開特許 JP2022072119A（背景技術）",
+          "url": "https://patents.google.com/patent/JP2022072119A/ja",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "どあのぶ",
+      "aliases": [
+        "回転",
+        "直線移動"
+      ]
+    },
+    {
+      "reservedExhibitNo": 39,
+      "id": "faucet",
+      "name": "水道の蛇口",
+      "shelf": "home",
+      "principle": "穴の重なりで水の通り道を変える",
+      "safety": "実際の水栓の分解・止水工事・熱湯を使う実験はしない。",
+      "transfer": "手動ポンプ・霧吹き",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本セラミックス協会 セラミックス博物館：水栓金具",
+          "url": "https://www.ceramic.or.jp/museum/contents/jyutaku/jyutaku04.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "American Standard：What is ceramic disc valving?",
+          "url": "https://faq.americanstandard-us.com/article/1028",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "すいどうのじゃぐち",
+      "aliases": [
+        "水栓",
+        "弁"
+      ]
+    },
+    {
+      "reservedExhibitNo": 40,
+      "id": "toilet-tank",
+      "name": "トイレのタンク",
+      "shelf": "home",
+      "principle": "浮きが水位を知らせる",
+      "safety": "タンクのふたを開けたり、衛生設備を分解したりしない。模型だけで観察する。",
+      "transfer": "水の性質",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "LIXIL：トイレのロータンクの各部名称と役割",
+          "url": "https://faq.lixil.co.jp/%E3%83%88%E3%82%A4%E3%83%AC%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%BF%E3%83%B3%E3%82%AF%E3%81%AE%E5%90%84%E9%83%A8%E5%90%8D%E7%A7%B0%E3%81%A8%E5%BD%B9%E5%89%B2-626cd6cbf8139c001dc7adfb",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "といれのたんく",
+      "aliases": [
+        "水位",
+        "浮き",
+        "給水"
+      ]
+    },
+    {
+      "reservedExhibitNo": 41,
+      "id": "vacuum-flask",
+      "name": "魔法瓶",
+      "shelf": "home",
+      "principle": "熱伝導・対流・放射の抑制",
+      "safety": "熱湯や真空容器の破壊実験なし",
+      "transfer": "冷蔵庫・炊飯器",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "国立科学博物館：魔法瓶技術の系統化調査",
+          "url": "https://sts.kahaku.go.jp/diversity/document/browse/2025_yoshida/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "サーモス：魔法びんの秘密",
+          "url": "https://www.thermos.jp/craftmanships/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "まほうびん",
+      "aliases": [
+        "熱",
+        "真空",
+        "保温"
+      ]
+    },
+    {
+      "reservedExhibitNo": 42,
+      "id": "can-opener",
+      "name": "缶切り",
+      "shelf": "home",
+      "principle": "回転によって円周に沿って進む",
+      "safety": "実際の刃や開いた缶の縁に触れない。缶の開封、実物の分解は行わない。",
+      "transfer": "ハサミ",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "公開特許 US1859478A：Can opener（送り輪と切断部の機能）",
+          "url": "https://patents.google.com/patent/US1859478A/en",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "公開特許 US2466117A：Rotary feed wheel type can opener（機能の一例）",
+          "url": "https://patents.google.com/patent/US2466117A/en",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "かんきり",
+      "aliases": [
+        "円周",
+        "回転"
+      ]
+    },
+    {
+      "reservedExhibitNo": 43,
+      "id": "elevator",
+      "name": "エレベーター",
+      "shelf": "town",
+      "principle": "つり合いおもりの働き",
+      "safety": "エレベーターの設備には触れず、点検口や機械室に入らない。実機操作の実験をしない。",
+      "transfer": "滑車",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本エレベーター協会：エレベーターの駆動の仕組み（ロープ式）",
+          "url": "https://www.n-elekyo.or.jp/encyclopedia/mechanism/elevator.html?tab=3",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "えれべーたー",
+      "aliases": [
+        "つり合い",
+        "おもり"
+      ]
+    },
+    {
+      "reservedExhibitNo": 44,
+      "id": "escalator",
+      "name": "エスカレーター",
+      "shelf": "town",
+      "principle": "踏段が循環して戻る",
+      "safety": "実物では手すりにつかまり、黄色い線の内側に立つ。設備に触れる・近づく実験や分解はしない。",
+      "transfer": "ベルトコンベヤー",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本エレベーター協会：エスカレーターの駆動の仕組み",
+          "url": "https://www.n-elekyo.or.jp/encyclopedia/mechanism/escalator.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "えすかれーたー",
+      "aliases": [
+        "循環",
+        "踏段"
+      ]
+    },
+    {
+      "reservedExhibitNo": 45,
+      "id": "rail-crossing",
+      "name": "踏切（信号の概念）",
+      "shelf": "town",
+      "principle": "警報で危険を知らせる",
+      "safety": "実際の踏切で試さない。線路・設備には近づかず、通行時は安全確認と現地の表示に従う。",
+      "transfer": "信号",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "JR東海：踏切事故防止キャンペーン",
+          "url": "https://railway.jr-central.co.jp/crossing/",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "国土交通省：踏切道の現状・踏切道の種類",
+          "url": "https://www.mlit.go.jp/road/sisaku/fumikiri/fu_01.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "ふみきり",
+      "aliases": [
+        "安全",
+        "警報"
+      ]
+    },
+    {
+      "reservedExhibitNo": 46,
+      "id": "traffic-signal",
+      "name": "信号機",
+      "shelf": "town",
+      "principle": "表示で安全な行動を伝える",
+      "safety": "実際の道路で試さず、交通ルールと周囲の安全確認を優先する。",
+      "transfer": "スイッチ",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "e-Gov：道路交通法施行令 第2条（信号の意味）",
+          "url": "https://laws.e-gov.go.jp/law/335CO0000000270",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "内閣府：交通安全施設（歩行者用信号機）",
+          "url": "https://www8.cao.go.jp/koutu/kyouiku/i008.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理・安全表示の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "しんごうき",
+      "aliases": [
+        "安全",
+        "歩行者"
+      ]
+    },
+    {
+      "reservedExhibitNo": 47,
+      "id": "sewing-machine",
+      "name": "ミシン",
+      "shelf": "factory",
+      "principle": "上糸と下糸で縫い目をつくる",
+      "safety": "実物の針や動く部分に触れない。通電・分解や縫う実験は行わない。",
+      "transfer": "回転から往復運動",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "JUKI ミシン博物館：ミシンのしくみ",
+          "url": "https://www.juki.co.jp/jp/muse/sew/stitch.html",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "みしん",
+      "aliases": [
+        "本縫い",
+        "糸"
+      ]
+    },
+    {
+      "reservedExhibitNo": 48,
+      "id": "crane",
+      "name": "クレーン",
+      "shelf": "factory",
+      "principle": "滑車と力・距離の関係",
+      "safety": "重量物を吊り上げない。吊り荷の下やクレーンの作業範囲に入らず、実物の操作や分解を行わない。",
+      "transfer": "滑車",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "OpenStax：9.3 Simple Machines",
+          "url": "https://openstax.org/books/physics/pages/9-3-simple-machines",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "くれーん",
+      "aliases": [
+        "滑車",
+        "仕事",
+        "力"
+      ]
+    },
+    {
+      "reservedExhibitNo": 49,
+      "id": "ball-bearing",
+      "name": "ボールベアリング",
+      "shelf": "factory",
+      "principle": "転がり軸受の4要素",
+      "safety": "実機の回転・取り外しなし",
+      "transfer": "自転車・回転軸",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "日本精工：ベアリングの基本",
+          "url": "https://www.nsk.com/jp-ja/tools-resources/abc-bearings/bearing-basics/",
+          "checkedAt": "2026-12-13",
+          "use": "原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "ぼーるべありんぐ",
+      "aliases": [
+        "軸受",
+        "摩擦",
+        "回転"
+      ]
+    },
+    {
+      "reservedExhibitNo": 50,
+      "id": "paper-folder",
+      "name": "紙の折り機",
+      "shelf": "factory",
+      "principle": "折り位置で紙の部分の長さが変わる",
+      "safety": "動くローラーや機械に手を近づけない。紙詰まりの除去や調整・分解は行わない。",
+      "transfer": "ベルトコンベヤー",
+      "status": "prototype-source-referenced",
+      "sources": [
+        {
+          "title": "印刷製本用語オンライン辞典：バックル折り（羽根折り）機",
+          "url": "https://www.ori-marusin.com/jiten/%E3%83%90%E3%83%83%E3%82%AF%E3%83%AB%E6%8A%98%E3%82%8A%EF%BC%88%E7%BE%BD%E6%A0%B9%E6%8A%98%E3%82%8A%EF%BC%89%E6%A9%9F",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        },
+        {
+          "title": "公開特許 JP4307460B2：紙折り機用ローラ装置（原理の参照）",
+          "url": "https://patents.google.com/patent/JP4307460B2/ja",
+          "checkedAt": "2026-12-13",
+          "use": "公開HTMLの原理の事実参照のみ・図版や原文は転載しない"
+        }
+      ],
+      "scientificApproval": false,
+      "rightsApproval": false,
+      "approvedExterior": false,
+      "approvedInternalArt": false,
+      "publicEligible": false,
+      "reading": "かみのおりき",
+      "aliases": [
+        "折り目",
+        "長さ"
+      ]
+    }
+  ]
+}

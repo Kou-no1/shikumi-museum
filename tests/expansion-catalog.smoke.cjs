@@ -1,0 +1,26 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright'),C=require('../core.js'),CAT=require('../expansion-catalog-data.js');
+const root=path.resolve(__dirname,'..'),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=http.createServer((req,res)=>{try{const p=new URL(req.url,'http://localhost').pathname,file=path.resolve(root,'.'+decodeURIComponent(p==='/'?'/index.html':p));if(!file.startsWith(root+path.sep)||!fs.statSync(file).isFile())throw Error();res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});fs.createReadStream(file).pipe(res);}catch{res.writeHead(404).end();}});
+(async()=>{let browser;try{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ browser=await chromium.launch({headless:true,executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath()});
+ const ctx=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ const raw=JSON.stringify(C.fresh());await p.goto(origin+'/expansion-catalog.html');await p.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:C.key,raw});
+ await p.waitForSelector('.catalog-card');A.equal(await p.locator('.catalog-card').count(),50);A.equal(await p.locator('.catalog-card[data-status="published"] img').count(),30);A.equal(await p.locator('.catalog-card[data-status="prototype"] .catalog-placeholder').count(),20);A.equal(await p.locator('.catalog-card[data-status="prototype"] img').count(),0);
+ for(const w of [320,390,768,1440]){await p.setViewportSize({width:w,height:900});A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+w);A.equal(await p.locator('.catalog-card').count(),50);}
+ const q=p.locator('#catalog-search');await q.fill('３１');A.equal(await p.locator('.catalog-card').count(),1);A.equal(await p.locator('.catalog-card').getAttribute('data-exhibit'),'tape-cutter');A.ok(!new URL(p.url()).searchParams.has('q'));
+ await p.locator('.catalog-card a').click();await p.waitForURL('**/expansion-preview.html?exhibit=tape-cutter');A.ok((await p.locator('#exp-title').textContent()).includes('テープカッター'));await p.locator('a[href="expansion-catalog.html"]').click();await p.waitForURL('**/expansion-catalog.html');
+ await p.locator('#catalog-status button[data-value="prototype"]').click();A.equal(await p.locator('.catalog-card').count(),20);await p.locator('#catalog-shelves button[data-value="town"]').click();A.equal(await p.locator('.catalog-card').count(),4);await p.locator('#catalog-themes button[data-value="safety"]').click();A.equal(await p.locator('.catalog-card').count(),2);
+ await p.reload();await p.waitForSelector('.catalog-card');A.equal(await p.locator('.catalog-card').count(),2);
+ await q.fill('not-found');A.equal(await p.locator('.catalog-card').count(),0);A.ok(await p.locator('.catalog-empty').isVisible());
+ await p.locator('#catalog-clear').click();A.equal(await p.locator('.catalog-card').count(),50);await q.fill('01');A.equal(await p.locator('.catalog-card').getAttribute('data-exhibit'),'ballpoint');
+ await p.locator('.catalog-card a').click();await p.waitForFunction(()=>document.body.dataset.view==='gallery');A.ok(p.url().endsWith('#/gallery/ballpoint'));A.equal(await p.evaluate(key=>localStorage.getItem(key),C.key),raw);
+ await p.goto(origin+'/expansion-catalog.html');await p.locator('summary').click();await p.locator('#access-large').click();await p.locator('#access-contrast').click();A.equal(await p.locator('body').getAttribute('data-large'),'true');A.equal(await p.locator('body').getAttribute('data-contrast'),'true');
+ await p.setViewportSize({width:320,height:900});A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const actual=await p.locator('.catalog-card').evaluateAll(els=>els.map(a=>[a.dataset.exhibit,a.querySelector('a').getAttribute('href')]));A.deepEqual(actual,CAT.list().map(x=>[x.id,x.link]));
+ // Preserve actual browser screenshots with the existing QA artifacts, for developer review.
+ const output=process.env.S58_QA_OUTPUT;if(output){fs.mkdirSync(output,{recursive:true});await p.screenshot({path:path.join(output,'expansion-catalog-320.png')});await p.setViewportSize({width:1440,height:1000});await p.locator('#access-large').click();await p.locator('#access-contrast').click();await p.locator('#catalog-status button[data-value="prototype"]').click();await p.locator('#catalog-result-title').scrollIntoViewIfNeeded();await p.screenshot({path:path.join(output,'expansion-catalog-1440.png')});}
+ A.equal(await p.evaluate(key=>localStorage.getItem(key),C.key),raw);A.deepEqual(errors,[]);
+ console.log('Expansion catalog browser: 50 cards, 4 widths, status/filter intersection, reload, number search, both model destinations, accessibility and storage isolation passed.');
+ }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

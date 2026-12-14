@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0-rc.1-development",
+  "baseline": "b1be4f65ee5467ee4609b4994e4768f34435638c",
+  "verifiedCI": 49197041812,
+  "publicationApproved": false,
+  "releaseReady": false,
+  "verified": {
+    "courseJourneys": 5,
+    "coursePrintPages": 10,
+    "models": 9,
+    "expansionWorksheets": 40,
+    "foldCardPages": 12,
+    "foldCards": 72,
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "offlineDevelopment": true,
+    "legacyUpgrade": true
+  },
+  "pending": [
+    "scientific-review",
+    "rights-review",
+    "approved-original-art",
+    "glb-receipt-and-validation",
+    "physical-device-performance",
+    "printed-page-visual-review",
+    "production-pwa-integration",
+    "explicit-release-approval"
+  ]
+}
