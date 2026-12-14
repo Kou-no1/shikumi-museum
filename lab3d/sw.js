@@ -1,6 +1,6 @@
 // Local-only development scope. Never delete or modify the parent museum PWA cache.
-const CACHE='manabitane-lab3d-s58-dev-v8',base=self.registration.scope;
-const core=['./','./index.html','./lab.css','./lesson.js','./ui.js','./observation.js','./compare.js','./cross.js','./phase2.js','./phase2-2d.js','./phase3.js','./phase3-2d.js','../data.js','../core.js','../mechanisms.js','../ratio-lab.js','../expansion-data.js','../card-access.js'];
+const CACHE='manabitane-lab3d-s58-dev-v9',base=self.registration.scope;
+const core=['./','./index.html','./lab.css','./lesson.js','./ui.js','./observation.js','./compare.js','./cross.js','./course.js','./course-ui.js','./phase2.js','./phase2-2d.js','./phase3.js','./phase3-2d.js','../data.js','../core.js','../mechanisms.js','../ratio-lab.js','../expansion-data.js','../card-access.js'];
 const optional=['./engine.mjs','./mechanisms.mjs','./phase2-geometry.mjs','./phase3-geometry.mjs','./vendor/three.module.min.js','./vendor/three.core.min.js','./vendor/LICENSE.txt','./vendor/manifest.json'];
 const url=p=>new URL(p,base).href;
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(core.map(p=>new Request(url(p),{cache:'reload'}))))));
