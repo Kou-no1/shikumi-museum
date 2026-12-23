@@ -20,3 +20,21 @@ for(const model of [ink,pencil]){
  assert.ok(triangles>0&&triangles<50000);
  console.log(model.userData.ink?'ink':'pencil',triangles,'triangles');
 }
+
+const lit=buildNib(T,sample('ink',0),'standard',new T.Texture());
+const meshes=root=>{const list=[];root.traverse(o=>{if(o.isMesh)list.push(o);});return list;};
+const parts=meshes(lit);
+assert.equal(parts.length,meshes(ink).length);
+assert.ok([...meshes(ink),...meshes(pencil)].every(o=>!o.castShadow&&!o.receiveShadow&&o.material.toneMapped));
+const balls=parts.filter(o=>o.material.metalness===1);
+assert.equal(balls.length,1);
+assert.equal(balls[0].userData.partId,'ball');
+assert.ok(balls[0].castShadow&&balls[0].material.roughness<=.3&&balls[0].material.roughness>=.1);
+const sheets=parts.filter(o=>o.receiveShadow);
+assert.equal(sheets.length,1);
+assert.ok(sheets[0].material.roughness>=.8);
+const tube=parts.filter(o=>o.userData.partId==='reservoir'&&o.castShadow);
+assert.ok(tube.length&&tube.every(o=>o.material.roughness>=.3&&o.material.roughness<=.5));
+for(const o of parts){
+ if(!o.castShadow&&!o.receiveShadow)assert.equal(o.material.toneMapped,false);
+}

@@ -1,20 +1,30 @@
 // All lengths are illustrative. The ball radius is the unit of the nib.
-export function buildNib(T,m,quality){
+export function buildNib(T,m,quality,studio=null){
  const root=new T.Group(),items=[],n=quality==='standard'?56:32;
  const group=(parent=root)=>{const g=new T.Group();parent.add(g);return g;};
  function add(parent,id,geo,color,x=0,y=0,z=0,metal=.18){
    const obj=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness:metal,roughness:.36,side:T.DoubleSide}));
+   // Marks, ink and rules are excluded unless explicitly styled below.
+   if(studio)obj.material.toneMapped=false;
    obj.position.set(x,y,z);obj.userData.partId=id;parent.add(obj);items.push(obj);return obj;
  }
  const box=(g,id,w,h,d,c,x,y,z=0)=>add(g,id,new T.BoxGeometry(w,h,d),c,x,y,z);
  const dot=(g,id,r,c,x,y,z=0)=>add(g,id,new T.SphereGeometry(r,16,10),c,x,y,z);
  const cyl=(g,id,r,h,c,y)=>add(g,id,new T.CylinderGeometry(r,r,h,n),c,0,y);
  function shell(g,id,profile,c,start=Math.PI/2,arc=Math.PI){
+   function finish(obj){
+     if(studio){
+       obj.castShadow=true;
+       const steel=id==='tip';
+       Object.assign(obj.material,{toneMapped:true,metalness:steel ? .62 : 0,roughness:steel ? .32 : .42});
+     }
+     return obj;
+   }
    const pts=profile.map(([r,y])=>new T.Vector2(r,y));
-   add(g,id,new T.LatheGeometry([...pts,pts[0]],n,start,arc),c);
+   finish(add(g,id,new T.LatheGeometry([...pts,pts[0]],n,start,arc),c));
    if(arc>=Math.PI*2)return;
    for(const angle of [start,start+arc]){
-     const cut=add(g,id,new T.ShapeGeometry(new T.Shape(pts)),c);
+     const cut=finish(add(g,id,new T.ShapeGeometry(new T.Shape(pts)),c));
      cut.rotation.y=angle-Math.PI/2;
    }
  }
@@ -33,6 +43,10 @@ export function buildNib(T,m,quality){
    shell(seat,'tip',contour,steel);
    
    const core=add(ball,'ball',new T.SphereGeometry(1,n,n/2),0x92adc4,0,0,0,.48);
+   if(studio){
+     core.castShadow=true;
+     Object.assign(core.material,{toneMapped:true,metalness:1,roughness:.2});
+   }
    const spinning=group(ball);
    // A contrasting face mark rotates with the surface, never through the ball.
    for(let k=0;k<8;k++){
@@ -43,7 +57,11 @@ export function buildNib(T,m,quality){
    add(film,'ball',new T.TorusGeometry(1.003,.054,8,50,Math.PI),0x167bff).rotation.set(0,-.46,-Math.PI/2,'YXZ');
    const flecks=Array.from({length:7},()=>dot(film,'ball',.061,0x6ee9ff,0,0));
    const paper=group(),line=box(paper,null,1,.018,.265,blue,0,-.991);
-   box(paper,null,10,.13,3.4,0xfff9e8,0,-1.066);
+   const sheet=box(paper,null,10,.13,3.4,0xfff9e8,0,-1.066);
+   if(studio){
+     sheet.receiveShadow=true;
+     Object.assign(sheet.material,{toneMapped:true,metalness:0,roughness:.95,envMap:studio,envMapIntensity:.28});
+   }
    for(const z of [-1.17,1.17])box(paper,null,10,.006,.022,0x88a5be,0,-.998,z);
    const ticks=Array.from({length:12},()=>box(paper,null,.028,.007,.25,0x607f98,0,-.994,1.41));
    return s=>{

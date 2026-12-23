@@ -49,7 +49,7 @@ async function enable(){
  const token=++serial;
  $('dimension').disabled=true;
  try{
-   const instance=await mountEngine({host:$('model'),build:buildNib,profile:view,quality:'standard',onSelect:select,
+   const instance=await mountEngine({host:$('model'),build:buildNib,profile:view,appearance:kind==='ink'?'nib':null,quality:'standard',onSelect:select,
     onFailure:()=>{if(token===serial)fallback('立体表示が止まったので、同じ場面を図で表示しています。');}});
    if(token!==serial){instance.dispose();return;}
    engine=instance;$('notice').textContent='';$('dimension').disabled=false;render();
