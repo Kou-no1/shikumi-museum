@@ -21,20 +21,47 @@ for(const model of [ink,pencil]){
  console.log(model.userData.ink?'ink':'pencil',triangles,'triangles');
 }
 
-const lit=buildNib(T,sample('ink',0),'standard',new T.Texture());
+const env=new T.Texture();
+const original=buildNib(T,sample('ink',0),'standard');
+const lit=buildNib(T,sample('ink',0),'standard',env);
 const meshes=root=>{const list=[];root.traverse(o=>{if(o.isMesh)list.push(o);});return list;};
-const parts=meshes(lit);
-assert.equal(parts.length,meshes(ink).length);
-assert.ok([...meshes(ink),...meshes(pencil)].every(o=>!o.castShadow&&!o.receiveShadow&&o.material.toneMapped));
-const balls=parts.filter(o=>o.material.metalness===1);
-assert.equal(balls.length,1);
-assert.equal(balls[0].userData.partId,'ball');
-assert.ok(balls[0].castShadow&&balls[0].material.roughness<=.3&&balls[0].material.roughness>=.1);
-const sheets=parts.filter(o=>o.receiveShadow);
-assert.equal(sheets.length,1);
-assert.ok(sheets[0].material.roughness>=.8);
-const tube=parts.filter(o=>o.userData.partId==='reservoir'&&o.castShadow);
-assert.ok(tube.length&&tube.every(o=>o.material.roughness>=.3&&o.material.roughness<=.5));
-for(const o of parts){
- if(!o.castShadow&&!o.receiveShadow)assert.equal(o.material.toneMapped,false);
+const parts=meshes(lit),plain=meshes(original);
+const shadows=parts.filter(o=>o.material.userData.nibContactShadow);
+assert.equal(shadows.length,1);
+const shadow=shadows[0];
+assert.equal(parts.length,plain.length+1);
+assert.ok(parts.every(o=>!o.castShadow&&!o.receiveShadow));
+assert.equal(shadow.userData.partId,undefined);
+assert.equal(shadow.material.type,'MeshBasicMaterial');
+assert.equal(shadow.material.map.colorSpace,T.NoColorSpace);
+assert.equal(shadow.material.map.minFilter,T.LinearFilter);
+assert.equal(shadow.material.map.magFilter,T.LinearFilter);
+assert.equal(shadow.material.map.image.width,64);
+assert.equal(shadow.material.map.image.height,64);
+const values=o=>[o.material.color.getHex(),o.material.metalness,o.material.roughness,o.material.toneMapped,o.material.envMap];
+const physical=parts.filter(o=>o!==shadow);
+let metallic=0;
+for(let i=0;i<plain.length;i++){
+ const a=plain[i],b=physical[i];
+ assert.equal(a.userData.partId,b.userData.partId);
+ assert.equal(a.geometry.type,b.geometry.type);
+ if(b.material.envMap){
+  metallic++;
+  assert.equal(b.material.envMap,env);
+  if(b.userData.partId==='tip'){
+   assert.equal(b.material.metalness,.62);assert.equal(b.material.roughness,.32);assert.equal(b.material.envMapIntensity,.7);
+  }else{
+   assert.equal(b.userData.partId,'ball');assert.equal(b.material.metalness,1);assert.equal(b.material.roughness,.34);assert.equal(b.material.envMapIntensity,.45);
+  }
+ }else assert.deepEqual(values(a),values(b));
+}
+assert.equal(metallic,4);
+const pencilLit=buildNib(T,sample('pencil',0),'standard',env);
+assert.deepEqual(meshes(pencilLit).map(values),meshes(pencil).map(values));
+// Only the contact shadow follows lift and the visibility of the paper.
+for(const [condition,apart] of [['write',false],['lift',false],['dry',false],['write',true]]){
+ const state=sample('ink',1,condition,apart,'ball');
+ lit.userData.pose(state);
+ assert.equal(shadow.material.opacity,1-state.lift);
+ assert.equal(shadow.parent.visible,!apart);
 }

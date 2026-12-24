@@ -4,27 +4,18 @@ export function buildNib(T,m,quality,studio=null){
  const group=(parent=root)=>{const g=new T.Group();parent.add(g);return g;};
  function add(parent,id,geo,color,x=0,y=0,z=0,metal=.18){
    const obj=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness:metal,roughness:.36,side:T.DoubleSide}));
-   // Marks, ink and rules are excluded unless explicitly styled below.
-   if(studio)obj.material.toneMapped=false;
+   if(studio&&m.kind==='ink'&&id==='tip')Object.assign(obj.material,{metalness:.62,roughness:.32,envMap:studio,envMapIntensity:.70});
    obj.position.set(x,y,z);obj.userData.partId=id;parent.add(obj);items.push(obj);return obj;
  }
  const box=(g,id,w,h,d,c,x,y,z=0)=>add(g,id,new T.BoxGeometry(w,h,d),c,x,y,z);
  const dot=(g,id,r,c,x,y,z=0)=>add(g,id,new T.SphereGeometry(r,16,10),c,x,y,z);
  const cyl=(g,id,r,h,c,y)=>add(g,id,new T.CylinderGeometry(r,r,h,n),c,0,y);
  function shell(g,id,profile,c,start=Math.PI/2,arc=Math.PI){
-   function finish(obj){
-     if(studio){
-       obj.castShadow=true;
-       const steel=id==='tip';
-       Object.assign(obj.material,{toneMapped:true,metalness:steel ? .62 : 0,roughness:steel ? .32 : .42});
-     }
-     return obj;
-   }
    const pts=profile.map(([r,y])=>new T.Vector2(r,y));
-   finish(add(g,id,new T.LatheGeometry([...pts,pts[0]],n,start,arc),c));
+   add(g,id,new T.LatheGeometry([...pts,pts[0]],n,start,arc),c);
    if(arc>=Math.PI*2)return;
    for(const angle of [start,start+arc]){
-     const cut=finish(add(g,id,new T.ShapeGeometry(new T.Shape(pts)),c));
+     const cut=add(g,id,new T.ShapeGeometry(new T.Shape(pts)),c);
      cut.rotation.y=angle-Math.PI/2;
    }
  }
@@ -43,10 +34,7 @@ export function buildNib(T,m,quality,studio=null){
    shell(seat,'tip',contour,steel);
    
    const core=add(ball,'ball',new T.SphereGeometry(1,n,n/2),0x92adc4,0,0,0,.48);
-   if(studio){
-     core.castShadow=true;
-     Object.assign(core.material,{toneMapped:true,metalness:1,roughness:.2});
-   }
+   if(studio)Object.assign(core.material,{metalness:1,roughness:.34,envMap:studio,envMapIntensity:.45});
    const spinning=group(ball);
    // A contrasting face mark rotates with the surface, never through the ball.
    for(let k=0;k<8;k++){
@@ -57,14 +45,26 @@ export function buildNib(T,m,quality,studio=null){
    add(film,'ball',new T.TorusGeometry(1.003,.054,8,50,Math.PI),0x167bff).rotation.set(0,-.46,-Math.PI/2,'YXZ');
    const flecks=Array.from({length:7},()=>dot(film,'ball',.061,0x6ee9ff,0,0));
    const paper=group(),line=box(paper,null,1,.018,.265,blue,0,-.991);
-   const sheet=box(paper,null,10,.13,3.4,0xfff9e8,0,-1.066);
-   if(studio){
-     sheet.receiveShadow=true;
-     Object.assign(sheet.material,{toneMapped:true,metalness:0,roughness:.95,envMap:studio,envMapIntensity:.28});
-   }
+   box(paper,null,10,.13,3.4,0xfff9e8,0,-1.066);
    for(const z of [-1.17,1.17])box(paper,null,10,.006,.022,0x88a5be,0,-.998,z);
    const ticks=Array.from({length:12},()=>box(paper,null,.028,.007,.25,0x607f98,0,-.994,1.41));
+   let shadow;
+   if(studio){
+     const size=64,rgba=new Uint8Array(size*size*4);
+     for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+       const r2=((x+.5)*2/size-1)**2+((y+.5)*2/size-1)**2,i=(y*size+x)*4;
+       rgba.set([30,35,45,Math.round(235*Math.max(0,1-r2)**2)],i);
+     }
+     const map=new T.DataTexture(rgba,size,size);
+     map.magFilter=map.minFilter=T.LinearFilter;map.needsUpdate=true;
+     const material=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false});
+     material.userData.nibContactShadow=true;
+     shadow=new T.Mesh(new T.PlaneGeometry(1.8,1.4),material);
+     shadow.rotation.x=-Math.PI/2;shadow.position.y=-.997;
+     shadow.raycast=()=>{};paper.add(shadow);
+   }
    return s=>{
+     if(shadow)shadow.material.opacity=1-s.lift;
      pen.position.y=s.lift;
      tank.position.x=s.apart?-2.08:0;
      seat.position.x=s.apart?2.04:0;
