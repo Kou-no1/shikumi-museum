@@ -55,5 +55,44 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
  await q.goto(origin+'/lab3d/nib.html#pencil');
  await q.waitForSelector('#flat svg',{timeout:5000});await q.click('#step');
  A.match(await q.innerText('#label'),/送る/);A.deepEqual(errors,[]);
+ // Compare the optional appearance with the original lighting/material fallback
+ // in the same browser. Both import and construction failure must retain 3D.
+ const canvases=[];
+ for(const mode of ['import-failed','generation-failed','pmrem-failed','normal']){
+   const ctx=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:1366,height:768},deviceScaleFactor:1});
+   try{
+     const page=await ctx.newPage();
+     if(mode==='import-failed')await page.route('**/RoomEnvironment.js',r=>r.abort());
+     if(mode==='generation-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'export class RoomEnvironment {constructor(){throw Error("test");}}'}));
+     if(mode==='pmrem-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'import {Scene,PMREMGenerator} from "./three.module.min.js"; PMREMGenerator.prototype.fromScene=()=>{throw Error("test PMREM");}; export class RoomEnvironment extends Scene {dispose(){}}'}));
+     await page.goto(origin+'/lab3d/nib.html');await page.waitForSelector('#model:not([hidden]) canvas');
+     await page.click('#play');
+     A.match(await page.innerText('#mode'),/3D/);
+     canvases.push((await page.locator('canvas').screenshot()).toString('base64'));
+   }finally{await ctx.close();}
+ }
+ const check=await q.evaluate(async images=>{
+   const decoded=await Promise.all(images.map(async data=>{
+     const bitmap=await createImageBitmap(await (await fetch('data:image/png;base64,'+data)).blob());
+     const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+     const c=canvas.getContext('2d');c.drawImage(bitmap,0,0);bitmap.close();
+     return {w:canvas.width,h:canvas.height,pixels:c.getImageData(0,0,canvas.width,canvas.height).data};
+   }));
+   const [plain,failed,pmremFailed,normal]=decoded;
+   let fallbackDiff=0,ink=0,ticks=0,changed=0;
+   for(let y=0;y<plain.h;y++)for(let x=0;x<plain.w;x++){
+     const i=(y*plain.w+x)*4,near=(p,rgb,tolerance)=>rgb.every((v,j)=>Math.abs(p[i+j]-v)<=tolerance);
+     if(!near(failed.pixels,[...plain.pixels.slice(i,i+3)],0)||!near(pmremFailed.pixels,[...plain.pixels.slice(i,i+3)],0))fallbackDiff++;
+     // Outside the contact texture, in the paper strip. Include only solid
+     // baseline teaching colours, allowing small GPU rounding variation.
+     if(x>plain.w*.32&&x<plain.w*.68||y<plain.h*.65||y>plain.h*.86)continue;
+     const blue=near(plain.pixels,[21,66,208],2),tick=near(plain.pixels,[71,96,116],5);
+     if(blue)ink++;if(tick)ticks++;
+     if((blue||tick)&&!near(normal.pixels,[...plain.pixels.slice(i,i+3)],2))changed++;
+   }
+   return {fallbackDiff,ink,ticks,changed};
+ },canvases);
+ A.equal(check.fallbackDiff,0);A.ok(check.ink>10&&check.ticks>0,JSON.stringify(check));A.equal(check.changed,0,JSON.stringify(check));
+ console.log('Appearance fallback and teaching pixel comparison:',check);
  console.log('Nib: offline, both lab models, touch, 6 widths, animation, controls, context loss, blocked import and storage passed');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
