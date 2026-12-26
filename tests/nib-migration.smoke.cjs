@@ -5,8 +5,8 @@ const prefix='manabitane-lab3d-s58-dev-v';
 const current=fs.readFileSync(path.join(root,'lab3d/sw.js'),'utf8');
 // Reproduce the old workers' install and explicit optional preparation.
 function oldWorker(version){
- let source=current.replace(prefix+'16',prefix+version);
- source=source.replace(/const requests=paths=>[\s\S]*?self.addEventListener\('activate'/,"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(core.map(p=>new Request(url(p),{cache:'reload'}))))));\nself.addEventListener('activate'");
+ let source=current.replace(prefix+'17',prefix+version);
+ if(version<16)source=source.replace(/const requests=paths=>[\s\S]*?self.addEventListener\('activate'/,"self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(core.map(p=>new Request(url(p),{cache:'reload'}))))));\nself.addEventListener('activate'");
  if(version===14)source=source.replace("'./vendor/RoomEnvironment.js',",'');
  return source;
 }
@@ -44,11 +44,11 @@ async function check(browser,version,prepared=true,failOptional=false){
    const worker=reg.installing||reg.waiting||(reg.active!==old?reg.active:await found);
    if(worker.state!=='activated')await new Promise((resolve,reject)=>worker.addEventListener('statechange',()=>{
     if(worker.state==='activated')resolve();
-    if(worker.state==='redundant')reject(Error('v16 install failed'));
+    if(worker.state==='redundant')reject(Error('v17 install failed'));
    }));
   });
   const cached=await p.evaluate(async prefix=>{
-   const c=await caches.open(prefix+16),parent=await caches.open('museum-test-parent');
+   const c=await caches.open(prefix+17),parent=await caches.open('museum-test-parent');
    return {runtime:!!await c.match('/lab3d/vendor/three.module.min.js'),room:!!await c.match('/lab3d/vendor/RoomEnvironment.js'),parent:await (await parent.match('/sentinel')).text()};
   },prefix);
   assert.equal(cached.parent,'preserved');assert.equal(cached.runtime,prepared&&!failOptional);assert.equal(cached.room,prepared&&!failOptional);
@@ -58,9 +58,23 @@ async function check(browser,version,prepared=true,failOptional=false){
   await p.waitForSelector(prepared&&!failOptional?'#model:not([hidden]) canvas':'#flat:not([hidden]) svg');
   if(prepared&&!failOptional)assert.match(await p.innerText('#mode'),/3D/);
   else assert.match(await p.innerText('#mode'),/2D/);
-  console.log('v'+version+' → v16, prepared='+prepared+', optional failure='+failOptional+': server stopped, '+(prepared&&!failOptional?'3D':'2D')+' passed');
+  // The same stopped server must also support the knock exhibit.
+  await p.goto(origin+'/lab3d/knock.html');
+  await p.waitForSelector('#drawing svg');
+  if(prepared&&!failOptional){
+   await p.click('#dimension');
+   await p.waitForSelector('#webgl:not([hidden]) canvas');
+   await p.click('[data-mode=inside]');
+   assert.equal(await p.getAttribute('#dimension','aria-pressed'),'true');
+  }else{
+   await p.click('#dimension');
+   await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('2D'));
+   assert.equal(await p.getAttribute('#dimension','aria-pressed'),'false');
+  }
+  console.log('v'+version+' → v17, prepared='+prepared+', optional failure='+failOptional+': server stopped, '+(prepared&&!failOptional?'3D':'2D')+' passed');
  }finally{await ctx.close();if(server.listening)await new Promise(r=>{server.close(r);server.closeAllConnections();});}
 }
 (async()=>{const browser=await chromium.launch({executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath(),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
  await check(browser,14);await check(browser,15);await check(browser,15,false);await check(browser,15,true,true);
+ await check(browser,16);await check(browser,16,false);
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

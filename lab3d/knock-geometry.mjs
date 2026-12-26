@@ -1,6 +1,6 @@
 import {pen as p} from './knock-model.mjs';
 // Reuse each mesh for the lifetime of the viewer. The spring scales only along x.
-export function buildPen(T) {
+export function buildPen(T,_model,_quality,environment=null) {
   const root=new T.Group();
   const group=id=>{const g=new T.Group();g.name=id;root.add(g);return g;};
   const cover=group('shell'), rear=group('back'), button=group('button'),
@@ -10,6 +10,10 @@ export function buildPen(T) {
     const m=new T.Mesh(geo,new T.MeshStandardMaterial({color,metalness:shine,roughness:.32,side:T.DoubleSide}));
     m.userData.partId=g.name;
     g.add(m);return m;
+  }
+  function metal(m,metalness,roughness,envMapIntensity){
+    if(environment)Object.assign(m.material,{envMap:environment,metalness,roughness,envMapIntensity});
+    return m;
   }
   function tube(g,left,right,r,color,end=r,arc=2*Math.PI){
     const m=mesh(g,new T.CylinderGeometry(end,r,right-left,48,1,arc<2*Math.PI,arc===Math.PI?Math.PI/2:0,arc),color);
@@ -57,14 +61,14 @@ export function buildPen(T) {
   tube(refill,.16,4.0,.2,0x329dfa);
   tube(refill,4,4.12,.369,0x67e2d8);
   tube(refill,4.12,6.98,.13,0x7abedf);
-  tube(refill,6.98,7.39,.125,silver,.062);
+  metal(tube(refill,6.98,7.39,.125,silver,.062),.62,.32,.70);
   tube(refill,7.39,7.45,.062,dark);
-  const ball=mesh(refill,new T.SphereGeometry(.054,16,10),silver);
+  const ball=metal(mesh(refill,new T.SphereGeometry(.054,16,10),silver),1,.34,.45);
   ball.position.x=p.tip-p.refill-.054;
   const helix=Array.from({length:193},(_,i)=>{
     const a=i*Math.PI/12;return new T.Vector3(i/192*(p.seat-p.collar-.09)+.045,.315*Math.cos(a),.315*Math.sin(a));
   });
-  mesh(spring,new T.TubeGeometry(new T.CatmullRomCurve3(helix),224,.047,9,false),gold,.34);
+  metal(mesh(spring,new T.TubeGeometry(new T.CatmullRomCurve3(helix),224,.047,9,false),gold,.34),.65,.34,.70);
   root.userData.pose=m=>{
     root.userData.separated=m.separated;
     root.userData.focus=({button:m.buttonX+.7,rotor:m.rotorX+.5,spring:2.9,refill:.8})[m.selected]||0;
