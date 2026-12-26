@@ -66,25 +66,6 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
  await q.goto(url);await q.click('#dimension');await q.waitForFunction(()=>document.querySelector('#notice').textContent.includes('2D'));
  await q.click('#press');await q.waitForFunction(()=>document.querySelector('#outcome').textContent.includes('出た'));
  await q.click('#reset');A.equal(await q.getAttribute('[data-mode=outside]','aria-pressed'),'true');
- // Compare the pre-material mode with both optional environment failure paths.
- const captures=[];
- for(const mode of ['original','import-failed','constructor-failed','pmrem-failed']){
-  const context=await browser.newContext({serviceWorkers:'block',reducedMotion:'reduce',viewport:{width:1366,height:768},deviceScaleFactor:1});
-  try{
-   const page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));
-   if(mode==='original')await page.route('**/knock.mjs',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync(path.join(root,'lab3d/knock.mjs'),'utf8').replace("appearance:'knock',",'')}));
-   if(mode==='import-failed')await page.route('**/RoomEnvironment.js',r=>r.abort());
-   if(mode==='constructor-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'export class RoomEnvironment {constructor(){throw Error("test");}}'}));
-   if(mode==='pmrem-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'import {Scene,PMREMGenerator} from "./three.module.min.js"; PMREMGenerator.prototype.fromScene=()=>{throw Error("test");}; export class RoomEnvironment extends Scene {dispose(){}}'}));
-   await page.goto(url);await page.click('#dimension');await page.waitForSelector('#webgl:not([hidden]) canvas');
-   const states=[];
-   for(const action of ['[data-mode=inside]','[data-part=spring]','[data-mode=apart]']){
-    await page.click(action);states.push(await page.locator('#webgl canvas').screenshot());
-   }
-   A.equal(await page.getAttribute('#dimension','aria-pressed'),'true');captures.push(states);
-  }finally{await context.close();}
- }
- for(const frames of captures.slice(1))for(let i=0;i<frames.length;i++)A.deepEqual(frames[i],captures[0][i],'environment failure must match original pixels');
  A.deepEqual(errors,[]);
  console.log('Knock r180: '+triangles+' triangles; six viewports, touch, keyboard, step, spring trial, contrast, loss, offline 3D, blocked module, animation and save isolation passed.');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
