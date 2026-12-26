@@ -1,5 +1,5 @@
 // Local-only development scope. Never delete or modify the parent museum PWA cache.
-const CACHE='manabitane-lab3d-s58-dev-v17',base=self.registration.scope;
+const CACHE='manabitane-lab3d-s58-dev-v18',base=self.registration.scope;
 const core=['./nib.html','./nib.css','./nib.mjs','./nib-geometry.mjs','./nib-model.mjs','./engine.mjs','./pair.html','./pair-model.mjs','./pair.mjs','./knock.html','./knock.mjs','./knock-model.mjs','./knock-diagram.mjs','./knock.css','./','./index.html','./lab.css','./lesson.js','./ui.js','./observation.js','./compare.js','./cross.js','./course.js','./course-ui.js','./print-course.html','./print-course.css','./print-course.js','./phase2.js','./phase2-2d.js','./phase3.js','./phase3-2d.js','../data.js','../core.js','../mechanisms.js','../ratio-lab.js','../expansion-data.js','../card-access.js'];
 const optional=['./vendor/RoomEnvironment.js','./knock-geometry.mjs','./mechanisms.mjs','./phase2-geometry.mjs','./phase3-geometry.mjs','./vendor/three.module.min.js','./vendor/three.core.min.js','./vendor/LICENSE.txt','./vendor/manifest.json'];
 const url=p=>new URL(p,base).href;

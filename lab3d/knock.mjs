@@ -59,7 +59,7 @@ async function enable(){
     if(token!==loadId)return;
     light=(navigator.hardwareConcurrency||4)<=4;
     const view=await mountEngine({host:$('webgl'),profile,quality:light?'low':'standard',
-      build:buildPen,appearance:'knock',onSelect:select,onFailure:()=>fallback('2Dでつづけられるよ')});
+      build:buildPen,onSelect:select,onFailure:()=>fallback('2Dでつづけられるよ')});
     if(token!==loadId){view.dispose();return;}
     engine=view;loading=false;$('dimension').disabled=false;
     $('dimension').setAttribute('aria-pressed','true');

@@ -2,7 +2,7 @@
 export async function mountEngine({host,build,onSelect,onFailure,quality='low',profile=null,appearance=null}){
  const T=await import('./vendor/three.module.min.js');
  if(T.REVISION!=='180')throw new Error('Unexpected runtime revision');
- const studio=appearance==='nib'||appearance==='knock';
+ const studio=appearance==='nib';
  let roomModule;
  if(studio){try{roomModule=await import('./vendor/RoomEnvironment.js');}catch{/* Optional appearance; retain the original 3D. */}}
  const renderer=new T.WebGLRenderer({antialias:quality==='standard',alpha:!!profile,powerPreference:'low-power'});
