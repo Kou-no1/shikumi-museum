@@ -1,0 +1,1 @@
+'use strict';const A=require('node:assert/strict'),C=require('../lab3d/course.js'),L=require('../lab3d/lesson.js');A.equal(C.list().length,5);for(const c of C.list()){A.ok(c.lessons.every(id=>L.names[id]));let s=0;while(s<4){A.ok(C.task(s));s=C.advance(s);}A.equal(C.advance(s),null);}A.equal(C.task(-1),null);console.log('Five four-step self-check courses passed.');

@@ -13,6 +13,8 @@ assert.equal(new Set(routes).size,routes.length,'stable entrances must be unique
 for(const action of routes){assert.ok(N.accepts(action));assert.equal(N.parse(N.hash(action)),action);}
 for(const o of D.objects)for(const prefix of ['open','gallery','assembly','discover','workbook'])assert.ok(routes.includes(prefix+':'+o.objectId));
 for(const a of P.list())assert.ok(routes.includes('path-open:'+a.id));
+for(const o of D.objects)for(const p of o.parts)assert.ok(routes.includes('part-view:'+o.objectId+'~'+p.partId));
+for(const bad of ['#/part-view/ballpoint~unknown','#/part-view/ballpoint~ball~tip','#/part-view/ballpoint~slider','#/part-view/ballpoint/ball','#/part-view/ballpoint%7Eball'])assert.equal(N.parse(bad),null);
 for(const value of ['',null,undefined,{},'#main','#/','#/reset','#/import','#/backup','#/toggle/contrast','#/path-restart','#/open/unknown','#/path-open/nope','#/open/ballpoint/extra','#/open%3Aballpoint','#/open/%62allpoint','#/open/../ballpoint','#/open/%','#/open/%00ballpoint','#/https://example.com','#/javascript:alert(1)','#/open/'+ 'x'.repeat(300)])assert.equal(N.parse(value),null,JSON.stringify(value));
 for(const value of ['reset','import','backup','path-restart','toggle:contrast','https://example.com','open:nope']){assert.equal(N.accepts(value),false);assert.equal(N.hash(value),null);}
 assert.equal(N.labs['journey-device'],'journey-device','device entrance must work outside the journey screen');

@@ -38,7 +38,7 @@ const directViews={
  'rect-open':'rect-lab','reg-open':'reg-lab','light-mission-open':'light-mission','daily-mission-open':'daily-mission',
  'journey-open':'journey','journey-device':'journey-device'
 };
-const prefixViews={open:'exhibit',gallery:'gallery',assembly:'assembly',discover:'discovery','part-quiz':'part-quiz',unit:'unit',
+const prefixViews={open:'exhibit',gallery:'gallery','part-view':'gallery',assembly:'assembly',discover:'discovery','part-quiz':'part-quiz',unit:'unit',
  'theme-open':'theme-course',research:'research',workbook:'workbook','path-open':'learning-path',compare:'compare',
  'fluid-open':'fluid-lab','water-open':'water-lab','optics-open':'optics-lab'};
 const expectedView=route=>directViews[route]||prefixViews[route.split(':')[0]];
@@ -146,6 +146,7 @@ async function paperReturn(prefix,route,expected){
    for(let i=0;i<routes.length;i++){
     assert.ok(expectedView(routes[i]),'test must name the intended screen for '+routes[i]);
     await direct(routes[i]);
+    if(routes[i].startsWith('part-view:')){const [id,partId]=routes[i].slice(10).split('~');assert.equal(await page.locator('[data-action="lens-part:'+partId+'"]').first().getAttribute('aria-pressed'),'true');assert.equal(await page.evaluate(()=>history.state.lensPart),partId);}
     assert.deepEqual(failures,[],routes[i]+' browser errors');
     if((i+1)%50===0||i+1===routes.length)console.log('  '+(i+1)+' / '+routes.length+' direct URLs reached their expected screen');
    }
