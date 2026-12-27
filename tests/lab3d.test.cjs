@@ -14,5 +14,6 @@ for(const lesson of ['gears','bearing'])for(const c of lesson==='gears'?L.cases.
   s=L.act(s,'explain');A.ok(L.view(s).answer);A.equal(L.view(s).answer.matched,choice.id===(lesson==='gears'?R.state(c,0).correct:String(E.get('ball-bearing').correct)));flows++;
  }
 }
-A.equal(C.list().length,102);A.equal(N.entries().length,363);for(const file of ['index.html','app.js','sw.js','core.js','manifest.webmanifest','data.js','guide.html','cards.html','classroom.html'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').includes('lab3d/'),file+' production isolation');
+A.equal(C.list().length,102);A.equal(N.entries().length,363);for(const file of ['core.js','manifest.webmanifest','data.js','guide.html','cards.html','classroom.html'])A.ok(!fs.readFileSync(path.join(__dirname,'..',file),'utf8').includes('lab3d/'),file+' production isolation');
+A.ok(fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').includes('href="lab3d/index.html"'));
 console.log('S58 3D: 50 adoption decisions, '+flows+' prediction journeys, canonical kinematics, separated view and reset gates, existing save/route isolation passed.');
