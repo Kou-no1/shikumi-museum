@@ -66,9 +66,21 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
      if(mode==='generation-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'export class RoomEnvironment {constructor(){throw Error("test");}}'}));
      if(mode==='pmrem-failed')await page.route('**/RoomEnvironment.js',r=>r.fulfill({contentType:'text/javascript',body:'import {Scene,PMREMGenerator} from "./three.module.min.js"; PMREMGenerator.prototype.fromScene=()=>{throw Error("test PMREM");}; export class RoomEnvironment extends Scene {dispose(){}}'}));
      await page.goto(origin+'/lab3d/nib.html');await page.waitForSelector('#model:not([hidden]) canvas');
-     await page.click('#play');
+     // Read the actual rendered buffer in the same task as the reduced-motion
+     // UI update. With preserveDrawingBuffer=false a later compositor screenshot
+     // can capture a cleared canvas, despite the displayed state being 3D.
+     // Keep pixel equality strict; do not retry or relax the comparison.
+     const image=await page.evaluate(async()=>{
+       await document.fonts.ready;
+       return new Promise(resolve=>requestAnimationFrame(()=>{
+         document.querySelector('#play').click();
+         const canvas=document.querySelector('#model canvas');
+         resolve({png:canvas.toDataURL('image/png').split(',')[1],label:document.querySelector('#label').textContent,slide:document.querySelector('#slide').value});
+       }));
+     });
      A.match(await page.innerText('#mode'),/3D/);
-     canvases.push((await page.locator('canvas').screenshot()).toString('base64'));
+     A.match(image.label,/180°/);A.equal(image.slide,'100');
+     canvases.push(image.png);
    }finally{await ctx.close();}
  }
  const check=await q.evaluate(async images=>{
@@ -82,17 +94,21 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
    let fallbackDiff=0,ink=0,ticks=0,changed=0;
    for(let y=0;y<plain.h;y++)for(let x=0;x<plain.w;x++){
      const i=(y*plain.w+x)*4,near=(p,rgb,tolerance)=>rgb.every((v,j)=>Math.abs(p[i+j]-v)<=tolerance);
-     if(!near(failed.pixels,[...plain.pixels.slice(i,i+3)],0)||!near(pmremFailed.pixels,[...plain.pixels.slice(i,i+3)],0))fallbackDiff++;
+     if(![failed,pmremFailed].every(frame=>plain.pixels.slice(i,i+4).every((v,j)=>frame.pixels[i+j]===v)))fallbackDiff++;
      // Outside the contact texture, in the paper strip. Include only solid
      // baseline teaching colours, allowing small GPU rounding variation.
      if(x>plain.w*.32&&x<plain.w*.68||y<plain.h*.65||y>plain.h*.86)continue;
-     const blue=near(plain.pixels,[21,66,208],2),tick=near(plain.pixels,[71,96,116],5);
+     // The raw framebuffer excludes the CSS backdrop. In the opaque paper
+     // strip, slate-grey ruled/tick pixels have R < G < B (unlike paper or ink).
+     const [r,g,b,a]=plain.pixels.slice(i,i+4);
+     const blue=a===255&&near(plain.pixels,[21,66,208],2);
+     const tick=a===255&&r>=50&&r<=160&&g-r>=12&&g-r<=42&&b-g>=8&&b-g<=35;
      if(blue)ink++;if(tick)ticks++;
-     if((blue||tick)&&!near(normal.pixels,[...plain.pixels.slice(i,i+3)],2))changed++;
+     if((blue||tick)&&(!near(normal.pixels,[...plain.pixels.slice(i,i+3)],2)||normal.pixels[i+3]!==a))changed++;
    }
    return {fallbackDiff,ink,ticks,changed};
  },canvases);
- A.equal(check.fallbackDiff,0);A.ok(check.ink>10&&check.ticks>0,JSON.stringify(check));A.equal(check.changed,0,JSON.stringify(check));
+ A.equal(check.fallbackDiff,0);A.ok(check.ink>10&&check.ticks>20,JSON.stringify(check));A.equal(check.changed,0,JSON.stringify(check));
  console.log('Appearance fallback and teaching pixel comparison:',check);
  console.log('Nib: offline, both lab models, touch, 6 widths, animation, controls, context loss, blocked import and storage passed');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});
