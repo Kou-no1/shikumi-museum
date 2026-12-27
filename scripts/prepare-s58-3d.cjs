@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),A=require('node:assert/strict');
-const root=path.resolve(__dirname,'../lab3d'),source=path.join(root,'deps/node_modules/three'),dest=path.join(root,'vendor');
+const root=path.resolve(__dirname,'../lab3d'),source=path.join(root,'deps/node_modules/three'),dest=path.join(root,'runtime3d');
 A.equal(JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8')).version,'0.180.0');
 A.equal(JSON.parse(fs.readFileSync(path.join(source,'package.json'),'utf8')).license,'MIT');
 fs.mkdirSync(dest,{recursive:true});
@@ -17,4 +17,4 @@ const bytes=files.reduce((s,n)=>s+fs.statSync(path.join(dest,n)).size,0);
 A.ok(bytes<1200000,'3D local runtime budget exceeded');
 const manifest={version:'0.180.0',license:'MIT',bytes,files:[...files,'LICENSE.txt'].map(n=>({path:n,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(dest,n))).digest('hex')}))};
 fs.writeFileSync(path.join(dest,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
-console.log('Three.js r180 local vendor: '+bytes+' bytes; MIT notice and checksums preserved.');
+console.log('Three.js r180 local runtime: '+bytes+' bytes; MIT notice and checksums preserved.');

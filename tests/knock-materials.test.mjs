@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import * as T from '../lab3d/vendor/three.module.min.js';
+import * as T from '../lab3d/runtime3d/three.module.min.js';
 import {buildPen} from '../lab3d/knock-geometry.mjs';
 import {start,change,pose} from '../lab3d/knock-model.mjs';
 const created=[],disposed=[];

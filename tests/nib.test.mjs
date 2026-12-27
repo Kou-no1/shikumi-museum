@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {sample} from '../lab3d/nib-model.mjs';
 import {buildNib} from '../lab3d/nib-geometry.mjs';
-import * as T from '../lab3d/vendor/three.module.min.js';
+import * as T from '../lab3d/runtime3d/three.module.min.js';
 const ink=buildNib(T,sample('ink',0),'standard'),pencil=buildNib(T,sample('pencil',0),'standard');
 for(let i=0;i<=100;i++){
  const t=i/100;
