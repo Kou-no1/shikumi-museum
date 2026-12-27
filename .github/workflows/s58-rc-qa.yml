@@ -5,6 +5,7 @@ on:
       - release/s58-v1.0.0-rc
       - feature/s58-v1.1-paper-card-studio
       - feature/s58-v1.2-exhibit-expansion
+      - feature/s58-3d-trial-publication
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,10 +22,14 @@ jobs:
         run: |
           node scripts/check-release.cjs
           node scripts/check-visual-assets.cjs
+      - name: Prepare fixed local Three.js runtime
+        run: |
+          npm ci --prefix lab3d/deps --ignore-scripts
+          node scripts/prepare-s58-3d.cjs
       - name: All unit tests
         run: |
           set -e
-          for file in tests/*.test.cjs; do node "$file"; done
+          for file in tests/*.test.cjs tests/*.test.mjs; do node "$file"; done
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
