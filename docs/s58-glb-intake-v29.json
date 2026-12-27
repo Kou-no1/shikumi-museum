@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "policy": "geometry-only-preflight-v1",
+  "specification": "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html",
+  "maxBytes": 2000000,
+  "maxTriangles": 50000,
+  "maxNodes": 256,
+  "entries": [
+    {
+      "id": "ballpoint",
+      "assetId": "S58-3D-GLB-001",
+      "requiredNodes": [
+        "reservoir",
+        "tip",
+        "ball"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "mechanical-pencil",
+      "assetId": "S58-3D-GLB-002",
+      "requiredNodes": [
+        "knock",
+        "chuck",
+        "ring",
+        "retainer"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "zipper",
+      "assetId": "S58-3D-GLB-003",
+      "requiredNodes": [
+        "slider",
+        "elements",
+        "tape"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "umbrella",
+      "assetId": "S58-3D-GLB-004",
+      "requiredNodes": [
+        "shaft",
+        "runner",
+        "stretcher",
+        "rib"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "music-box",
+      "assetId": "S58-3D-GLB-005",
+      "requiredNodes": [
+        "spring",
+        "drum",
+        "comb",
+        "governor"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "pencil-sharpener",
+      "assetId": "S58-3D-GLB-006",
+      "requiredNodes": [
+        "handle",
+        "ring-gear",
+        "cutter",
+        "tray"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    },
+    {
+      "id": "sewing-machine",
+      "assetId": "S58-3D-GLB-007",
+      "requiredNodes": [
+        "upper-thread",
+        "lower-thread"
+      ],
+      "status": "not-received",
+      "file": null,
+      "sha256": null,
+      "author": null,
+      "licenseEvidence": null,
+      "review": {
+        "geometry": false,
+        "science": false,
+        "rights": false,
+        "accessibility": false,
+        "device": false
+      },
+      "publicEligible": false
+    }
+  ]
+}

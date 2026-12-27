@@ -4,6 +4,8 @@ on:
     branches:
       - release/s58-v1.0.0-rc
       - feature/s58-v1.1-paper-card-studio
+      - feature/s58-v1.2-exhibit-expansion
+      - feature/s58-3d-trial-publication
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,10 +22,14 @@ jobs:
         run: |
           node scripts/check-release.cjs
           node scripts/check-visual-assets.cjs
+      - name: Prepare fixed local Three.js runtime
+        run: |
+          npm ci --prefix lab3d/deps --ignore-scripts
+          node scripts/prepare-s58-3d.cjs
       - name: All unit tests
         run: |
           set -e
-          for file in tests/*.test.cjs; do node "$file"; done
+          for file in tests/*.test.cjs tests/*.test.mjs; do node "$file"; done
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
@@ -32,6 +38,8 @@ jobs:
       - name: Install Chromium test runtime
         run: |
           npm install --no-save --no-package-lock playwright@1.51.1
+          npm ci --prefix lab3d/deps --ignore-scripts
+          node scripts/prepare-s58-3d.cjs
           npx playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-cjk
           fc-match -f '%{family}\n' :lang=ja
@@ -56,7 +64,7 @@ jobs:
           done
           if S58_LEGACY_ROOT="$S58_V1_ROOT" node tests/pwa-upgrade.smoke.cjs; then echo "PASS V1.0 → next upgrade"; else failed=1; fi
           exit "$failed"
-      - name: Preserve all 60 illustrated print worksheets
+      - name: Preserve print and 3D development QA outputs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
