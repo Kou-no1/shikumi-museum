@@ -1,7 +1,10 @@
 // Manabitane 3D Engine candidate. Rendering only: no answer, save, or lesson logic.
-export async function mountEngine({host,build,onSelect,onFailure,quality='low',profile=null}){
+export async function mountEngine({host,build,onSelect,onFailure,quality='low',profile=null,appearance=null}){
  const T=await import('./vendor/three.module.min.js');
  if(T.REVISION!=='180')throw new Error('Unexpected runtime revision');
+ const studio=appearance==='nib';
+ let roomModule;
+ if(studio){try{roomModule=await import('./vendor/RoomEnvironment.js');}catch{/* Optional appearance; retain the original 3D. */}}
  const renderer=new T.WebGLRenderer({antialias:quality==='standard',alpha:!!profile,powerPreference:'low-power'});
  const ratio=Math.min(devicePixelRatio||1,quality==='standard'?1.5:1);
  renderer.setPixelRatio(ratio);renderer.setClearColor(0xeef3f6,profile?0:1);
@@ -9,6 +12,18 @@ export async function mountEngine({host,build,onSelect,onFailure,quality='low',p
  const scene=new T.Scene(),camera=profile?new T.OrthographicCamera(-1,1,1,-1,.1,100):new T.PerspectiveCamera(38,1,.1,100),root=new T.Group();scene.add(root);
  scene.add(new T.HemisphereLight(0xffffff,0x546776,2.0));
  const key=new T.DirectionalLight(0xffffff,2.2);key.position.set(4,8,9);scene.add(key);
+ let environment;
+ if(roomModule){
+  let room,pmrem;
+  try{
+   room=new roomModule.RoomEnvironment();
+   pmrem=new T.PMREMGenerator(renderer);
+   environment=pmrem.fromScene(room,0,.1,100,{size:64});
+  }catch{
+   environment?.dispose();environment=null;
+   renderer.setRenderTarget(null);renderer.resetState();
+  }finally{room?.dispose();pmrem?.dispose();}
+ }
  const initial=profile||{yaw:.48,pitch:.48};
  let yaw=initial.yaw,pitch=initial.pitch,zoom=1,content=null,disposed=false,lastW=0,lastH=0;
  const ray=new T.Raycaster(),point=new T.Vector2(),pointers=new Map();let moved=false,startPoint=null;
@@ -26,8 +41,8 @@ export async function mountEngine({host,build,onSelect,onFailure,quality='low',p
   }
   renderer.render(scene,camera);
  }
- function free(obj){if(!obj)return;const gs=new Set(),ms=new Set();obj.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of [].concat(o.material))ms.add(m);});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());}
- function update(model){if(disposed)return;if(content?.userData.pose){content.userData.pose(model);draw();return;}if(content){root.remove(content);free(content);}content=build(T,model,quality);root.add(content);content.userData.pose?.(model);draw();}
+ function free(obj){if(!obj)return;const gs=new Set(),ms=new Set();obj.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of [].concat(o.material))ms.add(m);});gs.forEach(g=>g.dispose());ms.forEach(m=>{if(m.userData.nibContactShadow)m.map?.dispose();m.dispose();});}
+ function update(model){if(disposed)return;if(content?.userData.pose){content.userData.pose(model);draw();return;}if(content){root.remove(content);free(content);}content=build(T,model,quality,environment?.texture);root.add(content);content.userData.pose?.(model);draw();}
  function control(action){if(disposed)return;
   if(action==='left')yaw-=.25;if(action==='right')yaw+=.25;if(action==='up')pitch=Math.min(1.35,pitch+.2);if(action==='down')pitch=Math.max(-1.35,pitch-.2);
   if(action==='front'){yaw=0;pitch=0;}if(action==='side'){yaw=1.15;pitch=.15;}if(action==='reset'){yaw=initial.yaw;pitch=initial.pitch;zoom=1;}
@@ -43,7 +58,7 @@ export async function mountEngine({host,build,onSelect,onFailure,quality='low',p
  const lost=e=>{e.preventDefault();onFailure('3D描画が中断されました。2Dで学習を続けられます。');};
  canvas.addEventListener('keydown',keydown);canvas.addEventListener('pointerdown',pd);canvas.addEventListener('pointermove',pm);canvas.addEventListener('pointerup',pu);canvas.addEventListener('pointercancel',pu);canvas.addEventListener('webglcontextlost',lost);
  const ro=new ResizeObserver(draw);ro.observe(host);document.addEventListener('visibilitychange',draw);
- function dispose(){if(disposed)return;disposed=true;ro.disconnect();document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('keydown',keydown);canvas.removeEventListener('pointerdown',pd);canvas.removeEventListener('pointermove',pm);canvas.removeEventListener('pointerup',pu);canvas.removeEventListener('pointercancel',pu);free(content);renderer.dispose();renderer.forceContextLoss();canvas.remove();}
+ function dispose(){if(disposed)return;disposed=true;ro.disconnect();document.removeEventListener('visibilitychange',draw);canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('keydown',keydown);canvas.removeEventListener('pointerdown',pd);canvas.removeEventListener('pointermove',pm);canvas.removeEventListener('pointerup',pu);canvas.removeEventListener('pointercancel',pu);free(content);environment?.dispose();renderer.dispose();renderer.forceContextLoss();canvas.remove();}
  function resolution(scale){
   if(!disposed)renderer.setPixelRatio(ratio*Math.max(.5,Math.min(1,scale)));
  }

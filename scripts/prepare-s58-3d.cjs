@@ -7,6 +7,12 @@ fs.mkdirSync(dest,{recursive:true});
 const files=['three.module.min.js','three.core.min.js'];
 for(const n of files)fs.copyFileSync(path.join(source,'build',n),path.join(dest,n));
 fs.copyFileSync(path.join(source,'LICENSE'),path.join(dest,'LICENSE.txt'));
+// The upstream addon imports a bare package name. Keep browser imports local.
+const room='RoomEnvironment.js';
+const addon=fs.readFileSync(path.join(source,'examples/jsm/environments',room),'utf8');
+A.ok(addon.includes("from 'three'"));
+fs.writeFileSync(path.join(dest,room),addon.replace("from 'three'","from './three.module.min.js'"));
+files.push(room);
 const bytes=files.reduce((s,n)=>s+fs.statSync(path.join(dest,n)).size,0);
 A.ok(bytes<1200000,'3D local runtime budget exceeded');
 const manifest={version:'0.180.0',license:'MIT',bytes,files:[...files,'LICENSE.txt'].map(n=>({path:n,sha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(dest,n))).digest('hex')}))};

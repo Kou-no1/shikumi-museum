@@ -130,20 +130,13 @@ $('reset').onclick=()=>act('reset');
 $('dimension').onclick=()=>{if(engine)fallback();else enable();};
 $('read').onclick=()=>access.speak([outcome(state),state.test==='ask'?'もどる、もどらない。':'',finding(state)].join('。'));
 window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0;fallback();controls();});
-if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)&&'serviceWorker' in navigator){
+if(S58LabOffline.available()){
   $('offline').hidden=false;
   $('offline').onclick=async()=>{
     try{
       say('offline-status','準備中');
-      await navigator.serviceWorker.register('./sw.js',{scope:'./'});
-      const reg=await navigator.serviceWorker.ready;
-      if(reg.waiting||reg.installing||reg.scope!==new URL('./',location.href).href)throw Error();
-      const channel=new MessageChannel();
-      channel.port1.onmessage=e=>{
-        say('offline-status',e.data.ok?'2Dと3Dの準備ができました':'2Dのみ準備できました');
-        channel.port1.close();
-      };
-      reg.active.postMessage({type:'prepare-3d'},[channel.port2]);
+      const ok=await S58LabOffline.prepare();
+      say('offline-status',ok?'2Dと3Dの準備ができました':'2Dのみ準備できました');
     }catch{say('offline-status','研究室のタブを閉じて、もう一度お試しください。');}
   };
 }

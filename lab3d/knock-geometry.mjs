@@ -11,6 +11,12 @@ export function buildPen(T) {
     m.userData.partId=g.name;
     g.add(m);return m;
   }
+  function metal(m,specular,shininess){
+    const original=m.material;
+    m.material=new T.MeshPhongMaterial({color:original.color,side:original.side,specular,shininess});
+    original.dispose();
+    return m;
+  }
   function tube(g,left,right,r,color,end=r,arc=2*Math.PI){
     const m=mesh(g,new T.CylinderGeometry(end,r,right-left,48,1,arc<2*Math.PI,arc===Math.PI?Math.PI/2:0,arc),color);
     m.rotation.z=-Math.PI/2;m.position.x=(left+right)/2;return m;
@@ -57,14 +63,27 @@ export function buildPen(T) {
   tube(refill,.16,4.0,.2,0x329dfa);
   tube(refill,4,4.12,.369,0x67e2d8);
   tube(refill,4.12,6.98,.13,0x7abedf);
-  tube(refill,6.98,7.39,.125,silver,.062);
+  metal(tube(refill,6.98,7.39,.125,silver,.062),0x999999,70);
   tube(refill,7.39,7.45,.062,dark);
-  const ball=mesh(refill,new T.SphereGeometry(.054,16,10),silver);
+  const ball=metal(mesh(refill,new T.SphereGeometry(.054,16,10),silver),0xffffff,80);
   ball.position.x=p.tip-p.refill-.054;
   const helix=Array.from({length:193},(_,i)=>{
     const a=i*Math.PI/12;return new T.Vector3(i/192*(p.seat-p.collar-.09)+.045,.315*Math.cos(a),.315*Math.sin(a));
   });
-  mesh(spring,new T.TubeGeometry(new T.CatmullRomCurve3(helix),224,.047,9,false),gold,.34);
+  const coil=metal(mesh(spring,new T.TubeGeometry(new T.CatmullRomCurve3(helix),224,.047,9,false),gold,.34),0xb09060,50);
+  // Selection-only corner brackets: no added solid part or pick target.
+  const corners=[];
+  const rect=(x0,y0,x1,y1)=>{
+    corners.push(x0,y0,.41,x1,y0,.41,x1,y1,.41,x0,y0,.41,x1,y1,.41,x0,y1,.41);
+  };
+  for(const x of [-.15,p.seat-p.collar+.15])for(const y of [-.60,.60]){
+    const dx=x<0?.32:-.32,dy=y<0?.26:-.26,t=.065;
+    rect(Math.min(x,x+dx),y-t/2,Math.max(x,x+dx),y+t/2);
+    rect(x-t/2,Math.min(y,y+dy),x+t/2,Math.max(y,y+dy));
+  }
+  const marker=new T.Mesh(new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(corners,3)),
+    new T.MeshBasicMaterial({color:0xffe4a0,side:T.DoubleSide,depthTest:false,depthWrite:false}));
+  marker.visible=false;marker.renderOrder=10;marker.raycast=()=>{};coil.add(marker);
   root.userData.pose=m=>{
     root.userData.separated=m.separated;
     root.userData.focus=({button:m.buttonX+.7,rotor:m.rotorX+.5,spring:2.9,refill:.8})[m.selected]||0;
@@ -74,8 +93,9 @@ export function buildPen(T) {
     refill.position.x=m.refillX;
     spring.position.set(m.springStart,m.springY,0);
     spring.scale.x=m.length/(p.seat-p.collar);
+    marker.visible=m.selected==='spring';
     for(const g of root.children)for(const o of g.children)
-      o.material.emissive.set(g.name===m.selected?0x464219:0);
+      o.material.emissive.set(g.name===m.selected?(g===spring?0x805020:0x464219):0);
   };
   return root;
 }
