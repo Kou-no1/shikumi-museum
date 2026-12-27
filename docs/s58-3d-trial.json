@@ -1,0 +1,11 @@
+{
+  "status": "limited-trial",
+  "ownerApprovalDate": "2026-12-27",
+  "pages": ["lab3d/index.html", "lab3d/knock.html", "lab3d/nib.html", "lab3d/pair.html", "lab3d/print-course.html"],
+  "models": 9,
+  "fullV12Release": false,
+  "scientificReviewComplete": false,
+  "rightsReviewComplete": false,
+  "physicalDeviceReviewComplete": false,
+  "publicationNote": "試験公開のみ。機能模式図・自己確認用。追加20展示・未承認原画・未受領GLB・販売は対象外。"
+}
