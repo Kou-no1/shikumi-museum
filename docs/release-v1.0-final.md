@@ -1,3 +1,5 @@
+> V1.0 当時の記録です。公開元は `Kou-no1/kou-no1.github.io` の `shikumi-museum/` のみです。教材リポジトリ `Kou-no1/shikumi-museum` の GitHub Pages は有効にしないでください（Branch は None）。 [現行手順](s58-pages-runtime-fix.md)を参照してください。
+
 # S58 V1.0 公開前判定・リリース手順
 状態：正式バージョン表記を準備／本番公開未実施。公開先mainは既存のまま。PR #3を使用。
 ## 公開範囲

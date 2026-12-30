@@ -7,7 +7,17 @@ const server=http.createServer((req,res)=>{try{const u=new URL(req.url,'http://l
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,base=origin+'/shikumi-museum/';
  // Model the public Pages exclusion; check the actual HTTP response, not merely source existence.
  A.equal((await fetch(base+'lab3d/vendor/three.module.min.js')).status,404);
- A.equal((await require('../scripts/verify-s58-trial-http.cjs').verify(base,root)).length,8);
+ const {verify}=require('../scripts/verify-s58-trial-http.cjs');
+ const sha='a'.repeat(40),check=()=>verify(base,root,sha);
+ const file=path.join(root,'deployment-info.json');
+ const write=fields=>fs.writeFileSync(file,JSON.stringify({sourceCommit:sha,version:'1.1.0-rc.8',...fields}));
+ await A.rejects(check,/deployment-info.json HTTP status/);
+ write({sourceCommit:'b'.repeat(40)});
+ await A.rejects(check,/deployment-info.json sourceCommit/);
+ write({version:'1.1.0-rc.7'});
+ await A.rejects(check,/deployment-info.json version/);
+ write({});
+ A.equal((await check()).length,9);
  b=await chromium.launch({executablePath:process.env.S58_BROWSER_PATH||chromium.executablePath(),args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const ctx=await b.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'}),p=await ctx.newPage(),errors=[],external=[];
  p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(!r.url().startsWith(origin)&&!r.url().startsWith('data:'))external.push(r.url());});

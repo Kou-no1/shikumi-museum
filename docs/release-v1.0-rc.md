@@ -1,3 +1,5 @@
+> V1.0 当時の記録です。公開元は `Kou-no1/kou-no1.github.io` の `shikumi-museum/` のみです。教材リポジトリ `Kou-no1/shikumi-museum` の GitHub Pages は有効にしないでください（Branch は None）。 [現行手順](s58-pages-runtime-fix.md)を参照してください。
+
 # S58 v1.0.0 リリース候補
 2026-12-12 / RC.4 / 本番公開未承認・未実施。基準: feature/s58-part-collection-v020 @ 1d973bd74be39d2720a363cf1378a123d3fefdda (v0.22.0)。
 正本: [00 マスター v2.8.1](https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.0)、[S58 個別](https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.tsittlqbc8qt)、[R10 幼児改修](https://docs.google.com/document/d/1qpyrQtGH5PhQ21pgJiOrgvJLbzM48JJi-ANyzyx93uk/edit?tab=t.j9m8s26039zq)。
@@ -27,7 +29,7 @@
 ## 再実行
 `node scripts/check-release.cjs`、`node scripts/check-visual-assets.cjs`、`node tests/guide.test.cjs`。既存 tests/*.test.cjs もすべて実行。Playwright+Chromiumで tests/*.smoke.cjs と S58_BROWSER_PATH を設定した resume.test.cjs を実行する。
 ## 停止・復旧
-GitHub Pagesの配信元mainと公開URLは変更しない。公開承認後のマージ前にmainのSHAを再取得し、差分・衝突・QAを確認。配信後に問題があればリリースコミットのrevertによって復旧し、学習保存キーと旧記録のバックアップを保持する。強制push・キャッシュの他アプリ削除・学習データの初期化は行わない。原画/動画未審査、実機未確認、専門家レビュー未完了をリリース判断時に明示する。
+公開URLは変更しない。公開承認後のマージ前にmainのSHAを再取得し、差分・衝突・QAを確認。配信後に問題があればリリースコミットのrevertによって復旧し、学習保存キーと旧記録のバックアップを保持する。強制push・キャッシュの他アプリ削除・学習データの初期化は行わない。原画/動画未審査、実機未確認、専門家レビュー未完了をリリース判断時に明示する。
 
 ## 継続検証
 リリース候補専用ブランチのpushに限り、GitHub Actionsで静的・画像検査、全NodeテストとChromiumのブラウザ回帰を実行する。ワークフローは内容読み取り権限のみで、Pages配信・mainマージ・販売・タグ作成は行わない。合否は実際の実行結果から判断する。
